@@ -1,0 +1,55 @@
+UFN-mod - réglages d'équilibrage pour ma copie perso d'Ultimate Freaky Night
+==========================================================================
+
+original\   le jeu tel que téléchargé (ne pas toucher)
+modded\     le jeu patché : lancer modded\Ultimate Freaky Night.exe
+tools\      sources du module (UFNMod) et du patcher (Mono.Cecil)
+
+Régler le jeu
+-------------
+Éditer modded\UFN-mod.ini puis relancer le jeu (pas besoin de repatcher).
+  champ = x1.5   multiplie la valeur du jeu
+  champ = =300   remplace la valeur du jeu
+  champ = x1     garde la valeur d'origine
+Après un lancement, modded\UFN-mod.log liste les vraies valeurs du jeu
+("[original ...]") et chaque changement appliqué. Une faute de frappe y
+apparaît comme "Unknown field".
+
+Exemples
+  [HUDController]
+  nightLengthSeconds = x0.5          ; nuits deux fois plus courtes
+  basePowerDrainPerSecond = x0.7     ; 30 % de conso en moins
+  [AnimatronicBase]
+  baseMovementInterval = x1.5        ; tous les animatroniques plus lents
+  [Foxy]
+  coveAdvanceInterval = x2           ; Foxy sort deux fois moins vite
+
+Mode marche (se déplacer à pied dans la carte)
+-----------------------------------------------
+Pendant une nuit : F8 pour activer/désactiver.
+  ZQSD / WASD / flèches = marcher, souris = regarder, Shift = courir, Espace = sauter
+  F = lampe torche (allumée par défaut)
+Pendant la balade, le jeu ne reçoit plus le clavier ni la souris (portes, masque,
+tablette, ventilo, boîte à musique...) : seules ses mécaniques automatiques tournent.
+Gravité et collisions : le mod ajoute des collisions aux décors pendant la balade
+(désactivées au retour pour ne pas gêner les clics du jeu) et un sol + des murs
+invisibles autour de la carte pour ne jamais tomber dans le vide.
+Le jeu continue de tourner pendant la balade (animatroniques compris).
+À la première activation, modded\UFN-map.txt décrit la carte : objets, caméras
+et un plan du sol où '.' marque les trous (morceaux de carte manquants).
+Réglages : section [FreeWalk] de UFN-mod.ini.
+
+Repatcher (après une mise à jour du jeu)
+-----------------------------------------
+  dotnet build tools\UFNMod -c Release
+  dotnet run --project tools\Patcher -c Release -- "original\Ultimate Freaky Night_Data\Managed" "modded" "tools\UFNMod\bin\Release\netstandard2.1\UFNMod.dll"
+Le patcher lit toujours le DLL d'origine et ne remplace pas un UFN-mod.ini existant.
+
+Collisions de la carte (UFN-collision.bin)
+------------------------------------------
+Les maillages de la carte sont verrouillés dans le jeu (non lisibles), Unity ne peut
+donc pas leur créer de collisions. On extrait la vraie géométrie des fichiers du jeu
+et on en fait un maillage de collision que le mode marche charge :
+  tools\venv\Scripts\python.exe -I tools\extract_world.py "original\Ultimate Freaky Night_Data" tools\world world_geometry wall_block
+  cd tools && venv\Scripts\python.exe -I build_collision.py world ..\modded\UFN-collision.bin world_geometry wall_block
+(tools\analyze_floor.py <dossier world> <x> <z> sonde les sols à une position.)

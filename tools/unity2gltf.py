@@ -1,0 +1,247 @@
+"""Convert a Unity character (skinned meshes + skeleton + textures + AssetRipper .anim YAML) to .glb.
+
+Usage:
+  python -I unity2gltf.py <game _Data dir> <assets file> <GameObject path id> <out.glb>
+         --mesh <relative path> [--mesh ...] [--anim <clip.yaml> ...]
+
+Unity is left-handed (X right, Y up, Z forward), glTF right-handed: X is mirrored on every
+position, rotation, matrix and the triangle winding is reversed. Animation curves are Unity
+Hermite keyframes, resampled at the clip's sample rate.
+"""
+import argparse
+import io
+import re
+import sys
+
+import numpy as np
+import yaml
+from pygltflib import (GLTF2, Accessor, Animation, AnimationChannel, AnimationChannelTarget,
+                       AnimationSampler, Asset, Attributes, Buffer, BufferView, Image, Material,
+                       Mesh, Node, PbrMetallicRoughness, Primitive, Scene, Skin, Texture,
+                       TextureInfo)
+from UnityPy.helpers.MeshHelper import MeshHandler
+
+sys.path.insert(0, ".")
+from unity_char import component, find_gameobject, load_env, path_hash, walk
+
+FLOAT, USHORT, UINT = 5126, 5123, 5125
+S = np.diag([-1.0, 1.0, 1.0, 1.0])  # mirror X
+
+
+class Blob:
+    """Accumulates binary data and accessors for the single glTF buffer."""
+
+    def __init__(self, gltf):
+        self.g, self.data = gltf, bytearray()
+
+    def add(self, array, comp, type_, target=None, minmax=False):
+        array = np.ascontiguousarray(array)
+        while len(self.data) % 4:
+            self.data.append(0)
+        off = len(self.data)
+        self.data += array.tobytes()
+        self.g.bufferViews.append(BufferView(buffer=0, byteOffset=off, byteLength=array.nbytes, target=target))
+        acc = Accessor(bufferView=len(self.g.bufferViews) - 1, componentType=comp, count=len(array), type=type_)
+        if minmax:
+            acc.min = np.atleast_1d(array.min(0)).tolist()  # glTF wants arrays, also for SCALAR
+            acc.max = np.atleast_1d(array.max(0)).tolist()
+        self.g.accessors.append(acc)
+        return len(self.g.accessors) - 1
+
+    def add_bytes(self, raw, mime):
+        while len(self.data) % 4:
+            self.data.append(0)
+        off = len(self.data)
+        self.data += raw
+        self.g.bufferViews.append(BufferView(buffer=0, byteOffset=off, byteLength=len(raw)))
+        self.g.images.append(Image(bufferView=len(self.g.bufferViews) - 1, mimeType=mime))
+        return len(self.g.images) - 1
+
+
+def mirror_vec(v):
+    v = np.array(v, dtype=np.float32).reshape(-1, 3)
+    v[:, 0] *= -1
+    return v
+
+
+def mirror_quat(q):
+    x, y, z, w = q
+    return [x, -y, -z, w]
+
+
+def unity_matrix(m):
+    return np.array([[m.e00, m.e01, m.e02, m.e03], [m.e10, m.e11, m.e12, m.e13],
+                     [m.e20, m.e21, m.e22, m.e23], [m.e30, m.e31, m.e32, m.e33]], dtype=np.float64)
+
+
+def material_texture(blob, mat, cache):
+    """Base color texture of a Unity material (_MainTex / _BaseMap), as a glTF texture index."""
+    if mat is None:
+        return None
+    for name, env in mat.m_SavedProperties.m_TexEnvs:
+        if name in ("_MainTex", "_BaseMap", "_BaseColorMap") and env.m_Texture.path_id:
+            tex = env.m_Texture.read()
+            key = (tex.object_reader.assets_file.name, tex.object_reader.path_id)
+            if key not in cache:
+                png = io.BytesIO()
+                tex.image.save(png, "PNG")
+                img = blob.add_bytes(png.getvalue(), "image/png")
+                blob.g.textures.append(Texture(source=img))
+                cache[key] = len(blob.g.textures) - 1
+            return cache[key]
+    return None
+
+
+def hermite(t, k0, k1):
+    dt = k1["time"] - k0["time"]
+    if dt <= 0:
+        return np.array(k0["v"])
+    s = (t - k0["time"]) / dt
+    h00, h10 = 2 * s**3 - 3 * s**2 + 1, s**3 - 2 * s**2 + s
+    h01, h11 = -2 * s**3 + 3 * s**2, s**3 - s**2
+    p0, p1 = np.array(k0["v"]), np.array(k1["v"])
+    m0, m1 = np.array(k0["out"]) * dt, np.array(k1["in"]) * dt
+    m0 = np.where(np.isfinite(m0), m0, 0)  # infinite slopes = stepped keys
+    m1 = np.where(np.isfinite(m1), m1, 0)
+    return h00 * p0 + h10 * m0 + h01 * p1 + h11 * m1
+
+
+def sample_curve(keys, times):
+    out = []
+    j = 0
+    for t in times:
+        while j < len(keys) - 2 and keys[j + 1]["time"] < t:
+            j += 1
+        if t <= keys[0]["time"] or len(keys) == 1:
+            out.append(keys[0]["v"])
+        elif t >= keys[-1]["time"]:
+            out.append(keys[-1]["v"])
+        else:
+            out.append(hermite(t, keys[j], keys[j + 1]))
+    return np.array(out, dtype=np.float64)
+
+
+def read_clip(path):
+    text = open(path, encoding="utf-8").read()
+    text = re.sub(r"^%YAML.*$|^%TAG.*$|^--- !u!.*$", "", text, flags=re.M)
+    clip = yaml.safe_load(text)["AnimationClip"]
+
+    def keys(curve, comps):
+        return [{"time": k["time"], "v": [k["value"][c] for c in comps],
+                 "in": [float(k["inSlope"][c]) for c in comps], "out": [float(k["outSlope"][c]) for c in comps]}
+                for k in curve["curve"]["m_Curve"]]
+
+    tracks = []
+    for kind, comps in (("m_RotationCurves", "xyzw"), ("m_PositionCurves", "xyz"), ("m_ScaleCurves", "xyz")):
+        for c in clip.get(kind) or []:
+            # AssetRipper gives a bone path when it could resolve it, else Unity's CRC32 of it.
+            p = str(c["path"])
+            tracks.append((kind, int(p) if p.isdigit() else path_hash(p), keys(c, comps)))
+    info = clip["m_AnimationClipSettings"]
+    return clip["m_Name"], clip.get("m_SampleRate", 30), info["m_StartTime"], info["m_StopTime"], tracks
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("data_dir"); ap.add_argument("assets_file"); ap.add_argument("path_id", type=int); ap.add_argument("out")
+    ap.add_argument("--mesh", action="append", default=[]); ap.add_argument("--anim", action="append", default=[])
+    a = ap.parse_args()
+
+    env = load_env(a.data_dir)
+    root = find_gameobject(env, a.assets_file, a.path_id)
+    g = GLTF2(asset=Asset(generator="UFN-mod unity2gltf"), scenes=[Scene(nodes=[0])], scene=0)
+    blob = Blob(g)
+
+    # Nodes: the whole transform hierarchy, local TRS mirrored.
+    nodes = list(walk(root))
+    index = {}
+    for i, (path, go, tr) in enumerate(nodes):
+        p, r, s = tr.m_LocalPosition, tr.m_LocalRotation, tr.m_LocalScale
+        g.nodes.append(Node(name=go.m_Name, translation=[-p.x, p.y, p.z], rotation=mirror_quat([r.x, r.y, r.z, r.w]),
+                            scale=[s.x, s.y, s.z]))
+        index[(tr.object_reader.assets_file.name, tr.object_reader.path_id)] = i
+    for i, (path, go, tr) in enumerate(nodes):
+        kids = [index[(c.deref().assets_file.name, c.path_id)] for c in tr.m_Children]
+        if kids:
+            g.nodes[i].children = kids
+    by_path = {path: i for i, (path, _, _) in enumerate(nodes)}
+    by_hash = {path_hash(path): i for i, (path, _, _) in enumerate(nodes)}
+
+    tex_cache = {}
+    for rel in a.mesh:
+        _, go, tr = nodes[by_path[rel]]
+        smr = component(go, "SkinnedMeshRenderer")
+        mesh = smr.m_Mesh.read()
+        mh = MeshHandler(mesh)
+        mh.process()
+        pos = blob.add(mirror_vec(mh.m_Vertices), FLOAT, "VEC3", 34962, minmax=True)
+        attrs = Attributes(POSITION=pos)
+        if mh.m_Normals:
+            attrs.NORMAL = blob.add(mirror_vec(mh.m_Normals), FLOAT, "VEC3", 34962)
+        if mh.m_UV0:
+            uv = np.array(mh.m_UV0, dtype=np.float32).reshape(-1, 2)
+            uv[:, 1] = 1 - uv[:, 1]  # Unity UV origin bottom-left, glTF top-left
+            attrs.TEXCOORD_0 = blob.add(uv, FLOAT, "VEC2", 34962)
+        joints = np.array(mh.m_BoneIndices, dtype=np.uint16).reshape(-1, 4)
+        weights = np.array(mh.m_BoneWeights, dtype=np.float32).reshape(-1, 4)
+        weights /= np.maximum(weights.sum(1, keepdims=True), 1e-8)
+        attrs.JOINTS_0 = blob.add(joints, USHORT, "VEC4", 34962)
+        attrs.WEIGHTS_0 = blob.add(weights, FLOAT, "VEC4", 34962)
+
+        bones = [index[(b.deref().assets_file.name, b.path_id)] for b in smr.m_Bones]
+        ibm = np.array([(S @ unity_matrix(m) @ S).T for m in mesh.m_BindPose], dtype=np.float32)  # column-major
+        g.skins.append(Skin(joints=bones, inverseBindMatrices=blob.add(ibm.reshape(-1, 16), FLOAT, "MAT4"),
+                            skeleton=bones[0]))
+
+        prims = []
+        tris = mh.get_triangles()
+        mats = [m.read() if m.path_id else None for m in smr.m_Materials]
+        for si, sub in enumerate(tris):
+            idx = np.array(sub, dtype=np.uint32).reshape(-1, 3)[:, ::-1]  # mirrored -> reverse winding
+            mat = mats[min(si, len(mats) - 1)] if mats else None
+            tex = material_texture(blob, mat, tex_cache)
+            pbr = PbrMetallicRoughness(baseColorTexture=TextureInfo(index=tex) if tex is not None else None,
+                                       metallicFactor=0.0, roughnessFactor=0.8)
+            g.materials.append(Material(name=mat.m_Name if mat else f"mat{si}", pbrMetallicRoughness=pbr,
+                                        alphaMode="MASK", alphaCutoff=0.5, doubleSided=False))
+            prims.append(Primitive(attributes=attrs, indices=blob.add(idx.reshape(-1), UINT, "SCALAR", 34963),
+                                   material=len(g.materials) - 1))
+        g.meshes.append(Mesh(name=mesh.m_Name, primitives=prims))
+        g.nodes[by_path[rel]].mesh = len(g.meshes) - 1
+        g.nodes[by_path[rel]].skin = len(g.skins) - 1
+        print(f"mesh {rel}: {len(mh.m_Vertices)} verts, {len(tris)} submeshes, {len(bones)} bones")
+
+    for clip_path in a.anim:
+        name, rate, t0, t1, tracks = read_clip(clip_path)
+        times = np.arange(t0, t1 + 1e-6, 1.0 / rate, dtype=np.float64)
+        t_acc = blob.add((times - t0).astype(np.float32), FLOAT, "SCALAR", minmax=True)
+        anim = Animation(name=name)
+        for kind, h, keys in tracks:
+            node = by_hash.get(h)
+            if node is None:
+                continue
+            vals = sample_curve(keys, times)
+            if kind == "m_RotationCurves":
+                vals /= np.linalg.norm(vals, axis=1, keepdims=True)
+                vals[:, 1:3] *= -1
+                prop, typ = "rotation", "VEC4"
+            elif kind == "m_PositionCurves":
+                vals[:, 0] *= -1
+                prop, typ = "translation", "VEC3"
+            else:
+                prop, typ = "scale", "VEC3"
+            out = blob.add(vals.astype(np.float32), FLOAT, typ)
+            anim.samplers.append(AnimationSampler(input=t_acc, output=out, interpolation="LINEAR"))
+            anim.channels.append(AnimationChannel(sampler=len(anim.samplers) - 1,
+                                                  target=AnimationChannelTarget(node=node, path=prop)))
+        g.animations.append(anim)
+        print(f"anim {name}: {len(anim.channels)} channels, {len(times)} frames @ {rate} fps")
+
+    g.buffers.append(Buffer(byteLength=len(blob.data)))
+    g.set_binary_blob(bytes(blob.data))
+    g.save_binary(a.out)
+    print(f"-> {a.out} ({len(blob.data) / 1e6:.1f} MB)")
+
+
+if __name__ == "__main__":
+    main()
