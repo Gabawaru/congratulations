@@ -56,3 +56,15 @@ def test_glb_animation_names_reads_the_json_chunk(tmp_path):
     glb = tmp_path / "x.glb"
     glb.write_bytes(struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(doc)) + struct.pack("<II", len(doc), 0x4E4F534A) + doc)
     assert ic.glb_animation_names(glb) == ["DRAW", "SACA ARMA"]
+
+
+def test_idle_is_dropped_when_its_clip_was_not_imported():
+    spec = {"id": "t", "name": "T", "idle": "Breath"}
+    assert ic.build_entry(spec, [], "ufn", ["Body"])["idle"] is None
+    assert ic.build_entry(spec, ["Breath", "Wave"], "ufn", ["Body"])["idle"] == "Breath"
+
+
+def test_clip_already_extracted_is_reused_without_assetripper(tmp_path, monkeypatch):
+    (tmp_path / "SACA_ARMA.anim.yaml").write_text("cached")
+    monkeypatch.setattr(ic.single, "fetch_clip_yaml", lambda c, d: (_ for _ in ()).throw(AssertionError("fetched")))
+    assert ic.clip_yaml("SACA ARMA", tmp_path) == tmp_path / "SACA_ARMA.anim.yaml"

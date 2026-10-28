@@ -27,8 +27,8 @@ func spawn(id: String, xform: Transform3D) -> Node3D:
 	node.set_meta("catalog_id", id)
 	add_child(node, true)
 	node.global_transform = xform
-	if entry.get("default_outfit"):
-		Outfits.apply(node, entry, entry["default_outfit"])
+	if entry["kind"] == "character":
+		Outfits.apply(node, entry, entry.get("default_outfit") if entry.get("default_outfit") else "")
 	if entry["kind"] == "character" and entry.get("idle"):
 		var players := node.find_children("*", "AnimationPlayer", true, false)
 		if not players.is_empty() and players[0].has_animation(entry["idle"]):

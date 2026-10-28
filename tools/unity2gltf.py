@@ -110,6 +110,18 @@ def unity_matrix(m):
                      [m.e20, m.e21, m.e22, m.e23], [m.e30, m.e31, m.e32, m.e33]], dtype=np.float64)
 
 
+def is_outline_texture(img):
+    """A tiny, plain black texture: the inflated-shell outline of a Unity model."""
+    return img.width <= 64 and img.height <= 64 and max(img.convert("RGB").getextrema(), key=lambda e: e[1])[1] == 0
+
+
+def material_image(mat):
+    for name, env in mat.m_SavedProperties.m_TexEnvs if mat else []:
+        if name in ("_MainTex", "_BaseMap", "_BaseColorMap") and env.m_Texture.path_id:
+            return env.m_Texture.read().image
+    return None
+
+
 def material_texture(blob, mat, cache):
     """Base color texture of a Unity material (_MainTex / _BaseMap), as a glTF texture index."""
     if mat is None:
@@ -196,6 +208,8 @@ def main():
         g.nodes.append(Node(name=go.m_Name, translation=[-p.x, p.y, p.z], rotation=mirror_quat([r.x, r.y, r.z, r.w]),
                             scale=[s.x, s.y, s.z]))
         index[(tr.object_reader.assets_file.name, tr.object_reader.path_id)] = i
+    # The character sits at the origin facing +Z: drop where the source scene placed it, keep its scale.
+    g.nodes[0].translation, g.nodes[0].rotation = [0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0]
     for i, (path, go, tr) in enumerate(nodes):
         kids = [index[(c.deref().assets_file.name, c.path_id)] for c in tr.m_Children]
         if kids:
@@ -241,6 +255,9 @@ def main():
         for si, sub in enumerate(tris):
             idx = np.array(sub, dtype=np.uint32).reshape(-1, 3)[:, ::-1]  # mirrored -> reverse winding
             mat = mats[min(si, len(mats) - 1)] if mats else None
+            img = material_image(mat)
+            if img is not None and is_outline_texture(img):
+                continue  # in-model outline shell: drawn front-culled in Unity, it would hide the body here
             tex = material_texture(blob, mat, tex_cache)
             pbr = PbrMetallicRoughness(baseColorTexture=TextureInfo(index=tex) if tex is not None else None,
                                        metallicFactor=0.0, roughnessFactor=0.8)

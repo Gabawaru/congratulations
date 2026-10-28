@@ -8,6 +8,7 @@ every clip of the prefab's controller is imported except blocklisted ones; the c
 lists the outfits as mesh-name prefixes so the game shows one outfit at a time.
 """
 import json
+import re
 import struct
 import subprocess
 import sys
@@ -59,7 +60,7 @@ def build_entry(spec, clips, source, meshes):
         "id": spec["id"], "name": spec["name"], "kind": "character",
         "glb": f"res://assets/characters/{spec['id']}/{spec['id']}.glb",
         "shape": None, "size": [0.7, 1.75, 0.7],
-        "animations": clips, "idle": spec.get("idle") or (clips[0] if clips else None),
+        "animations": clips, "idle": spec["idle"] if spec.get("idle") in clips else (clips[0] if clips else None),
         "tags": spec.get("tags", []), "child": False, "source": source,
         "outfits": outfit_meshes(spec.get("outfits", {}), meshes),
         "default_outfit": spec.get("default_outfit"),
@@ -72,6 +73,13 @@ def hidden_meshes(prefixes, meshes):
     accessories named in the manifest (horns, tails...)."""
     return [mesh_node_name(m) for m in meshes
             if "SOMBRA" in m.upper() or any(m == p or m.startswith(p + "/") for p in prefixes)]
+
+
+def clip_yaml(name, out_dir):
+    """The clip's YAML in out_dir: reused when already extracted (re-imports then work whichever
+    game AssetRipper holds), else fetched from AssetRipper."""
+    cached = Path(out_dir) / (re.sub(r"[^A-Za-z0-9_-]+", "_", name) + ".anim.yaml")
+    return cached if cached.exists() else single.fetch_clip_yaml(name, Path(out_dir))
 
 
 def glb_animation_names(glb):
@@ -91,7 +99,7 @@ def import_one(spec, env, data_dir, source):
     clips = allowed_clips(controller_clip_names(go), str(single.BLOCKLIST), inventories)
     out_dir = TOOLS.parent / "game" / "assets" / "characters" / spec["id"]
     out_dir.mkdir(parents=True, exist_ok=True)
-    anims = [single.fetch_clip_yaml(c, out_dir) for c in clips]
+    anims = [clip_yaml(c, out_dir) for c in clips]
     glb = out_dir / f"{spec['id']}.glb"
     subprocess.run(single.convert_command(data_dir, spec["file"], spec["path_id"], glb, meshes, anims),
                    check=True, cwd=TOOLS)

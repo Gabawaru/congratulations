@@ -956,5 +956,29 @@
     "outfits": {},
     "default_outfit": null,
     "hidden": []
+  },
+  {
+    "id": "type0",
+    "name": "Type 0",
+    "kind": "character",
+    "glb": "res://assets/characters/type0/type0.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [],
+    "idle": null,
+    "tags": [
+      "perso"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": [
+      "M__Armature_Hips_Spine_Chest_Left_shoulder_Left_arm_Left_elbow_Left_wrist_Detatched_Head_Type_0"
+    ]
   }
 ]

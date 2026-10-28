@@ -83,3 +83,18 @@ func test_hidden_mesh_in_no_outfit_stays_hidden() -> String:
 	if shadow:
 		return "a hidden mesh listed by no outfit must stay hidden"
 	return "" if head else "a mesh that is neither in an outfit nor hidden always shows"
+
+
+func test_hidden_meshes_stay_hidden_on_a_character_without_outfits() -> String:
+	var e: Dictionary = _catalog().get_entry("type0")
+	if e.is_empty() or e.get("hidden", []).is_empty():
+		return "type0 with hidden meshes is not in the catalog"
+	var s: Node3D = SpawnerScript.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(s)
+	var t: Node3D = s.spawn("type0", Transform3D())
+	var shown := []
+	for mi in t.find_children("*", "MeshInstance3D", true, false):
+		if String(mi.name) in e["hidden"] and mi.visible:
+			shown.append(mi.name)
+	s.free()
+	return "" if shown.is_empty() else "hidden meshes still visible: %s" % [shown]

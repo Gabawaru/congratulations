@@ -298,5 +298,23 @@
     ]
    }
   ]
+ },
+ "ufn": {
+  "data_dir": "original/Ultimate Freaky Night_Data",
+  "characters": [
+   {
+    "id": "type0",
+    "name": "Type 0",
+    "file": "level1",
+    "path_id": 7232,
+    "tags": [
+     "perso"
+    ],
+    "idle": "Sex Selection Breath",
+    "hidden": [
+     "Armature/Hips/Spine/Chest/Left shoulder/Left arm/Left elbow/Left wrist/Detatched Head"
+    ]
+   }
+  ]
  }
 }

@@ -7,9 +7,10 @@ static func labels(entry: Dictionary) -> Array:
 	return entry.get("outfits", {}).keys()
 
 
+# label "" = no outfit (a character without any): only the hidden meshes are hidden.
 static func apply(root: Node3D, entry: Dictionary, label: String) -> void:
 	var outfits: Dictionary = entry.get("outfits", {})
-	if not outfits.has(label):
+	if label != "" and not outfits.has(label):
 		return
 	var listed := {}
 	for names in outfits.values():
@@ -18,7 +19,7 @@ static func apply(root: Node3D, entry: Dictionary, label: String) -> void:
 	for n in entry.get("hidden", []):  # alternate bodies, accessories: only when the outfit lists them
 		listed[n] = true
 	var shown := {}
-	for n in outfits[label]:
+	for n in outfits.get(label, []):
 		shown[n] = true
 	for mi in root.find_children("*", "MeshInstance3D", true, false):
 		var n := String(mi.name)
