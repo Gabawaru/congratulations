@@ -1774,5 +1774,1068 @@
     "outfits": {},
     "default_outfit": null,
     "hidden": []
+  },
+  {
+    "id": "bonfie_ufn",
+    "name": "Bonfie (UFN)",
+    "kind": "character",
+    "adult": false,
+    "glb": "res://assets/characters/bonfie_ufn/bonfie_ufn.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "Jumpscare_Pose",
+      "Sex Selection Breath",
+      "Sex Selection Waiting"
+    ],
+    "idle": "Sex Selection Breath",
+    "tags": [
+      "perso",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {
+      "Bikini": [
+        "M__Bikini"
+      ],
+      "Nue": []
+    },
+    "default_outfit": "Bikini",
+    "hidden": [
+      "M__Armature_Hips_Spine_Chest_Neck_Head_Tongue_Tongue"
+    ]
+  },
+  {
+    "id": "chiku_ufn",
+    "name": "Chiku (UFN)",
+    "kind": "character",
+    "adult": false,
+    "glb": "res://assets/characters/chiku_ufn/chiku_ufn.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "Sex Selection Breath",
+      "Sex Selection Waiting"
+    ],
+    "idle": "Sex Selection Breath",
+    "tags": [
+      "perso",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {
+      "Tablier": [
+        "M__Apron",
+        "M__Armature_Hips_Spine_Chest_Left_shoulder_Left_arm_Left_elbow_Left_wrist_Pizza_Box_Pizza_Box",
+        "M__Armature_Hips_Spine_Chest_Right_shoulder_Right_arm_Right_elbow_Right_wrist_Pizza_Slice_Pizza_Slice"
+      ],
+      "Bikini": [
+        "M__Bikini",
+        "M__Floaties"
+      ],
+      "Nue": []
+    },
+    "default_outfit": "Tablier",
+    "hidden": [
+      "M__Armature_Hips_Spine_Chest_Neck_Head_Tongue_Tongue"
+    ]
+  },
+  {
+    "id": "fexa_ufn",
+    "name": "Fexa (UFN)",
+    "kind": "character",
+    "adult": false,
+    "glb": "res://assets/characters/fexa_ufn/fexa_ufn.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "Jumpscare_Pose",
+      "Sex Selection Breath",
+      "Sex Selection Waiting"
+    ],
+    "idle": "Sex Selection Breath",
+    "tags": [
+      "perso",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {
+      "Veste": [
+        "M__Armature_Hips_Accordion_Accordion",
+        "M__Jacket"
+      ],
+      "Bikini": [
+        "M__Bikini"
+      ],
+      "Nue": []
+    },
+    "default_outfit": "Veste",
+    "hidden": [
+      "M__Armature_Hips_Spine_Chest_Neck_Head_Tongue_Tongue"
+    ]
+  },
+  {
+    "id": "frenni_ufn",
+    "name": "Frenni (UFN)",
+    "kind": "character",
+    "adult": false,
+    "glb": "res://assets/characters/frenni_ufn/frenni_ufn.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "Sex Selection Breath",
+      "Sex Selection Waiting"
+    ],
+    "idle": "Sex Selection Breath",
+    "tags": [
+      "perso",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {
+      "Bikini": [
+        "M__Bikini"
+      ],
+      "Nue": []
+    },
+    "default_outfit": "Bikini",
+    "hidden": [
+      "M__Armature_Hips_Spine_Chest_Neck_Head_Tongue_Tongue"
+    ]
+  },
+  {
+    "id": "frenni_ufn_scene",
+    "name": "Frenni sur scène (UFN)",
+    "kind": "character",
+    "adult": false,
+    "glb": "res://assets/characters/frenni_ufn_scene/frenni_ufn_scene.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "Sex Selection Breath",
+      "Sex Selection Waiting"
+    ],
+    "idle": "Sex Selection Breath",
+    "tags": [
+      "perso",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": [
+      "M__Armature_Hips_Spine_Chest_Neck_Head_Tongue_Tongue"
+    ]
+  },
+  {
+    "id": "marie_ufn",
+    "name": "Marie (UFN)",
+    "kind": "character",
+    "adult": false,
+    "glb": "res://assets/characters/marie_ufn/marie_ufn.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "Sex Selection Breath",
+      "Sex Selection Waiting"
+    ],
+    "idle": "Sex Selection Breath",
+    "tags": [
+      "perso",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {
+      "Grenouillère": [
+        "M__Onesie"
+      ],
+      "Bikini": [
+        "M__Bikini"
+      ],
+      "Nue": []
+    },
+    "default_outfit": "Bikini",
+    "hidden": [
+      "M__Armature_Hips_Spine_Chest_Neck_Head_Tongue_Tongue",
+      "M__Armature_Hips_Spine_Chest_Right_shoulder_Right_arm_Right_elbow_Right_wrist_BB_BB",
+      "M__Armature_Hips_Spine_Chest_Right_shoulder_Right_arm_Right_elbow_Right_wrist_BB_Strings",
+      "M__worldSpace_Container_Box_Box"
+    ]
+  },
+  {
+    "id": "type0_ufn",
+    "name": "Type 0 maillot (UFN)",
+    "kind": "character",
+    "adult": false,
+    "glb": "res://assets/characters/type0_ufn/type0_ufn.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "Jumpscare_Pose",
+      "Sex Selection Breath",
+      "Sex Selection Waiting"
+    ],
+    "idle": "Sex Selection Breath",
+    "tags": [
+      "perso",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {
+      "Bikini": [
+        "M__Bikini"
+      ],
+      "Nue": []
+    },
+    "default_outfit": "Bikini",
+    "hidden": [
+      "M__Armature_Hips_Spine_Chest_Left_shoulder_Left_arm_Left_elbow_Left_wrist_Detatched_Head_Type_0",
+      "M__Armature_Hips_Spine_Chest_Neck_Head_Tongue_Tongue"
+    ]
+  },
+  {
+    "id": "scene_ufn_bonfie_fellation",
+    "name": "Bonfie - fellation (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_bonfie_fellation/scene_ufn_bonfie_fellation.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarBlowjob",
+      "KarBlowjob_finish"
+    ],
+    "idle": "KarBlowjob",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_bonfie_main",
+    "name": "Bonfie - branlette (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_bonfie_main/scene_ufn_bonfie_main.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "DarlingHandjob",
+      "DarlingHandjob_finish"
+    ],
+    "idle": "DarlingHandjob",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_bonfie_missionnaire",
+    "name": "Bonfie - missionnaire (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_bonfie_missionnaire/scene_ufn_bonfie_missionnaire.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarMissionaryPussy",
+      "KarMissionaryPussy_finish"
+    ],
+    "idle": "KarMissionaryPussy",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_bonfie_cowgirl",
+    "name": "Bonfie - cowgirl plaquée (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_bonfie_cowgirl/scene_ufn_bonfie_cowgirl.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarPinnedCowgirl",
+      "KarPinnedCowgirl_finish"
+    ],
+    "idle": "KarPinnedCowgirl",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_bonfie_seins",
+    "name": "Bonfie - entre les seins (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_bonfie_seins/scene_ufn_bonfie_seins.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarTitjob",
+      "KarTitjob_finish"
+    ],
+    "idle": "KarTitjob",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_chiku_fellation",
+    "name": "Chiku - fellation (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_chiku_fellation/scene_ufn_chiku_fellation.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarBlowjob",
+      "KarBlowjob_finish"
+    ],
+    "idle": "KarBlowjob",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_chiku_main",
+    "name": "Chiku - branlette (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_chiku_main/scene_ufn_chiku_main.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "DarlingHandjob",
+      "DarlingHandjob_finish"
+    ],
+    "idle": "DarlingHandjob",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_chiku_missionnaire",
+    "name": "Chiku - missionnaire (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_chiku_missionnaire/scene_ufn_chiku_missionnaire.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarMissionaryPussy",
+      "KarMissionaryPussy_finish"
+    ],
+    "idle": "KarMissionaryPussy",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_chiku_cowgirl",
+    "name": "Chiku - cowgirl plaquée (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_chiku_cowgirl/scene_ufn_chiku_cowgirl.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarPinnedCowgirl",
+      "KarPinnedCowgirl_finish"
+    ],
+    "idle": "KarPinnedCowgirl",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_chiku_seins",
+    "name": "Chiku - entre les seins (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_chiku_seins/scene_ufn_chiku_seins.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarTitjob",
+      "KarTitjob_finish"
+    ],
+    "idle": "KarTitjob",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_fexa_fellation",
+    "name": "Fexa - fellation (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_fexa_fellation/scene_ufn_fexa_fellation.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarBlowjob",
+      "KarBlowjob_finish"
+    ],
+    "idle": "KarBlowjob",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_fexa_main",
+    "name": "Fexa - branlette (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_fexa_main/scene_ufn_fexa_main.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "DarlingHandjob",
+      "DarlingHandjob_finish"
+    ],
+    "idle": "DarlingHandjob",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_fexa_missionnaire",
+    "name": "Fexa - missionnaire (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_fexa_missionnaire/scene_ufn_fexa_missionnaire.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarMissionaryPussy",
+      "KarMissionaryPussy_finish"
+    ],
+    "idle": "KarMissionaryPussy",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_fexa_cowgirl",
+    "name": "Fexa - cowgirl plaquée (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_fexa_cowgirl/scene_ufn_fexa_cowgirl.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarPinnedCowgirl",
+      "KarPinnedCowgirl_finish"
+    ],
+    "idle": "KarPinnedCowgirl",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_fexa_seins",
+    "name": "Fexa - entre les seins (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_fexa_seins/scene_ufn_fexa_seins.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarTitjob",
+      "KarTitjob_finish"
+    ],
+    "idle": "KarTitjob",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_frenni_fellation",
+    "name": "Frenni - fellation (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_frenni_fellation/scene_ufn_frenni_fellation.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarBlowjob",
+      "KarBlowjob_finish"
+    ],
+    "idle": "KarBlowjob",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_frenni_main",
+    "name": "Frenni - branlette (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_frenni_main/scene_ufn_frenni_main.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "DarlingHandjob",
+      "DarlingHandjob_finish"
+    ],
+    "idle": "DarlingHandjob",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_frenni_missionnaire",
+    "name": "Frenni - missionnaire (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_frenni_missionnaire/scene_ufn_frenni_missionnaire.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarMissionaryPussy",
+      "KarMissionaryPussy_finish"
+    ],
+    "idle": "KarMissionaryPussy",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_frenni_cowgirl",
+    "name": "Frenni - cowgirl plaquée (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_frenni_cowgirl/scene_ufn_frenni_cowgirl.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarPinnedCowgirl",
+      "KarPinnedCowgirl_finish"
+    ],
+    "idle": "KarPinnedCowgirl",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_frenni_seins",
+    "name": "Frenni - entre les seins (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_frenni_seins/scene_ufn_frenni_seins.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarTitjob",
+      "KarTitjob_finish"
+    ],
+    "idle": "KarTitjob",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_marie_fellation",
+    "name": "Marie - fellation (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_marie_fellation/scene_ufn_marie_fellation.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarBlowjob",
+      "KarBlowjob_finish"
+    ],
+    "idle": "KarBlowjob",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_marie_main",
+    "name": "Marie - branlette (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_marie_main/scene_ufn_marie_main.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "DarlingHandjob",
+      "DarlingHandjob_finish"
+    ],
+    "idle": "DarlingHandjob",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_marie_missionnaire",
+    "name": "Marie - missionnaire (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_marie_missionnaire/scene_ufn_marie_missionnaire.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarMissionaryPussy",
+      "KarMissionaryPussy_finish"
+    ],
+    "idle": "KarMissionaryPussy",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_marie_cowgirl",
+    "name": "Marie - cowgirl plaquée (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_marie_cowgirl/scene_ufn_marie_cowgirl.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarPinnedCowgirl",
+      "KarPinnedCowgirl_finish"
+    ],
+    "idle": "KarPinnedCowgirl",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_marie_seins",
+    "name": "Marie - entre les seins (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_marie_seins/scene_ufn_marie_seins.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarTitjob",
+      "KarTitjob_finish"
+    ],
+    "idle": "KarTitjob",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_type0_fellation",
+    "name": "Type 0 - fellation (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_type0_fellation/scene_ufn_type0_fellation.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarBlowjob",
+      "KarBlowjob_finish"
+    ],
+    "idle": "KarBlowjob",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_type0_main",
+    "name": "Type 0 - branlette (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_type0_main/scene_ufn_type0_main.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "DarlingHandjob",
+      "DarlingHandjob_finish"
+    ],
+    "idle": "DarlingHandjob",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_type0_missionnaire",
+    "name": "Type 0 - missionnaire (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_type0_missionnaire/scene_ufn_type0_missionnaire.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarMissionaryPussy",
+      "KarMissionaryPussy_finish"
+    ],
+    "idle": "KarMissionaryPussy",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_type0_cowgirl",
+    "name": "Type 0 - cowgirl plaquée (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_type0_cowgirl/scene_ufn_type0_cowgirl.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarPinnedCowgirl",
+      "KarPinnedCowgirl_finish"
+    ],
+    "idle": "KarPinnedCowgirl",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_ufn_type0_seins",
+    "name": "Type 0 - entre les seins (UFN)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_ufn_type0_seins/scene_ufn_type0_seins.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KarTitjob",
+      "KarTitjob_finish"
+    ],
+    "idle": "KarTitjob",
+    "tags": [
+      "scene",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
   }
 ]

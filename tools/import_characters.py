@@ -54,6 +54,12 @@ def outfit_meshes(outfits, meshes):
             for label, prefixes in outfits.items()}
 
 
+def wanted_clips(controller_clips, spec):
+    """The controller's clips, then the manifest's "extra_clips" (Humanoid clips play on any
+    Humanoid avatar, so a character can borrow another one's)."""
+    return list(controller_clips) + [c for c in spec.get("extra_clips", []) if c not in controller_clips]
+
+
 def allowed_clips(clips, blocklist_path, inventory_paths):
     out = []
     for c in clips:
@@ -113,7 +119,7 @@ def import_one(spec, env, data_dir, source):
                             if component(g, "SkinnedMeshRenderer") and component(g, "SkinnedMeshRenderer").m_Mesh.path_id
                             and (not scene or is_active(p, inactive))], scene=scene)
     inventories = sorted((TOOLS.parent / "docs").glob("inventory-*-animations.md"))
-    clips = allowed_clips(controller_clip_names(go), str(single.BLOCKLIST), inventories)
+    clips = allowed_clips(wanted_clips(controller_clip_names(go), spec), str(single.BLOCKLIST), inventories)
     out_dir = TOOLS.parent / "game" / "assets" / "characters" / spec["id"]
     out_dir.mkdir(parents=True, exist_ok=True)
     anims = [clip_yaml(c, out_dir) for c in clips]

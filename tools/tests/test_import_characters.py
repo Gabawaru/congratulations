@@ -88,3 +88,10 @@ def test_inactive_objects_and_their_children_are_inactive():
     assert not ic.is_active("Onesie", inactive)
     assert not ic.is_active("Marie/Bikini/Strap", inactive)
     assert ic.is_active("OnesieX", inactive)
+
+
+def test_extra_clips_are_added_after_the_controller_ones():
+    # Humanoid clips fit every Humanoid avatar: a character whose controller only has a
+    # jumpscare pose borrows the selection-screen idles.
+    assert ic.wanted_clips(["Jumpscare_Pose"], {"extra_clips": ["Breath", "Jumpscare_Pose"]}) == ["Jumpscare_Pose", "Breath"]
+    assert ic.wanted_clips(["A"], {}) == ["A"]

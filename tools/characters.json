@@ -584,6 +584,562 @@
     "hidden": [
      "Armature/Hips/Spine/Chest/Left shoulder/Left arm/Left elbow/Left wrist/Detatched Head"
     ]
+   },
+   {
+    "id": "bonfie_ufn",
+    "name": "Bonfie (UFN)",
+    "file": "level1",
+    "path_id": 8630,
+    "tags": [
+     "perso",
+     "ufn"
+    ],
+    "idle": "Sex Selection Breath",
+    "extra_clips": [
+     "Sex Selection Breath",
+     "Sex Selection Waiting"
+    ],
+    "default_outfit": "Bikini",
+    "outfits": {
+     "Bikini": [
+      "Bikini"
+     ],
+     "Nue": []
+    },
+    "hidden": [
+     "Armature/Hips/Spine/Chest/Neck/Head/Tongue"
+    ]
+   },
+   {
+    "id": "chiku_ufn",
+    "name": "Chiku (UFN)",
+    "file": "level1",
+    "path_id": 9443,
+    "tags": [
+     "perso",
+     "ufn"
+    ],
+    "idle": "Sex Selection Breath",
+    "extra_clips": [
+     "Sex Selection Breath",
+     "Sex Selection Waiting"
+    ],
+    "default_outfit": "Tablier",
+    "outfits": {
+     "Tablier": [
+      "Apron",
+      "Armature/Hips/Spine/Chest/Left shoulder/Left arm/Left elbow/Left wrist/Pizza Box",
+      "Armature/Hips/Spine/Chest/Right shoulder/Right arm/Right elbow/Right wrist/Pizza Slice"
+     ],
+     "Bikini": [
+      "Bikini",
+      "Floaties"
+     ],
+     "Nue": []
+    },
+    "hidden": [
+     "Armature/Hips/Spine/Chest/Neck/Head/Tongue"
+    ]
+   },
+   {
+    "id": "fexa_ufn",
+    "name": "Fexa (UFN)",
+    "file": "level1",
+    "path_id": 8502,
+    "tags": [
+     "perso",
+     "ufn"
+    ],
+    "idle": "Sex Selection Breath",
+    "extra_clips": [
+     "Sex Selection Breath",
+     "Sex Selection Waiting"
+    ],
+    "default_outfit": "Veste",
+    "outfits": {
+     "Veste": [
+      "Jacket",
+      "Armature/Hips/Accordion"
+     ],
+     "Bikini": [
+      "Bikini"
+     ],
+     "Nue": []
+    },
+    "hidden": [
+     "Armature/Hips/Spine/Chest/Neck/Head/Tongue"
+    ]
+   },
+   {
+    "id": "frenni_ufn",
+    "name": "Frenni (UFN)",
+    "file": "level1",
+    "path_id": 16721,
+    "tags": [
+     "perso",
+     "ufn"
+    ],
+    "idle": "Sex Selection Breath",
+    "extra_clips": [
+     "Sex Selection Breath",
+     "Sex Selection Waiting"
+    ],
+    "default_outfit": "Bikini",
+    "outfits": {
+     "Bikini": [
+      "Bikini"
+     ],
+     "Nue": []
+    },
+    "hidden": [
+     "Armature/Hips/Spine/Chest/Neck/Head/Tongue"
+    ]
+   },
+   {
+    "id": "frenni_ufn_scene",
+    "name": "Frenni sur scène (UFN)",
+    "file": "level1",
+    "path_id": 8484,
+    "tags": [
+     "perso",
+     "ufn"
+    ],
+    "idle": "Sex Selection Breath",
+    "extra_clips": [
+     "Sex Selection Breath",
+     "Sex Selection Waiting"
+    ],
+    "default_outfit": null,
+    "outfits": {},
+    "hidden": [
+     "Armature/Hips/Spine/Chest/Neck/Head/Tongue"
+    ]
+   },
+   {
+    "id": "marie_ufn",
+    "name": "Marie (UFN)",
+    "file": "level1",
+    "path_id": 5407,
+    "tags": [
+     "perso",
+     "ufn"
+    ],
+    "idle": "Sex Selection Breath",
+    "extra_clips": [
+     "Sex Selection Breath",
+     "Sex Selection Waiting"
+    ],
+    "default_outfit": "Bikini",
+    "outfits": {
+     "Grenouillère": [
+      "Onesie"
+     ],
+     "Bikini": [
+      "Bikini"
+     ],
+     "Nue": []
+    },
+    "hidden": [
+     "Armature/Hips/Spine/Chest/Neck/Head/Tongue",
+     "Armature/Hips/Spine/Chest/Right shoulder/Right arm/Right elbow/Right wrist/BB",
+     "worldSpace"
+    ]
+   },
+   {
+    "id": "type0_ufn",
+    "name": "Type 0 maillot (UFN)",
+    "file": "level1",
+    "path_id": 17167,
+    "tags": [
+     "perso",
+     "ufn"
+    ],
+    "idle": "Sex Selection Breath",
+    "extra_clips": [
+     "Sex Selection Breath",
+     "Sex Selection Waiting"
+    ],
+    "default_outfit": "Bikini",
+    "outfits": {
+     "Bikini": [
+      "Bikini"
+     ],
+     "Nue": []
+    },
+    "hidden": [
+     "Armature/Hips/Spine/Chest/Neck/Head/Tongue",
+     "Armature/Hips/Spine/Chest/Left shoulder/Left arm/Left elbow/Left wrist/Detatched Head"
+    ]
+   },
+   {
+    "id": "scene_ufn_bonfie_fellation",
+    "name": "Bonfie - fellation (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 145,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_bonfie_main",
+    "name": "Bonfie - branlette (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 69,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_bonfie_missionnaire",
+    "name": "Bonfie - missionnaire (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 74,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_bonfie_cowgirl",
+    "name": "Bonfie - cowgirl plaquée (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 503,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_bonfie_seins",
+    "name": "Bonfie - entre les seins (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 533,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_chiku_fellation",
+    "name": "Chiku - fellation (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 87,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_chiku_main",
+    "name": "Chiku - branlette (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 742,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_chiku_missionnaire",
+    "name": "Chiku - missionnaire (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 496,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_chiku_cowgirl",
+    "name": "Chiku - cowgirl plaquée (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 610,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_chiku_seins",
+    "name": "Chiku - entre les seins (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 28,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_fexa_fellation",
+    "name": "Fexa - fellation (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 56,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_fexa_main",
+    "name": "Fexa - branlette (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 619,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_fexa_missionnaire",
+    "name": "Fexa - missionnaire (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 515,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_fexa_cowgirl",
+    "name": "Fexa - cowgirl plaquée (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 474,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_fexa_seins",
+    "name": "Fexa - entre les seins (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 472,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_frenni_fellation",
+    "name": "Frenni - fellation (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 773,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_frenni_main",
+    "name": "Frenni - branlette (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 375,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_frenni_missionnaire",
+    "name": "Frenni - missionnaire (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 253,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_frenni_cowgirl",
+    "name": "Frenni - cowgirl plaquée (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 432,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_frenni_seins",
+    "name": "Frenni - entre les seins (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 86,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_marie_fellation",
+    "name": "Marie - fellation (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 741,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": [
+     "Kar/Armature/Hips/Spine/Chest/Right shoulder/Right arm/Right elbow/Right wrist/BB"
+    ]
+   },
+   {
+    "id": "scene_ufn_marie_main",
+    "name": "Marie - branlette (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 649,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": [
+     "Kar/Armature/Hips/Spine/Chest/Right shoulder/Right arm/Right elbow/Right wrist/BB"
+    ]
+   },
+   {
+    "id": "scene_ufn_marie_missionnaire",
+    "name": "Marie - missionnaire (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 308,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": [
+     "Kar/Armature/Hips/Spine/Chest/Right shoulder/Right arm/Right elbow/Right wrist/BB"
+    ]
+   },
+   {
+    "id": "scene_ufn_marie_cowgirl",
+    "name": "Marie - cowgirl plaquée (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 701,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": [
+     "Kar/Armature/Hips/Spine/Chest/Right shoulder/Right arm/Right elbow/Right wrist/BB"
+    ]
+   },
+   {
+    "id": "scene_ufn_marie_seins",
+    "name": "Marie - entre les seins (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 622,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": [
+     "Kar/Armature/Hips/Spine/Chest/Right shoulder/Right arm/Right elbow/Right wrist/BB"
+    ]
+   },
+   {
+    "id": "scene_ufn_type0_fellation",
+    "name": "Type 0 - fellation (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 396,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_type0_main",
+    "name": "Type 0 - branlette (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 350,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_type0_missionnaire",
+    "name": "Type 0 - missionnaire (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 15,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_type0_cowgirl",
+    "name": "Type 0 - cowgirl plaquée (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 183,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
+   },
+   {
+    "id": "scene_ufn_type0_seins",
+    "name": "Type 0 - entre les seins (UFN)",
+    "kind": "scene",
+    "file": "level1",
+    "path_id": 484,
+    "tags": [
+     "scene",
+     "ufn"
+    ],
+    "hidden": []
    }
   ]
  }
