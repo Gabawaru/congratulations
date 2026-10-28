@@ -2,15 +2,56 @@ extends Node3D
 # Sandbox map: 200 x 200 m ground, sun, default sky, and 4 crates to play with.
 
 const GROUND_SIZE := 200.0
+const SPAWN_DISTANCE := 3.0
+const MenuScene := preload("res://scenes/spawn_menu.tscn")
+# Physical position of QWERTY's Q (GMod's spawn key): the "A" key on AZERTY, so it never
+# collides with the movement keys, which are physical positions too.
+const MENU_KEY := KEY_Q
 
 @onready var spawner: Node3D = $Spawner
+@onready var player: CharacterBody3D = $Player
+
+var menu: Control
+var status_label: Label
 
 
 func _ready() -> void:
 	_build_environment()
 	_build_ground()
+	_build_hud()
 	for i in 4:
 		spawner.spawn("crate", Transform3D(Basis(), Vector3(-3.0 + i * 2.0, 0.5, -4.0)))
+
+
+func spawn_in_front(id: String) -> void:
+	var forward := -player.global_basis.z
+	var pos := player.global_position + forward * SPAWN_DISTANCE + Vector3.UP * 0.5
+	spawner.spawn(id, Transform3D(player.global_basis, pos))
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == MENU_KEY:
+		menu.toggle()
+
+
+func _build_hud() -> void:
+	var hud := CanvasLayer.new()
+	add_child(hud)
+	var crosshair := Label.new()
+	crosshair.text = "+"
+	crosshair.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	hud.add_child(crosshair)
+	status_label = Label.new()
+	# The headless display server (tests) cannot map physical keys to labels.
+	var key := "Q" if DisplayServer.get_name() == "headless" \
+		else OS.get_keycode_string(DisplayServer.keyboard_get_label_from_physical(MENU_KEY))
+	status_label.text = "%s : menu  |  clic : outil  |  molette : changer d'outil  |  E : poser  |  V : vue  |  F : lampe  |  N : vol" % key
+	status_label.position = Vector2(16, 16)
+	hud.add_child(status_label)
+	menu = MenuScene.instantiate()
+	hud.add_child(menu)
+	menu.spawn_requested.connect(spawn_in_front)
+	player.tool_gun.status_changed.connect(func(text): status_label.text = text)
 
 
 func _build_environment() -> void:
