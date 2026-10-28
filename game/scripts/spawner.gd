@@ -4,6 +4,8 @@ extends Node3D
 # can aim at them) and play their idle animation. Every spawned root carries meta "catalog_id".
 
 const GlbLoader := preload("res://scripts/glb_loader.gd")
+const TOON := preload("res://shaders/toon.gdshader")
+const TOON_OUTLINE := preload("res://shaders/toon_outline.gdshader")
 const CHARACTER_RADIUS := 0.35
 const CHARACTER_HEIGHT := 1.75
 
@@ -71,6 +73,7 @@ func _make_character(entry: Dictionary) -> Node3D:
 	var model := GlbLoader.load_glb(entry["glb"])
 	if model == null:
 		return null
+	_apply_toon(model)
 	var root := Node3D.new()
 	root.add_child(model)
 	var body := StaticBody3D.new()
@@ -83,6 +86,23 @@ func _make_character(entry: Dictionary) -> Node3D:
 	body.add_child(col)
 	root.add_child(body)
 	return root
+
+
+# Replaces each surface's glTF material by the toon shader, keeping its texture and color.
+func _apply_toon(model: Node3D) -> void:
+	var outline := ShaderMaterial.new()
+	outline.shader = TOON_OUTLINE
+	for mi in model.find_children("*", "MeshInstance3D", true, false):
+		for i in mi.mesh.get_surface_count():
+			var src: Material = mi.mesh.surface_get_material(i)
+			var toon := ShaderMaterial.new()
+			toon.shader = TOON
+			if src is BaseMaterial3D:
+				toon.set_shader_parameter("albedo_texture", src.albedo_texture)
+				toon.set_shader_parameter("albedo_color", src.albedo_color)
+				toon.set_shader_parameter("alpha_scissor", src.alpha_scissor_threshold)
+			toon.next_pass = outline
+			mi.set_surface_override_material(i, toon)
 
 
 func _bounds(model: Node3D) -> AABB:

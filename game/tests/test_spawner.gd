@@ -41,3 +41,36 @@ func test_spawn_character_plays_idle() -> String:
 	if not has_body:
 		return "character should have a StaticBody3D to be aimed at"
 	return "" if current == "SALUDO Bonfie edit" else "idle not playing (current: '%s')" % current
+
+
+func test_character_uses_toon_material() -> String:
+	var s := _spawner()
+	var bonfie: Node3D = s.spawn("bonfie_waitress", Transform3D())
+	var reference: Node3D = preload("res://scripts/glb_loader.gd").load_glb(
+		Engine.get_main_loop().root.get_node("Catalog").get_entry("bonfie_waitress")["glb"])
+	var originals := {}
+	for mi in reference.find_children("*", "MeshInstance3D", true, false):
+		for i in mi.mesh.get_surface_count():
+			var m: Material = mi.mesh.surface_get_material(i)
+			originals["%s/%d" % [mi.name, i]] = m.albedo_texture if m is BaseMaterial3D else null
+	reference.free()
+	var problem := ""
+	var surfaces := 0
+	for mi in bonfie.find_children("*", "MeshInstance3D", true, false):
+		for i in mi.mesh.get_surface_count():
+			surfaces += 1
+			var mat: Material = mi.get_surface_override_material(i)
+			if not (mat is ShaderMaterial and mat.shader.resource_path == "res://shaders/toon.gdshader"):
+				problem = "%s surface %d is not using toon.gdshader" % [mi.name, i]
+				break
+			var want: Texture2D = originals.get("%s/%d" % [mi.name, i])
+			var got: Texture2D = mat.get_shader_parameter("albedo_texture")
+			if want != null and (got == null or got.get_size() != want.get_size()):
+				problem = "%s surface %d lost its original texture" % [mi.name, i]
+				break
+		if problem != "":
+			break
+	s.free()
+	if surfaces == 0:
+		return "bonfie has no surfaces"
+	return problem
