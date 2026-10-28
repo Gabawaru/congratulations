@@ -103,6 +103,15 @@ func _input(event: InputEvent) -> void:
 	if event.physical_keycode == TABLET_KEY or (event.physical_keycode == KEY_ESCAPE and tablet.visible):
 		tablet.toggle()
 		get_viewport().set_input_as_handled()
+	elif event.physical_keycode in [KEY_ENTER, KEY_KP_ENTER] and model.is_day_over():
+		_start_new_day()
+		get_viewport().set_input_as_handled()
+
+
+func _start_new_day() -> void:
+	model.start_new_day()
+	_spawn_left = 2.0
+	_summary.visible = false
 
 
 # Test bot: cooks whatever is pending and serves every ready dish to the customer who wants it.
@@ -174,7 +183,7 @@ func _on_day_ended(stats: Dictionary) -> void:
 	for c in customers():
 		c.leave()
 	if _summary:
-		_summary.text = "Fin du service\nServis : %d — Partis fâchés : %d — Gagné : %.2f €" % [
+		_summary.text = "Fin du service\nServis : %d — Partis fâchés : %d — Gagné : %.2f €\n\nEntrée : journée suivante" % [
 			stats["served"], stats["left_angry"], stats["earned"]]
 		_summary.visible = true
 	day_summary.emit(stats)

@@ -95,3 +95,27 @@ func test_spawn_menu_is_centered() -> String:
 	var problem := _centered(world.menu)
 	world.free()
 	return problem
+
+
+func test_next_day_resets_clock_keeps_money_and_upgrades() -> String:
+	var r := _restaurant()
+	r.model.money = 300.0
+	r.model.buy("oven")
+	r.model.day_time = r.model.DAY_LENGTH - 0.05
+	r.advance(0.1)
+	r.get_viewport().push_input(_key(KEY_ENTER))
+	var over: bool = r.model.is_day_over()
+	var t: float = r.model.day_time
+	var money: float = r.model.money
+	var oven: bool = r.model.has_upgrade("oven")
+	var served: int = r.model.stats["served"]
+	r.advance(25.0)
+	var spawning: bool = r.customers().size() > 0
+	r.free()
+	if over or t > 0.01:
+		return "Enter after the summary should start a new day (over=%s t=%.2f)" % [over, t]
+	if money != 180.0 or not oven:
+		return "money and upgrades must carry over (money=%.2f oven=%s)" % [money, oven]
+	if served != 0:
+		return "the new day's stats should start at zero"
+	return "" if spawning else "customers should arrive again on the new day"

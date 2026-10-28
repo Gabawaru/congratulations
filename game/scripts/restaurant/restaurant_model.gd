@@ -90,3 +90,10 @@ func tick(delta: float) -> void:
 
 func is_day_over() -> bool:
 	return _day_over
+
+
+# Next service day: clock and daily stats reset; money, prices and upgrades carry over.
+func start_new_day() -> void:
+	day_time = 0.0
+	_day_over = false
+	stats = {"served": 0, "left_angry": 0, "earned": 0.0}
