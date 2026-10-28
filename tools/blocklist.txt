@@ -1,0 +1,2 @@
+# Limites fermes : animations et scènes jamais importées (une par ligne, nom exact).
+CONTEN FEXA NO QUIERE!

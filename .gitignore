@@ -18,3 +18,4 @@ tools/Patcher/obj/
 tools/test/proj/bin/
 tools/test/proj/obj/
 .superpowers/
+game/assets/characters/**/*.anim.yaml
