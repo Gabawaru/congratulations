@@ -5,6 +5,8 @@ extends Node3D
 
 signal left(customer: Node3D)
 signal ordered(customer: Node3D)
+signal turnstile(customer: Node3D)
+signal stormed_out(customer: Node3D)
 
 enum State { ENTERING, QUEUING, ORDERED, SEATED_WAITING, EATING, LEAVING, GONE }
 
@@ -106,6 +108,7 @@ func _try_seat() -> void:
 func _leave(angry: bool) -> void:
 	if angry:
 		_model.stats["left_angry"] += 1
+		stormed_out.emit(self)
 	state = State.LEAVING
 	_path = [_route["turnstile_out"], _route["exit"]]
 
@@ -118,6 +121,8 @@ func _walk(delta: float) -> bool:
 		var d := to.length()
 		if d <= budget + ARRIVED:
 			position = _path.pop_front()
+			if position in [_route["turnstile_in"], _route["turnstile_out"]]:
+				turnstile.emit(self)
 			budget -= d
 		else:
 			position += to / d * budget

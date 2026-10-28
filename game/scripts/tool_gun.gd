@@ -11,6 +11,7 @@ const HOLD_DISTANCE := 2.5
 const REACH := 50.0
 const HOLD_STIFFNESS := 12.0
 const ROTATE_SPEED := 0.01
+const Sound := preload("res://scripts/sound.gd")
 
 var mode: Mode = Mode.GRAB
 var _held: Node3D = null
@@ -28,6 +29,8 @@ func grab(target: Node3D) -> void:
 
 
 func release() -> void:
+	if held() != null:
+		Sound.play("tool_drop")
 	_held = null
 
 
@@ -78,6 +81,7 @@ func next_pose(target: Node3D) -> String:
 
 func cycle_mode(step: int) -> void:
 	mode = wrapi(mode + step, 0, Mode.size()) as Mode
+	Sound.play("tool_mode")
 	_status("outil : %s" % MODE_NAMES[mode])
 
 

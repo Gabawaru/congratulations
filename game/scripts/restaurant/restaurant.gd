@@ -9,6 +9,7 @@ const Model := preload("res://scripts/restaurant/restaurant_model.gd")
 const Seating := preload("res://scripts/restaurant/seating.gd")
 const CustomerScript := preload("res://scripts/restaurant/customer.gd")
 const TabletScript := preload("res://scripts/restaurant/tablet.gd")
+const Sound := preload("res://scripts/sound.gd")
 
 const SPAWN_INTERVAL := 20.0
 const BUSY_SPAWN_INTERVAL := 10.0
@@ -33,6 +34,7 @@ var _staff: Node3D
 var _hud_status: Label
 var _hud_message: Label
 var _summary: Label
+var _was_ready := {}
 
 
 func _ready() -> void:
@@ -46,6 +48,7 @@ func _ready() -> void:
 	player.interactor.pending_orders = pending_orders
 	model.day_ended.connect(_on_day_ended)
 	_build_hud()
+	Sound.music("music_restaurant")
 
 
 func customers() -> Array:
@@ -68,8 +71,11 @@ func pending_orders() -> Array:
 
 func advance(delta: float) -> void:
 	model.tick(delta)
-	map.oven.tick(delta)
-	map.fountain.tick(delta)
+	for s in [map.oven, map.fountain]:
+		s.tick(delta)
+		if s.is_ready() and not _was_ready.get(s, false):
+			Sound.play("cook_done")
+		_was_ready[s] = s.is_ready()
 	if not model.is_day_over():
 		_spawn_left -= delta
 		if _spawn_left <= 0.0:
@@ -134,8 +140,11 @@ func _spawn_customer() -> void:
 	c.rng.seed = rng.randi()
 	c.setup(map.route(), seating, model)
 	c.ordered.connect(_on_ordered)
+	c.turnstile.connect(func(_c): Sound.play("turnstile", -4.0))
+	c.stormed_out.connect(func(_c): Sound.play("door_angry"))
 	_dress(c)
 	_customers_root.add_child(c)
+	Sound.play("door_in", -6.0)
 
 
 # Placeholder look until real customer models exist: an adult-sized capsule (1.75 m) in a random
@@ -169,6 +178,7 @@ func _dress(c: Node3D) -> void:
 
 
 func _on_ordered(c: Node3D) -> void:
+	Sound.play("order")
 	var bubble: Label3D = c.get_node_or_null("Bubble")
 	if bubble:
 		bubble.text = Model.MENU[c.order]["name"]
@@ -180,6 +190,7 @@ func _on_ordered(c: Node3D) -> void:
 
 
 func _on_day_ended(stats: Dictionary) -> void:
+	Sound.play("day_end")
 	for c in customers():
 		c.leave()
 	if _summary:

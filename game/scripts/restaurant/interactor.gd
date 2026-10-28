@@ -7,6 +7,7 @@ signal message(text: String)
 
 const REACH := 4.0
 const Model := preload("res://scripts/restaurant/restaurant_model.gd")
+const Sound := preload("res://scripts/sound.gd")
 
 var carried := ""
 var model: RefCounted
@@ -35,6 +36,7 @@ func _customer(c: Node) -> String:
 		return _say("Ce n'est pas sa commande (il veut : %s)" % dish_name)
 	var paid: float = c.serve(carried)
 	carried = ""
+	Sound.play("pay")
 	return _say("Servi : %s, +%.2f €" % [dish_name, paid])
 
 
@@ -43,11 +45,13 @@ func _station(s: Node) -> String:
 		if carried != "":
 			return _say("Tes mains sont pleines")
 		carried = s.take()
+		Sound.play("pickup")
 		return _say("Tu portes : %s" % Model.MENU[carried]["name"])
 	if s.is_busy():
 		return _say("%s : %d %%" % [Model.MENU[s.cooking()]["name"], int(s.progress() * 100)])
 	for item in pending_orders.call():
 		if s.start(item, model):
+			Sound.play("cook_start")
 			return _say("En cuisson : %s" % Model.MENU[item]["name"])
 	return _say("Aucune commande à préparer ici")
 

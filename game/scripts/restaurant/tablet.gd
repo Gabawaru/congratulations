@@ -5,6 +5,7 @@ signal upgrade_bought(id: String)
 
 const Model := preload("res://scripts/restaurant/restaurant_model.gd")
 const ONE_TIME_UPGRADES := ["oven"]
+const Sound := preload("res://scripts/sound.gd")
 
 var model: RefCounted
 
@@ -76,6 +77,7 @@ func refresh() -> void:
 
 func toggle() -> void:
 	visible = not visible
+	Sound.play("tablet_open" if visible else "tablet_close")
 	if visible:
 		refresh()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if visible else Input.MOUSE_MODE_CAPTURED

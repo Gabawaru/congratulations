@@ -5,6 +5,8 @@ extends CharacterBody3D
 
 const ToolGunScript := preload("res://scripts/tool_gun.gd")
 const InteractorScript := preload("res://scripts/restaurant/interactor.gd")
+const Sound := preload("res://scripts/sound.gd")
+const STEP_LENGTH := 0.5
 const EYE_HEIGHT := 1.6
 const THIRD_PERSON_DISTANCE := 3.0
 
@@ -16,6 +18,8 @@ const THIRD_PERSON_DISTANCE := 3.0
 @export var respawn_y := -50.0
 ## Sandbox tool (true) or restaurant interactor (false).
 @export var use_tool := true
+## Footstep sound role (see catalog/sounds.json).
+@export var step_role := "step_concrete"
 
 var spawn_point := Vector3(0, 1, 0)
 var fly_enabled := false:
@@ -31,6 +35,7 @@ var flashlight: SpotLight3D
 var tool_gun: Node3D
 var interactor: Node3D
 var _collision: CollisionShape3D
+var _step_left := STEP_LENGTH
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
 
@@ -128,4 +133,15 @@ func _physics_process(delta: float) -> void:
 			velocity.y = jump_speed
 	else:
 		velocity.y -= _gravity * delta
+	var before := global_position
 	move_and_slide()
+	if is_on_floor():
+		footsteps(Vector2(global_position.x - before.x, global_position.z - before.z).length())
+
+
+# One footstep sound every STEP_LENGTH metres walked.
+func footsteps(distance: float) -> void:
+	_step_left -= distance
+	while _step_left <= 0.0:
+		_step_left += STEP_LENGTH
+		Sound.play(step_role, -10.0)

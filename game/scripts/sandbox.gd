@@ -7,6 +7,7 @@ const MenuScene := preload("res://scenes/spawn_menu.tscn")
 # Physical position of QWERTY's Q (GMod's spawn key): the "A" key on AZERTY, so it never
 # collides with the movement keys, which are physical positions too.
 const MENU_KEY := KEY_Q
+const Sound := preload("res://scripts/sound.gd")
 
 @onready var spawner: Node3D = $Spawner
 @onready var player: CharacterBody3D = $Player
@@ -19,6 +20,7 @@ func _ready() -> void:
 	_build_environment()
 	_build_ground()
 	_build_hud()
+	Sound.music("music_sandbox")
 	for i in 4:
 		spawner.spawn("crate", Transform3D(Basis(), Vector3(-3.0 + i * 2.0, 0.5, -4.0)))
 

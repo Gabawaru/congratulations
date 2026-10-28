@@ -43,3 +43,59 @@ func test_music_loops_and_replaces() -> String:
 	if first == second:
 		return "music should switch tracks"
 	return "" if loops else "music should loop"
+
+
+func _restaurant() -> Node:
+	var r: Node = load("res://scenes/restaurant.tscn").instantiate()
+	(Engine.get_main_loop() as SceneTree).root.add_child(r)
+	return r
+
+
+func test_restaurant_plays_its_music() -> String:
+	var s := _sfx()
+	var r := _restaurant()
+	var stream: AudioStream = s.music_player().stream
+	var playing: bool = s.music_player().playing
+	r.free()
+	s.stop_music()
+	return "" if playing and stream == s.load_stream(s.files("music_restaurant")[0]) else "restaurant music should play"
+
+
+func test_service_plays_its_sounds() -> String:
+	var s := _sfx()
+	var r := _restaurant()
+	for i in 900:  # 90 s of service with the serving bot
+		r._bot_step()
+		r.advance(0.1)
+	r.free()
+	for role in ["door_in", "turnstile", "order", "cook_start", "cook_done", "pickup", "pay"]:
+		if not role in s.history:
+			return "missing sound '%s' during service (heard %s)" % [role, s.history]
+	return ""
+
+
+func test_tablet_sounds() -> String:
+	var s := _sfx()
+	var r := _restaurant()
+	r.tablet.toggle()
+	r.tablet.toggle()
+	r.free()
+	return "" if "tablet_open" in s.history and "tablet_close" in s.history else "tablet should click open and closed"
+
+
+func test_footsteps_every_half_meter() -> String:
+	var s := _sfx()
+	var p: CharacterBody3D = load("res://scenes/player.tscn").instantiate()
+	(Engine.get_main_loop() as SceneTree).root.add_child(p)
+	p.step_role = "step_wood"
+	p.footsteps(1.2)
+	p.free()
+	return "" if s.history.count("step_wood") == 2 else "1.2 m should give 2 steps, got %s" % [s.history]
+
+
+func test_tool_mode_change_blips() -> String:
+	var s := _sfx()
+	var tool: Node3D = load("res://scripts/tool_gun.gd").new()
+	tool.cycle_mode(1)
+	tool.free()
+	return "" if "tool_mode" in s.history else "changing tool mode should blip"
