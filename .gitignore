@@ -1,0 +1,20 @@
+# Games, extracted sources and heavy third-party tools (never committed)
+original/
+modded/
+sources/
+tools/venv/
+tools/godot/
+tools/assetripper/
+tools/world/
+tools/spike_godot/frames/
+tools/spike_godot/spike_strip.png
+game/.godot/
+*.glb
+__pycache__/
+tools/UFNMod/bin/
+tools/UFNMod/obj/
+tools/Patcher/bin/
+tools/Patcher/obj/
+tools/test/proj/bin/
+tools/test/proj/obj/
+.superpowers/
