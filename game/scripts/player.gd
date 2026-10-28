@@ -4,6 +4,7 @@ extends CharacterBody3D
 # walls: Space up, Ctrl down). Falling below respawn_y puts the player back at spawn_point.
 
 const ToolGunScript := preload("res://scripts/tool_gun.gd")
+const InteractorScript := preload("res://scripts/restaurant/interactor.gd")
 const EYE_HEIGHT := 1.6
 const THIRD_PERSON_DISTANCE := 3.0
 
@@ -13,6 +14,8 @@ const THIRD_PERSON_DISTANCE := 3.0
 @export var jump_speed := 4.5
 @export var mouse_sensitivity := 0.0025
 @export var respawn_y := -50.0
+## Sandbox tool (true) or restaurant interactor (false).
+@export var use_tool := true
 
 var spawn_point := Vector3(0, 1, 0)
 var fly_enabled := false:
@@ -26,6 +29,7 @@ var head: Node3D
 var camera: Camera3D
 var flashlight: SpotLight3D
 var tool_gun: Node3D
+var interactor: Node3D
 var _collision: CollisionShape3D
 var _gravity: float = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -52,8 +56,12 @@ func _ready() -> void:
 	flashlight.shadow_enabled = true
 	flashlight.visible = false
 	camera.add_child(flashlight)
-	tool_gun = ToolGunScript.new()
-	camera.add_child(tool_gun)
+	if use_tool:
+		tool_gun = ToolGunScript.new()
+		camera.add_child(tool_gun)
+	else:
+		interactor = InteractorScript.new()
+		camera.add_child(interactor)
 	spawn_point = global_position
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
@@ -76,7 +84,7 @@ func _register_actions() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		if Input.is_physical_key_pressed(KEY_R) and tool_gun.held() != null:
+		if tool_gun and Input.is_physical_key_pressed(KEY_R) and tool_gun.held() != null:
 			return  # R + mouse turns the held object instead of the view
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)

@@ -4,6 +4,7 @@ extends Node3D
 # tests can run it without a scene tree.
 
 signal left(customer: Node3D)
+signal ordered(customer: Node3D)
 
 enum State { ENTERING, QUEUING, ORDERED, SEATED_WAITING, EATING, LEAVING, GONE }
 
@@ -39,6 +40,7 @@ func step(delta: float) -> void:
 			if _walk(delta):
 				var items := _menu_items()
 				order = items[rng.randi_range(0, items.size() - 1)]
+				ordered.emit(self)
 				_try_seat()
 		State.QUEUING:
 			_waited += delta

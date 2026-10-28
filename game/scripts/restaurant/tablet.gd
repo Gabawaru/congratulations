@@ -13,8 +13,11 @@ var _upgrade_buttons := {}
 
 
 func _ready() -> void:
-	set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	custom_minimum_size = Vector2(560, 420)
+	# Centre anchors with explicit half-size offsets: the CENTER preset alone keeps the top-left
+	# corner at the screen centre when the size is set afterwards.
+	var half := Vector2(280, 210)
+	anchor_left = 0.5; anchor_right = 0.5; anchor_top = 0.5; anchor_bottom = 0.5
+	offset_left = -half.x; offset_right = half.x; offset_top = -half.y; offset_bottom = half.y
 	var panel := PanelContainer.new()
 	panel.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(panel)

@@ -26,13 +26,20 @@ case "${1:-}" in
   smoke)
     out="$ROOT/docs/captures"; mkdir -p "$out"
     log="$out/smoke.log"
-    { "$GODOT" --path "$GAME" res://scenes/sandbox.tscn --write-movie "$out/sandbox-$(date +%F).png"         --fixed-fps 30 --quit-after 300 --disable-vsync
+    day=$(date +%F)
+    { "$GODOT" --path "$GAME" res://scenes/sandbox.tscn --write-movie "$out/sandbox-$day.png" \
+        --fixed-fps 30 --quit-after 300 --disable-vsync
       "$GODOT" --path "$GAME" res://scenes/capture_sandbox.tscn --fixed-fps 30
+      # 30 s of service so customers are inside.
+      "$GODOT" --path "$GAME" res://scenes/restaurant.tscn --write-movie "$out/restaurant-$day.png" \
+        --fixed-fps 30 --quit-after 900 --disable-vsync
     } > "$log" 2>&1
     # Movie Maker numbers its frames (and writes a .wav); keep only the last frame as the dated screenshot.
-    rm -f "$out"/sandbox-*.wav
-    last=$(ls "$out"/sandbox-$(date +%F)*.png 2>/dev/null | sort | tail -1)
-    [ -n "$last" ] && mv "$last" "$out/sandbox-$(date +%F).png" && rm -f "$out"/sandbox-$(date +%F)0*.png
+    for scene in sandbox restaurant; do
+      rm -f "$out/$scene-$day.wav"
+      last=$(ls "$out/$scene-$day"*.png 2>/dev/null | sort | tail -1)
+      [ -n "$last" ] && mv "$last" "$out/$scene-$day.png" && rm -f "$out/$scene-$day"0*.png
+    done
     if grep -E "ERROR|SCRIPT ERROR" "$log"; then echo "smoke: FAIL (see $log)"; exit 1; fi
     echo "smoke: OK ($(ls "$out"/*.png | wc -l) captures in docs/captures)"
     ;;

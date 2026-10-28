@@ -47,6 +47,3 @@ func take() -> String:
 	_cooking = ""
 	return dish
 
-
-func _physics_process(delta: float) -> void:
-	tick(delta)

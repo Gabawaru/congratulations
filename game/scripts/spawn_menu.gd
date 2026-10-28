@@ -12,8 +12,9 @@ var catalog: Node  # defaults to the Catalog autoload; tests inject their own
 func _ready() -> void:
 	if catalog == null:
 		catalog = get_node("/root/Catalog")
-	set_anchors_and_offsets_preset(Control.PRESET_CENTER)
-	custom_minimum_size = Vector2(720, 460)
+	var half := Vector2(360, 230)  # centred with explicit half-size offsets
+	anchor_left = 0.5; anchor_right = 0.5; anchor_top = 0.5; anchor_bottom = 0.5
+	offset_left = -half.x; offset_right = half.x; offset_top = -half.y; offset_bottom = half.y
 	visible = false
 	build()
 
