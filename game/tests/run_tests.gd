@@ -5,8 +5,21 @@ extends SceneTree
 
 const TESTS_DIR := "res://tests"
 
+# A GDScript runtime error aborts the test but returns the type's default value ("" for String),
+# which would read as a pass. Every error is captured here; script errors fail the test.
+# Tests read the current test's log through Engine.get_meta("test_log") (Array of [type, text]).
+class ErrorCatcher extends Logger:
+	func _log_error(_function: String, _file: String, _line: int, code: String, rationale: String,
+			_editor_notify: bool, error_type: int, _script_backtraces: Array) -> void:
+		Engine.get_meta("test_log").append([error_type, code if rationale == "" else rationale])
+
+	func _log_message(_message: String, _error: bool) -> void:
+		pass
+
 
 func _initialize() -> void:
+	Engine.set_meta("test_log", [])
+	OS.add_logger(ErrorCatcher.new())
 	# Autoloads join the tree on the first frame; run after it.
 	process_frame.connect(_run, CONNECT_ONE_SHOT)
 
@@ -30,8 +43,13 @@ func _run() -> void:
 			var label := "%s::%s" % [file, name]
 			if only != "" and not label.contains(only):
 				continue
+			Engine.get_meta("test_log").clear()
 			var suite: Object = script.new()
 			var result: Variant = await suite.call(name)
+			for entry in Engine.get_meta("test_log"):
+				if entry[0] == Logger.ERROR_TYPE_SCRIPT:
+					result = "script error: %s" % entry[1]
+					break
 			if result is String and result == "":
 				passed += 1
 				print("PASS ", label)

@@ -1,0 +1,8 @@
+[
+  {"id": "crate", "name": "Caisse", "kind": "prop", "glb": null, "shape": "box", "size": [1, 1, 1],
+   "animations": [], "idle": null, "tags": ["objet"], "child": false, "source": "builtin"},
+  {"id": "ball", "name": "Ballon", "kind": "prop", "glb": null, "shape": "sphere", "size": [0.5, 0.5, 0.5],
+   "animations": [], "idle": null, "tags": ["objet"], "child": false, "source": "builtin"},
+  {"id": "barrel", "name": "Tonneau", "kind": "prop", "glb": null, "shape": "cylinder", "size": [0.6, 1, 0.6],
+   "animations": [], "idle": null, "tags": ["objet"], "child": false, "source": "builtin"}
+]
