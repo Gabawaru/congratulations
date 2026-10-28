@@ -6,6 +6,7 @@ const CustomerScript := preload("res://scripts/restaurant/customer.gd")
 
 func _restaurant() -> Node:
 	var r: Node = load("res://scenes/restaurant.tscn").instantiate()
+	r.save_path = ""
 	(Engine.get_main_loop() as SceneTree).root.add_child(r)
 	return r
 

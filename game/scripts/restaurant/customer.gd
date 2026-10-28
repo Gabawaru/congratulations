@@ -17,6 +17,7 @@ const ARRIVED := 0.05
 var state := State.ENTERING
 var order := ""
 var patience := 60.0
+var reception_available := true
 var rng := RandomNumberGenerator.new()
 
 var _route := {}
@@ -40,6 +41,11 @@ func step(delta: float) -> void:
 	match state:
 		State.ENTERING:
 			if _walk(delta):
+				if not reception_available:
+					_waited += delta
+					if _waited > patience:
+						_leave(true)
+					return
 				var items := _menu_items()
 				order = items[rng.randi_range(0, items.size() - 1)]
 				ordered.emit(self)

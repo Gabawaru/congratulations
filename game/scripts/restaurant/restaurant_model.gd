@@ -14,6 +14,7 @@ const UPGRADES := {
 	"table": {"name": "Table en plus", "cost": 80.0},
 }
 const BASE_TABLES := 4
+const MAX_TABLES := 8
 const OVEN_SPEEDUP := 1.5
 const DAY_LENGTH := 360.0
 const MAX_TIP := 0.2
@@ -48,6 +49,8 @@ func cook_time(item: String) -> float:
 
 
 func buy(upgrade_id: String) -> bool:
+	if (upgrade_id == "table" and table_count() >= MAX_TABLES) or (upgrade_id == "oven" and has_upgrade("oven")):
+		return false
 	var cost: float = UPGRADES[upgrade_id]["cost"]
 	if money < cost:
 		return false

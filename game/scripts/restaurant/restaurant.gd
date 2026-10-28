@@ -10,6 +10,13 @@ const Seating := preload("res://scripts/restaurant/seating.gd")
 const CustomerScript := preload("res://scripts/restaurant/customer.gd")
 const TabletScript := preload("res://scripts/restaurant/tablet.gd")
 const Sound := preload("res://scripts/sound.gd")
+const StaffScript := preload("res://scripts/restaurant/staff.gd")
+const Progress := preload("res://scripts/restaurant/progress.gd")
+
+@export var save_path := "user://restaurant-patron.json"
+var save_error := ""
+var _save_blocked := false
+var _save_left := 30.0
 
 const SPAWN_INTERVAL := 20.0
 const BUSY_SPAWN_INTERVAL := 10.0
@@ -31,6 +38,7 @@ var tablet: Control
 var _customers_root: Node3D
 var _spawn_left := 2.0
 var _staff: Node3D
+var staff: Node3D
 var _hud_status: Label
 var _hud_message: Label
 var _summary: Label
@@ -43,11 +51,15 @@ func _ready() -> void:
 	_customers_root.name = "Customers"
 	add_child(_customers_root)
 	_build_environment()
-	_staff = spawner.spawn(STAFF_ID, Transform3D(Basis(Vector3.UP, PI), map.staff_spot))
+	staff = StaffScript.new()
+	add_child(staff)
+	staff.setup(self)
+	_staff = staff.members.get(STAFF_ID, {}).get("node")
 	player.interactor.model = model
 	player.interactor.pending_orders = pending_orders
 	model.day_ended.connect(_on_day_ended)
 	_build_hud()
+	_load_progress()
 	Sound.music("music_restaurant")
 
 
@@ -66,25 +78,34 @@ func pending_orders() -> Array:
 		if s.is_busy():
 			wanted.erase(s.cooking())
 	wanted.erase(player.interactor.carried)
+	for dish: String in staff.held_dishes():
+		wanted.erase(dish)
 	return wanted
 
 
 func advance(delta: float) -> void:
-	model.tick(delta)
+	if staff.opened:
+		model.tick(delta)
 	for s in [map.oven, map.fountain]:
 		s.tick(delta)
 		if s.is_ready() and not _was_ready.get(s, false):
 			Sound.play("cook_done")
 		_was_ready[s] = s.is_ready()
-	if not model.is_day_over():
+	if staff.opened and not model.is_day_over():
 		_spawn_left -= delta
 		if _spawn_left <= 0.0:
 			_spawn_customer()
 			_spawn_left = BUSY_SPAWN_INTERVAL if model.table_count() > Model.BASE_TABLES else SPAWN_INTERVAL
 	for c in _customers_root.get_children():
+		c.reception_available = staff.has_role("accueil")
 		c.step(delta)
 		if c.state == CustomerScript.State.GONE:
 			c.queue_free()
+	staff.step(delta)
+	_save_left -= delta
+	if _save_left <= 0:
+		save_progress()
+		_save_left = 30.0
 	_update_hud()
 
 
@@ -116,8 +137,10 @@ func _input(event: InputEvent) -> void:
 
 func _start_new_day() -> void:
 	model.start_new_day()
+	staff.set_open(true)
 	_spawn_left = 2.0
 	_summary.visible = false
+	save_progress()
 
 
 # Test bot: cooks whatever is pending and serves every ready dish to the customer who wants it.
@@ -191,6 +214,7 @@ func _on_ordered(c: Node3D) -> void:
 
 func _on_day_ended(stats: Dictionary) -> void:
 	Sound.play("day_end")
+	staff.set_open(false)
 	for c in customers():
 		c.leave()
 	if _summary:
@@ -198,12 +222,14 @@ func _on_day_ended(stats: Dictionary) -> void:
 			stats["served"], stats["left_angry"], stats["earned"]]
 		_summary.visible = true
 	day_summary.emit(stats)
+	save_progress()
 
 
 func _on_upgrade(id: String) -> void:
 	if id == "table":
 		seating.resize(model.table_count())
 		map.set_table_count(model.table_count())
+	save_progress()
 
 
 func _build_environment() -> void:
@@ -245,6 +271,7 @@ func _build_hud() -> void:
 	hud.add_child(_summary)
 	tablet = TabletScript.new()
 	tablet.model = model
+	tablet.restaurant = self
 	tablet.visible = false
 	tablet.upgrade_bought.connect(_on_upgrade)
 	hud.add_child(tablet)
@@ -255,5 +282,55 @@ func _update_hud() -> void:
 	if _hud_status == null:
 		return
 	var hours := OPENING_HOUR + (CLOSING_HOUR - OPENING_HOUR) * minf(model.day_time / Model.DAY_LENGTH, 1.0)
-	_hud_status.text = "%02d:%02d  —  Caisse : %.2f €  —  Clients : %d" % [
-		int(hours), int(fmod(hours, 1.0) * 60.0), model.money, customers().size()]
+	_hud_status.text = "%s — %02d:%02d  —  Caisse : %.2f €  —  Clients : %d" % [
+		"OUVERT" if staff.opened else "FERMÉ", int(hours), int(fmod(hours, 1.0) * 60.0), model.money, customers().size()]
+
+func set_restaurant_open(value: bool) -> void:
+	if value and model.is_day_over():
+		_start_new_day()
+	staff.set_open(value)
+	if not value:
+		for client: Node in customers():
+			client.leave()
+	_update_hud()
+	save_progress()
+
+func assign_staff(id: String, role: String) -> bool:
+	if not staff.assign(id, role):
+		return false
+	save_progress()
+	return true
+
+func save_progress() -> void:
+	if save_path == "" or _save_blocked or staff == null:
+		return
+	var roles := {}
+	for id: String in staff.members:
+		roles[id] = staff.members[id].role
+	save_error = Progress.write(save_path, {"version": 1, "opened": staff.opened, "roles": roles,
+		"money": model.money, "prices": model.prices, "upgrades": model._upgrades})
+	if tablet:
+		tablet.refresh()
+
+func _load_progress() -> void:
+	if save_path == "":
+		return
+	var result := Progress.read(save_path)
+	if not result.ok:
+		_save_blocked = true
+		save_error = result.error
+	else:
+		var state: Dictionary = result.state
+		if not state.is_empty():
+			model.money = state.money
+			model.prices = state.prices.duplicate()
+			model._upgrades = state.upgrades.duplicate()
+			for id: String in state.roles:
+				staff.assign(id, state.roles[id])
+			staff.set_open(state.opened)
+			_on_upgrade("table")
+	tablet.refresh()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		save_progress()

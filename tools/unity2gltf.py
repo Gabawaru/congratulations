@@ -69,6 +69,24 @@ def mirror_quat(q):
     return [x, -y, -z, w]
 
 
+def skin_attributes(indices, weights, vertex_count):
+    joints = np.asarray(indices).reshape(vertex_count, -1)
+    values = np.asarray(weights, dtype=np.float32).reshape(vertex_count, -1)
+    if joints.shape != values.shape or not np.isfinite(values).all() or (values < 0).any() \
+            or (joints < 0).any() or (joints > 65535).any():
+        raise ValueError("Invalid skin joints or weights")
+    if joints.shape[1] > 4:
+        strongest = np.argsort(-values, axis=1)[:, :4]
+        joints = np.take_along_axis(joints, strongest, axis=1)
+        values = np.take_along_axis(values, strongest, axis=1)
+    padding = 4 - joints.shape[1]
+    joints = np.pad(joints, ((0, 0), (0, padding))).astype(np.uint16)
+    values = np.pad(values, ((0, 0), (0, padding)))
+    values[values.sum(1) == 0, 0] = 1
+    values /= values.sum(1, keepdims=True)
+    return joints, values
+
+
 def unity_matrix(m):
     return np.array([[m.e00, m.e01, m.e02, m.e03], [m.e10, m.e11, m.e12, m.e13],
                      [m.e20, m.e21, m.e22, m.e23], [m.e30, m.e31, m.e32, m.e33]], dtype=np.float64)
@@ -182,13 +200,14 @@ def main():
             uv = np.array(mh.m_UV0, dtype=np.float32).reshape(-1, 2)
             uv[:, 1] = 1 - uv[:, 1]  # Unity UV origin bottom-left, glTF top-left
             attrs.TEXCOORD_0 = blob.add(uv, FLOAT, "VEC2", 34962)
-        joints = np.array(mh.m_BoneIndices, dtype=np.uint16).reshape(-1, 4)
-        weights = np.array(mh.m_BoneWeights, dtype=np.float32).reshape(-1, 4)
-        weights /= np.maximum(weights.sum(1, keepdims=True), 1e-8)
+        joints, weights = skin_attributes(mh.m_BoneIndices, mh.m_BoneWeights, len(mh.m_Vertices))
         attrs.JOINTS_0 = blob.add(joints, USHORT, "VEC4", 34962)
         attrs.WEIGHTS_0 = blob.add(weights, FLOAT, "VEC4", 34962)
 
-        bones = [index[(b.deref().assets_file.name, b.path_id)] for b in smr.m_Bones]
+        # Some renderers retain extra bones that this mesh's skin never references.
+        bones = [index[(b.deref().assets_file.name, b.path_id)] for b in smr.m_Bones[:len(mesh.m_BindPose)]]
+        if len(bones) != len(mesh.m_BindPose) or joints.max() >= len(bones):
+            raise ValueError("Skin references a bone without a bind pose: " + rel)
         ibm = np.array([(S @ unity_matrix(m) @ S).T for m in mesh.m_BindPose], dtype=np.float32)  # column-major
         g.skins.append(Skin(joints=bones, inverseBindMatrices=blob.add(ibm.reshape(-1, 16), FLOAT, "MAT4"),
                             skeleton=bones[0]))

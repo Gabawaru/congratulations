@@ -1,4 +1,11 @@
 extends RefCounted
+
+func test_table_count_cannot_exceed_the_map_capacity() -> String:
+	var model := preload("res://scripts/restaurant/restaurant_model.gd").new()
+	model.money = 10000
+	for i in 12:
+		model.buy("table")
+	return "" if model.table_count() == 8 else "table upgrades must stop at the map's eight table slots"
 # RestaurantModel: menu, prices, money, upgrades, payment, day clock.
 
 const Model := preload("res://scripts/restaurant/restaurant_model.gd")

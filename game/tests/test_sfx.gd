@@ -47,6 +47,7 @@ func test_music_loops_and_replaces() -> String:
 
 func _restaurant() -> Node:
 	var r: Node = load("res://scenes/restaurant.tscn").instantiate()
+	r.save_path = ""
 	(Engine.get_main_loop() as SceneTree).root.add_child(r)
 	return r
 

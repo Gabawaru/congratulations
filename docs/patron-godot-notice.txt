@@ -1,0 +1,44 @@
+RESTAURANT GODOT - MODE PATRON
+
+Double-cliquer Jouer-Restaurant.bat, a cote de cette notice.
+C'est le projet Godot repris de Claude ; Jouer-Patron.bat lance l'autre version, le mod Unity.
+
+TAB : tablette de gestion. Dans l'onglet Equipe, affecter chacun a Accueil,
+Cuisine, Salle ou Pause, et ouvrir/fermer le restaurant.
+Configuration initiale : Bonfie a l'accueil, Chiku en cuisine, Fexa en salle,
+Frenni en pause. Tu peux changer ces affectations librement.
+
+Les employes ne sont pas decoratifs :
+- sans accueil, les nouveaux clients attendent puis repartent ;
+- la cuisine prepare les commandes sur les postes existants ;
+- le service recupere les plats et les apporte aux clients ;
+- la fermeture arrete les arrivees et met l'equipe en pause.
+Tu peux toujours participer au service avec E.
+
+Deplacements : ZQSD sur AZERTY / WASD sur QWERTY, ou les fleches.
+Souris : regarder. Shift : courir. Espace : sauter.
+V : changer de vue. F : lampe. Echap : fermer la tablette/liberer la souris.
+Menu et Ameliorations restent disponibles dans la tablette.
+Entree apres le bilan : journee suivante.
+
+SAUVEGARDE
+Affectations, ouverture, argent, tarifs et ameliorations sont sauvegardes
+lors des commandes de gestion, toutes les 30 secondes et a la fermeture normale.
+Une nouvelle session commence une nouvelle journee avec ces acquis conserves.
+Les clients et plats en cours ne sont pas recharges.
+Chemin habituel :
+%APPDATA%\Godot\app_userdata\Sandbox Resto\restaurant-patron.json
+La copie precedente est conservee dans restaurant-patron.json.bak.
+En cas d'interruption, une copie temporaire valide ou le backup est recupere.
+Une sauvegarde principale illisible est preservee et signalee dans la tablette.
+
+RESSOURCES
+Bonfie, Chiku, Fexa et Frenni figurent aussi dans le catalogue du sandbox.
+Le sandbox original reste accessible via UFN-mod\jouer-sandbox.bat.
+L'archive Fnop alpha 1 a ete inventoriee : Unreal 5.3, 8 cartes, 1,22 Go
+une fois decompressee. Ses decors ne sont pas encore convertis en Godot.
+
+LIMITES
+Premiere version : carte simple, clients provisoires, trajets fixes et animations
+ordinaires reprises des modeles. Pas encore de navigation complete, de dialogues
+de dating ni d'integration des decors Fnop.

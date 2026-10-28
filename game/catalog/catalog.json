@@ -78,5 +78,74 @@
     ],
     "child": false,
     "source": "fapnaf"
+  },
+  {
+    "id": "chiku_staff",
+    "name": "Chiku (équipe)",
+    "kind": "character",
+    "glb": "res://assets/characters/chiku_staff/chiku_staff.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "SALUDO chiku edit",
+      "APLAUSOedit"
+    ],
+    "idle": "SALUDO chiku edit",
+    "tags": [
+      "staff",
+      "restaurant"
+    ],
+    "child": false,
+    "source": "fapnaf"
+  },
+  {
+    "id": "fexa_staff",
+    "name": "Fexa (équipe)",
+    "kind": "character",
+    "glb": "res://assets/characters/fexa_staff/fexa_staff.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "SALUDO chiku edit",
+      "APLAUSOedit"
+    ],
+    "idle": "SALUDO chiku edit",
+    "tags": [
+      "staff",
+      "restaurant"
+    ],
+    "child": false,
+    "source": "fapnaf"
+  },
+  {
+    "id": "frenni_staff",
+    "name": "Frenni (équipe)",
+    "kind": "character",
+    "glb": "res://assets/characters/frenni_staff/frenni_staff.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "SALUDO frenni edit",
+      "APLAUSOedit"
+    ],
+    "idle": "SALUDO frenni edit",
+    "tags": [
+      "staff",
+      "restaurant"
+    ],
+    "child": false,
+    "source": "fapnaf"
   }
 ]
