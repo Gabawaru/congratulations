@@ -36,6 +36,12 @@ func _run() -> void:
 		if not (file.begins_with("test_") and file.ends_with(".gd")):
 			continue
 		var script: GDScript = load(TESTS_DIR + "/" + file)
+		# A test file that does not compile would otherwise be skipped silently.
+		if script == null or not script.can_instantiate():
+			if only == "" or file.contains(only):
+				failed += 1
+				print("FAIL %s - test file does not load (parse error)" % file)
+			continue
 		for method in script.get_script_method_list():
 			var name: String = method["name"]
 			if not name.begins_with("test_"):
