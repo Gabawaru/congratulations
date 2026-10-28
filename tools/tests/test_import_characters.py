@@ -1,0 +1,58 @@
+"""Tests for tools/import_characters.py (manifest-driven batch import)."""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import import_characters as ic  # noqa: E402
+
+
+def test_base_character_skips_scene_attachments_and_beta_rig():
+    paths = ["SKINS/Body ropa", "Bonfie/Body (SOMBRA)", "mixamorig:Hips/Hips/CONTEN PITO/PP (bonfie)/PP",
+             "mixamorig:Hips/Hips/Horse PP/Horse PP",
+             "Beta_Surface", "SKINS/Bikini"]
+    # "SOMBRA" bodies are real textured bodies (Bonfie's McRonalds outfit uses one): kept.
+    assert ic.select_meshes(paths) == ["SKINS/Body ropa", "Bonfie/Body (SOMBRA)", "SKINS/Bikini"]
+
+
+def test_outfits_resolve_to_exact_meshes_on_path_boundaries():
+    meshes = ["Marie/Normal Body", "Marie/Normal Body/Body", "MarieCROSENEU/MarieBody.004", "Marie NSFW/Bikini"]
+    out = ic.outfit_meshes({"Habillée": ["Marie"], "Croseneu": ["MarieCROSENEU"]}, meshes)
+    assert out == {"Habillée": ["M__Marie_Normal_Body", "M__Marie_Normal_Body_Body"],
+                   "Croseneu": ["M__MarieCROSENEU_MarieBody_004"]}
+
+
+def test_blocklisted_clips_are_dropped_not_fatal(tmp_path):
+    blocklist = tmp_path / "blocklist.txt"
+    blocklist.write_text("FEXA_NO_BAILA!\n", encoding="utf-8")
+    assert ic.allowed_clips(["Idle", "FEXA_NO_BAILA!", "Dance"], str(blocklist), []) == ["Idle", "Dance"]
+
+
+def test_entry_has_outfits_and_default():
+    spec = {"id": "bonfie", "name": "Bonfie", "tags": ["perso"], "default_outfit": "Habillée",
+            "outfits": {"Habillée": ["SKINS/Body ropa"]}}
+    e = ic.build_entry(spec, ["Idle", "Dance"], "fapnaf", ["SKINS/Body ropa"])
+    assert e["kind"] == "character" and e["glb"] == "res://assets/characters/bonfie/bonfie.glb"
+    assert e["animations"] == ["Idle", "Dance"] and e["idle"] == "Idle"
+    assert e["outfits"] == {"Habillée": ["M__SKINS_Body_ropa"]} and e["default_outfit"] == "Habillée"
+    assert e["child"] is False
+
+
+def test_hidden_meshes_are_sombra_bodies_and_listed_accessories():
+    meshes = ["SKINS/Body ropa", "Bonfie/Body (SOMBRA)", "Head/CUERNOS CONTEN/CUERNO1/Cylinder", "Head/Tongue/Tongue"]
+    spec = {"id": "b", "name": "B", "outfits": {"Habillée": ["SKINS/Body ropa"]}, "hidden": ["Head/CUERNOS CONTEN"]}
+    e = ic.build_entry(spec, [], "fapnaf", meshes)
+    assert e["hidden"] == ["M__Bonfie_Body__SOMBRA_", "M__Head_CUERNOS_CONTEN_CUERNO1_Cylinder"]
+
+
+def test_beta_rig_is_kept_when_it_is_the_only_model():
+    # The endoskeleton's visible model *is* the Mixamo Beta rig.
+    assert ic.select_meshes(["Beta_Surface", "Beta_Joints"]) == ["Beta_Surface", "Beta_Joints"]
+
+
+def test_glb_animation_names_reads_the_json_chunk(tmp_path):
+    import json, struct
+    doc = json.dumps({"animations": [{"name": "DRAW"}, {"name": "SACA ARMA"}]}).encode()
+    doc += b" " * (-len(doc) % 4)
+    glb = tmp_path / "x.glb"
+    glb.write_bytes(struct.pack("<III", 0x46546C67, 2, 12 + 8 + len(doc)) + struct.pack("<II", len(doc), 0x4E4F534A) + doc)
+    assert ic.glb_animation_names(glb) == ["DRAW", "SACA ARMA"]

@@ -1,0 +1,302 @@
+{
+ "fapnaf": {
+  "data_dir": "sources/fapnaf/game/FAP N.A.F. ARCADE MODE_Data",
+  "characters": [
+   {
+    "id": "bonfie",
+    "name": "Bonfie",
+    "file": "level9",
+    "path_id": 2840,
+    "tags": [
+     "perso"
+    ],
+    "idle": "zomb IDLE",
+    "default_outfit": "Habillée",
+    "outfits": {
+     "Habillée": [
+      "SKINS DE BONFIE/BONFIE Body ropa"
+     ],
+     "Nue": [
+      "SKINS DE BONFIE/BONFIE Body desnuda"
+     ],
+     "Bikini": [
+      "SKINS DE BONFIE/BONFIE Body desnuda",
+      "SKINS DE BONFIE/BONFIE Bikini"
+     ],
+     "Cupidon": [
+      "SKINS DE BONFIE/SK_CupidBonfie"
+     ],
+     "Croseneu": [
+      "SKINS DE BONFIE/Bonfie_croseneu"
+     ],
+     "McRonalds": [
+      "Bonfie/Body (SOMBRA)",
+      "SKINS DE BONFIE/BonfieMcRonalds VALE/Outfit"
+     ],
+     "Jessica Rabbit": [
+      "SKINS DE BONFIE/Body JessicaR"
+     ],
+     "Diablesse": [
+      "SKINS DE BONFIE/BONFIE Body desnuda",
+      "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/Head/CUERNOS CONTEN",
+      "mixamorig:Hips/Hips/Tail/COLA_DIABLILLA"
+     ]
+    },
+    "hidden": [
+     "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/Head/CUERNOS CONTEN",
+     "mixamorig:Hips/Hips/Tail/COLA_DIABLILLA"
+    ]
+   },
+   {
+    "id": "chiku",
+    "name": "Chiku",
+    "file": "level9",
+    "path_id": 6575,
+    "tags": [
+     "perso"
+    ],
+    "idle": "zomb IDLE",
+    "default_outfit": "Habillée",
+    "outfits": {
+     "Habillée": [
+      "CONTENEDOR DE CHIKUS/Body NORMAL"
+     ],
+     "Tablier": [
+      "CONTENEDOR DE CHIKUS/Apron"
+     ],
+     "Bouée": [
+      "CONTENEDOR DE CHIKUS/Body NUDE",
+      "CONTENEDOR DE CHIKUS/Floaties"
+     ],
+     "Bikini": [
+      "CONTENEDOR DE CHIKUS/Body NUDE",
+      "CONTENEDOR DE CHIKUS/Bikini"
+     ],
+     "Nue": [
+      "CONTENEDOR DE CHIKUS/Body NUDE"
+     ],
+     "Max888": [
+      "CONTENEDOR DE CHIKUS/SK_ChikuMax888"
+     ],
+     "Glace": [
+      "CONTENEDOR DE CHIKUS/ChikuICECREAM"
+     ],
+     "Cupidon": [
+      "CONTENEDOR DE CHIKUS/SK_CupidChikuOptimised (1)"
+     ],
+     "Soubrette": [
+      "CONTENEDOR DE CHIKUS/ChikaMaidV2"
+     ]
+    }
+   },
+   {
+    "id": "fexa",
+    "name": "Fexa",
+    "file": "level9",
+    "path_id": 4713,
+    "tags": [
+     "perso"
+    ],
+    "idle": "zomb IDLE",
+    "default_outfit": "Habillée",
+    "outfits": {
+     "Habillée": [
+      "CONTEN FEXA TRAJES/Body ropa",
+      "CONTEN FEXA TRAJES/Jacket",
+      "CONTEN FEXA TRAJES/Hook ropa"
+     ],
+     "Nue": [
+      "CONTEN FEXA TRAJES/Fexa NSFW (BRAZO)/Body BRAZO nude",
+      "CONTEN FEXA TRAJES/Hand nude",
+      "CONTEN FEXA TRAJES/Hook nude"
+     ],
+     "Bikini": [
+      "CONTEN FEXA TRAJES/Fexa NSFW (BRAZO)/Body BRAZO nude",
+      "CONTEN FEXA TRAJES/Fexa NSFW (BRAZO)/Bikini NEWARM"
+     ],
+     "Croseneu": [
+      "CONTEN FEXA TRAJES/FexaAlt FULL (CROSENEU)"
+     ],
+     "Cupidon": [
+      "CONTEN FEXA TRAJES/SK_CupidFexa PREFAB"
+     ]
+    },
+    "hidden": [
+     "CONTEN FEXA TRAJES/Fexa NSFW (BRAZO)/Jacket",
+     "mixamorig:Hips/HipsxF sfw/Accordion"
+    ]
+   },
+   {
+    "id": "frenni",
+    "name": "Frenni",
+    "file": "level9",
+    "path_id": 3453,
+    "tags": [
+     "perso"
+    ],
+    "idle": "zomb IDLE",
+    "default_outfit": "Habillée",
+    "outfits": {
+     "Habillée": [
+      "Frenni CASI LISTA Variant/FRENNI Bodyropa",
+      "Frenni CASI LISTA Variant/Shirt",
+      "Frenni CASI LISTA Variant/Vest"
+     ],
+     "OohWoop": [
+      "Frenni CASI LISTA Variant/Body OohWoop"
+     ],
+     "Croseneu": [
+      "Frenni CASI LISTA Variant/CROSENEU Frenni (XD)"
+     ],
+     "Nue": [
+      "Frenni CASI LISTA Variant/Body DESNUDA"
+     ],
+     "Bikini": [
+      "Frenni CASI LISTA Variant/Body DESNUDA",
+      "Frenni CASI LISTA Variant/Bikini"
+     ],
+     "Cupidon": [
+      "Frenni CASI LISTA Variant/XD_FrenniCupid"
+     ],
+     "Fredina": [
+      "Frenni CASI LISTA Variant/Body  fredina"
+     ],
+     "Diablesse": [
+      "Frenni CASI LISTA Variant/Body DESNUDA",
+      "Frenni CASI LISTA Variant/ITEMS DEVIL"
+     ]
+    },
+    "hidden": [
+     "Frenni CASI LISTA Variant/ITEMS DEVIL"
+    ]
+   },
+   {
+    "id": "marie",
+    "name": "Marie",
+    "file": "level9",
+    "path_id": 4712,
+    "tags": [
+     "perso"
+    ],
+    "idle": "zomb IDLE",
+    "default_outfit": "Habillée",
+    "outfits": {
+     "Habillée": [
+      "Marie"
+     ],
+     "Vache": [
+      "SK_Moorionette"
+     ],
+     "Croseneu": [
+      "MarieCROSENEU"
+     ],
+     "Cupidon": [
+      "SK_CupidMarieOptimised"
+     ],
+     "Noël": [
+      "MarieBuhonera"
+     ],
+     "Nue": [
+      "Marie NSFW/Body DESNUDA"
+     ],
+     "Bikini": [
+      "Marie NSFW/Body DESNUDA",
+      "Marie NSFW/Bikini"
+     ],
+     "Grenouillère": [
+      "Marie NSFW/ONESIE"
+     ]
+    },
+    "hidden": [
+     "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/Right wrist/BB"
+    ]
+   },
+   {
+    "id": "goldie",
+    "name": "Goldie",
+    "file": "level9",
+    "path_id": 4711,
+    "tags": [
+     "perso"
+    ],
+    "idle": "zomb IDLE",
+    "default_outfit": "Habillée",
+    "outfits": {
+     "Habillée": [
+      "CONTEN GOLDENS skins/CUERPO ROPA",
+      "CONTEN GOLDENS skins/CABEZA",
+      "CONTEN GOLDENS skins/Shirt",
+      "CONTEN GOLDENS skins/Vest"
+     ],
+     "Nue": [
+      "CONTEN GOLDENS skins/Cabeza DESNUDA",
+      "CONTEN GOLDENS skins/CUERPO DESNUDA"
+     ],
+     "Bikini": [
+      "CONTEN GOLDENS skins/CUERPO DESNUDA",
+      "CONTEN GOLDENS skins/Bikini",
+      "CONTEN GOLDENS skins/CABEZA"
+     ],
+     "Nonne": [
+      "CONTEN GOLDENS skins/MONJA"
+     ]
+    },
+    "hidden": [
+     "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/Left wrist/Detatched Head",
+     "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/Left wristX/Detatched Head"
+    ]
+   },
+   {
+    "id": "avatar",
+    "name": "Avatar (joueur)",
+    "file": "level3",
+    "path_id": 24085,
+    "tags": [
+     "joueur"
+    ],
+    "idle": "IDIOT IDLE1",
+    "default_outfit": "TRAJE CASUAL",
+    "auto_outfits": true
+   },
+   {
+    "id": "dr_livesey",
+    "name": "Dr Livesey",
+    "file": "level3",
+    "path_id": 9847,
+    "tags": [
+     "secondaire"
+    ],
+    "idle": "LIVstandX"
+   },
+   {
+    "id": "padoru",
+    "name": "Padoru",
+    "file": "level3",
+    "path_id": 865,
+    "tags": [
+     "secondaire"
+    ],
+    "idle": "PadoruSTAND1"
+   },
+   {
+    "id": "endo",
+    "name": "Endosquelette",
+    "file": "level3",
+    "path_id": 6509,
+    "tags": [
+     "secondaire"
+    ],
+    "idle": "ROBOT_QUIETO_edit"
+   },
+   {
+    "id": "fatalfire_plush",
+    "name": "Peluche Fatal Fire",
+    "file": "level8",
+    "path_id": 1694,
+    "tags": [
+     "secondaire"
+    ]
+   }
+  ]
+ }
+}

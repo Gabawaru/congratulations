@@ -4,6 +4,7 @@ extends Node3D
 # can aim at them) and play their idle animation. Every spawned root carries meta "catalog_id".
 
 const GlbLoader := preload("res://scripts/glb_loader.gd")
+const Outfits := preload("res://scripts/outfits.gd")
 const TOON := preload("res://shaders/toon.gdshader")
 const TOON_OUTLINE := preload("res://shaders/toon_outline.gdshader")
 const CHARACTER_RADIUS := 0.35
@@ -26,6 +27,8 @@ func spawn(id: String, xform: Transform3D) -> Node3D:
 	node.set_meta("catalog_id", id)
 	add_child(node, true)
 	node.global_transform = xform
+	if entry.get("default_outfit"):
+		Outfits.apply(node, entry, entry["default_outfit"])
 	if entry["kind"] == "character" and entry.get("idle"):
 		var players := node.find_children("*", "AnimationPlayer", true, false)
 		if not players.is_empty() and players[0].has_animation(entry["idle"]):

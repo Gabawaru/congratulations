@@ -23,3 +23,27 @@ def test_more_than_four_influences_keep_the_strongest():
 def test_invalid_skin_is_rejected(indices, weights):
     with pytest.raises(ValueError):
         skin_attributes(indices, weights, 1)
+
+
+def test_mesh_without_skin_channel_is_bound_rigidly_to_first_bone():
+    # Rigid pieces (Bonfie croseneu "Body.008") carry no per-vertex weights: UnityPy gives None.
+    joints, weights = skin_attributes(None, None, 3)
+    assert joints.tolist() == [[0, 0, 0, 0]] * 3
+    np.testing.assert_allclose(weights, [[1, 0, 0, 0]] * 3)
+
+
+def test_single_influence_without_weights_means_full_weight():
+    # Bonfie croseneu "Body.008": one bone index per vertex and no weights (Unity implies 1.0).
+    joints, weights = skin_attributes([5, 9, 5], None, 3)
+    assert joints.tolist() == [[5, 0, 0, 0], [9, 0, 0, 0], [5, 0, 0, 0]]
+    np.testing.assert_allclose(weights, [[1, 0, 0, 0]] * 3)
+
+
+def test_missing_bone_references_fall_back_to_the_skeleton_root():
+    from unity2gltf import bone_nodes
+
+    class Ref:
+        def __init__(self, path_id):
+            self.path_id = path_id
+    nodes = bone_nodes([Ref(10), Ref(0), Ref(30)], lambda r: {10: 1, 30: 3}[r.path_id])
+    assert nodes == [1, 1, 3]  # the null bone follows the first real one (skeleton root)

@@ -147,5 +147,814 @@
     ],
     "child": false,
     "source": "fapnaf"
+  },
+  {
+    "id": "bonfie",
+    "name": "Bonfie",
+    "kind": "character",
+    "glb": "res://assets/characters/bonfie/bonfie.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "zomb IDLE",
+      "Baile puta1",
+      "APLAUSOedit",
+      "PARADAedit",
+      "SALUDO Bonfie edit",
+      "POSE BONFIE 1",
+      "POSE BONFIE 2",
+      "POSE BONFIE 3",
+      "POSE BONFIE 4",
+      "Belly Dance vale",
+      "SALUDO frenni editado"
+    ],
+    "idle": "zomb IDLE",
+    "tags": [
+      "perso"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {
+      "Habillée": [
+        "M__SKINS_DE_BONFIE_BONFIE_Body_ropa"
+      ],
+      "Nue": [
+        "M__SKINS_DE_BONFIE_BONFIE_Body_desnuda"
+      ],
+      "Bikini": [
+        "M__SKINS_DE_BONFIE_BONFIE_Body_desnuda",
+        "M__SKINS_DE_BONFIE_BONFIE_Bikini"
+      ],
+      "Cupidon": [
+        "M__SKINS_DE_BONFIE_SK_CupidBonfie_BonfieCupidOptimised"
+      ],
+      "Croseneu": [
+        "M__SKINS_DE_BONFIE_Bonfie_croseneu_BeltBuckle",
+        "M__SKINS_DE_BONFIE_Bonfie_croseneu_Body",
+        "M__SKINS_DE_BONFIE_Bonfie_croseneu_Body_008",
+        "M__SKINS_DE_BONFIE_Bonfie_croseneu_Bonnie_BodySleeve",
+        "M__SKINS_DE_BONFIE_Bonfie_croseneu_Bonnie_Hands",
+        "M__SKINS_DE_BONFIE_Bonfie_croseneu_Collar",
+        "M__SKINS_DE_BONFIE_Bonfie_croseneu_Gartherbelts",
+        "M__SKINS_DE_BONFIE_Bonfie_croseneu_Glasses",
+        "M__SKINS_DE_BONFIE_Bonfie_croseneu_HairClips",
+        "M__SKINS_DE_BONFIE_Bonfie_croseneu_Jacket",
+        "M__SKINS_DE_BONFIE_Bonfie_croseneu_Outfit"
+      ],
+      "McRonalds": [
+        "M__SKINS_DE_BONFIE_BonfieMcRonalds_VALE_Outfit",
+        "M__Bonfie_Body__SOMBRA_"
+      ],
+      "Jessica Rabbit": [
+        "M__SKINS_DE_BONFIE_Body_JessicaR",
+        "M__SKINS_DE_BONFIE_Body_JessicaR_JessicaRabbitDress",
+        "M__SKINS_DE_BONFIE_Body_JessicaR_JessicaRShoes",
+        "M__SKINS_DE_BONFIE_Body_JessicaR_JessicaRSleeve"
+      ],
+      "Diablesse": [
+        "M__SKINS_DE_BONFIE_BONFIE_Body_desnuda",
+        "M__mixamorig_Hips_mixamorig_Spine_mixamorig_Spine1_mixamorig_Spine2_mixamorig_Neck_mixamorig_Head_Head_CUERNOS_CONTEN_CUERNO1_Cylinder",
+        "M__mixamorig_Hips_mixamorig_Spine_mixamorig_Spine1_mixamorig_Spine2_mixamorig_Neck_mixamorig_Head_Head_CUERNOS_CONTEN_CUERNO1__1__Cylinder",
+        "M__mixamorig_Hips_Hips_Tail_COLA_DIABLILLA_Chain",
+        "M__mixamorig_Hips_Hips_Tail_COLA_DIABLILLA_Piercing",
+        "M__mixamorig_Hips_Hips_Tail_COLA_DIABLILLA_Rings",
+        "M__mixamorig_Hips_Hips_Tail_COLA_DIABLILLA_Tail"
+      ]
+    },
+    "default_outfit": "Habillée",
+    "hidden": [
+      "M__mixamorig_Hips_mixamorig_Spine_mixamorig_Spine1_mixamorig_Spine2_mixamorig_Neck_mixamorig_Head_Head_CUERNOS_CONTEN_CUERNO1_Cylinder",
+      "M__mixamorig_Hips_mixamorig_Spine_mixamorig_Spine1_mixamorig_Spine2_mixamorig_Neck_mixamorig_Head_Head_CUERNOS_CONTEN_CUERNO1__1__Cylinder",
+      "M__mixamorig_Hips_Hips_Tail_COLA_DIABLILLA_Chain",
+      "M__mixamorig_Hips_Hips_Tail_COLA_DIABLILLA_Piercing",
+      "M__mixamorig_Hips_Hips_Tail_COLA_DIABLILLA_Rings",
+      "M__mixamorig_Hips_Hips_Tail_COLA_DIABLILLA_Tail",
+      "M__Bonfie_Body__SOMBRA_"
+    ]
+  },
+  {
+    "id": "chiku",
+    "name": "Chiku",
+    "kind": "character",
+    "glb": "res://assets/characters/chiku/chiku.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "zomb IDLE",
+      "Baile puta1",
+      "APLAUSOedit",
+      "PARADAedit",
+      "SALUDO chiku edit",
+      "CHIKU POSE 1",
+      "CHIKU POSE 2",
+      "CHIKU POSE3",
+      "CHIKU POSE4",
+      "CHIKU_BAILE3",
+      "CHIKU GATEA",
+      "SAD_Idle",
+      "CHIKU_SAD_WALK",
+      "BAILE2",
+      "SALUDO frenni editado"
+    ],
+    "idle": "zomb IDLE",
+    "tags": [
+      "perso"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {
+      "Habillée": [
+        "M__CONTENEDOR_DE_CHIKUS_Body_NORMAL"
+      ],
+      "Tablier": [
+        "M__CONTENEDOR_DE_CHIKUS_Apron",
+        "M__CONTENEDOR_DE_CHIKUS_Apron_Body_DELANTAL"
+      ],
+      "Bouée": [
+        "M__CONTENEDOR_DE_CHIKUS_Floaties",
+        "M__CONTENEDOR_DE_CHIKUS_Body_NUDE"
+      ],
+      "Bikini": [
+        "M__CONTENEDOR_DE_CHIKUS_Bikini",
+        "M__CONTENEDOR_DE_CHIKUS_Body_NUDE"
+      ],
+      "Nue": [
+        "M__CONTENEDOR_DE_CHIKUS_Body_NUDE"
+      ],
+      "Max888": [
+        "M__CONTENEDOR_DE_CHIKUS_SK_ChikuMax888_Body_022",
+        "M__CONTENEDOR_DE_CHIKUS_SK_ChikuMax888_Boots",
+        "M__CONTENEDOR_DE_CHIKUS_SK_ChikuMax888_Garter_001",
+        "M__CONTENEDOR_DE_CHIKUS_SK_ChikuMax888_Glasses_002",
+        "M__CONTENEDOR_DE_CHIKUS_SK_ChikuMax888_Hair_004",
+        "M__CONTENEDOR_DE_CHIKUS_SK_ChikuMax888_Jacket_005",
+        "M__CONTENEDOR_DE_CHIKUS_SK_ChikuMax888_Shirt_002",
+        "M__CONTENEDOR_DE_CHIKUS_SK_ChikuMax888_Shorts",
+        "M__CONTENEDOR_DE_CHIKUS_SK_ChikuMax888_Tie_002"
+      ],
+      "Glace": [
+        "M__CONTENEDOR_DE_CHIKUS_ChikuICECREAM_Body",
+        "M__CONTENEDOR_DE_CHIKUS_ChikuICECREAM_ChikuDessertOutfit"
+      ],
+      "Cupidon": [
+        "M__CONTENEDOR_DE_CHIKUS_SK_CupidChikuOptimised__1__ChikuCupidOptimised"
+      ],
+      "Soubrette": [
+        "M__CONTENEDOR_DE_CHIKUS_ChikaMaidV2_Apron",
+        "M__CONTENEDOR_DE_CHIKUS_ChikaMaidV2_Body_001",
+        "M__CONTENEDOR_DE_CHIKUS_ChikaMaidV2_Hair",
+        "M__CONTENEDOR_DE_CHIKUS_ChikaMaidV2_Headdress",
+        "M__CONTENEDOR_DE_CHIKUS_ChikaMaidV2_Lingerie",
+        "M__CONTENEDOR_DE_CHIKUS_ChikaMaidV2_OutfitLegs",
+        "M__CONTENEDOR_DE_CHIKUS_ChikaMaidV2_WristWraps"
+      ]
+    },
+    "default_outfit": "Habillée",
+    "hidden": [
+      "M__CONTENEDOR_DE_CHIKUS_Body__SOMBRA_"
+    ]
+  },
+  {
+    "id": "fexa",
+    "name": "Fexa",
+    "kind": "character",
+    "glb": "res://assets/characters/fexa/fexa.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "zomb IDLE",
+      "Baile puta1",
+      "APLAUSOedit",
+      "PARADAedit",
+      "SALUDO chiku edit",
+      "FEXA POSE1",
+      "POSE BONFIE 4",
+      "CHIKU POSE3",
+      "CHIKU POSE4",
+      "FEXA_ENOJADA",
+      "PIERDE",
+      "SALUDA marie"
+    ],
+    "idle": "zomb IDLE",
+    "tags": [
+      "perso"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {
+      "Habillée": [
+        "M__CONTEN_FEXA_TRAJES_Body_ropa",
+        "M__CONTEN_FEXA_TRAJES_Jacket",
+        "M__CONTEN_FEXA_TRAJES_Hook_ropa"
+      ],
+      "Nue": [
+        "M__CONTEN_FEXA_TRAJES_Hand_nude",
+        "M__CONTEN_FEXA_TRAJES_Hook_nude",
+        "M__CONTEN_FEXA_TRAJES_Fexa_NSFW__BRAZO__Body_BRAZO_nude"
+      ],
+      "Bikini": [
+        "M__CONTEN_FEXA_TRAJES_Fexa_NSFW__BRAZO__Bikini_NEWARM",
+        "M__CONTEN_FEXA_TRAJES_Fexa_NSFW__BRAZO__Body_BRAZO_nude"
+      ],
+      "Croseneu": [
+        "M__CONTEN_FEXA_TRAJES_FexaAlt_FULL__CROSENEU__Accordion",
+        "M__CONTEN_FEXA_TRAJES_FexaAlt_FULL__CROSENEU__Fexa",
+        "M__CONTEN_FEXA_TRAJES_FexaAlt_FULL__CROSENEU__Fexa_Hand",
+        "M__CONTEN_FEXA_TRAJES_FexaAlt_FULL__CROSENEU__Fexa_Hook",
+        "M__CONTEN_FEXA_TRAJES_FexaAlt_FULL__CROSENEU__Fexa_001",
+        "M__CONTEN_FEXA_TRAJES_FexaAlt_FULL__CROSENEU__FexaBandage",
+        "M__CONTEN_FEXA_TRAJES_FexaAlt_FULL__CROSENEU__FexaBelt",
+        "M__CONTEN_FEXA_TRAJES_FexaAlt_FULL__CROSENEU__FexaClothes1",
+        "M__CONTEN_FEXA_TRAJES_FexaAlt_FULL__CROSENEU__FexaScarf",
+        "M__CONTEN_FEXA_TRAJES_FexaAlt_FULL__CROSENEU__FexPants",
+        "M__CONTEN_FEXA_TRAJES_FexaAlt_FULL__CROSENEU__Pasties"
+      ],
+      "Cupidon": [
+        "M__CONTEN_FEXA_TRAJES_SK_CupidFexa_PREFAB_Belt_001",
+        "M__CONTEN_FEXA_TRAJES_SK_CupidFexa_PREFAB_Body_023",
+        "M__CONTEN_FEXA_TRAJES_SK_CupidFexa_PREFAB_ChestWrap",
+        "M__CONTEN_FEXA_TRAJES_SK_CupidFexa_PREFAB_Earrings",
+        "M__CONTEN_FEXA_TRAJES_SK_CupidFexa_PREFAB_Eyepatch",
+        "M__CONTEN_FEXA_TRAJES_SK_CupidFexa_PREFAB_Gloves_002",
+        "M__CONTEN_FEXA_TRAJES_SK_CupidFexa_PREFAB_Hand",
+        "M__CONTEN_FEXA_TRAJES_SK_CupidFexa_PREFAB_Jacket_007",
+        "M__CONTEN_FEXA_TRAJES_SK_CupidFexa_PREFAB_Leggings_002",
+        "M__CONTEN_FEXA_TRAJES_SK_CupidFexa_PREFAB_Quiver",
+        "M__CONTEN_FEXA_TRAJES_SK_CupidFexa_PREFAB_Scarf",
+        "M__CONTEN_FEXA_TRAJES_SK_CupidFexa_PREFAB_Shorts_002"
+      ]
+    },
+    "default_outfit": "Habillée",
+    "hidden": [
+      "M__CONTEN_FEXA_TRAJES_Fexa_NSFW__BRAZO__Jacket",
+      "M__mixamorig_Hips_HipsxF_sfw_Accordion_Accordion",
+      "M__Fexa_NSFW_Body__SOMBRA_"
+    ]
+  },
+  {
+    "id": "frenni",
+    "name": "Frenni",
+    "kind": "character",
+    "glb": "res://assets/characters/frenni/frenni.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "zomb IDLE",
+      "Baile puta1",
+      "APLAUSOedit",
+      "FRENNIPARADAedit",
+      "SALUDO frenni edit",
+      "FRENNI POSE 1",
+      "FRENNI POSE 2",
+      "FRENNI BAILE1",
+      "SALUDO frenni editado"
+    ],
+    "idle": "zomb IDLE",
+    "tags": [
+      "perso"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {
+      "Habillée": [
+        "M__Frenni_CASI_LISTA_Variant_FRENNI_Bodyropa",
+        "M__Frenni_CASI_LISTA_Variant_Shirt",
+        "M__Frenni_CASI_LISTA_Variant_Vest"
+      ],
+      "OohWoop": [
+        "M__Frenni_CASI_LISTA_Variant_Body_OohWoop",
+        "M__Frenni_CASI_LISTA_Variant_Body_OohWoop_Vest__1_",
+        "M__Frenni_CASI_LISTA_Variant_Body_OohWoop_Shirt_LEFTINA",
+        "M__Frenni_CASI_LISTA_Variant_Body_OohWoop_Glasses_001__2_",
+        "M__Frenni_CASI_LISTA_Variant_Body_OohWoop_MOÑO"
+      ],
+      "Croseneu": [
+        "M__Frenni_CASI_LISTA_Variant_CROSENEU_Frenni__XD__FrenniBody",
+        "M__Frenni_CASI_LISTA_Variant_CROSENEU_Frenni__XD__Glasses_001",
+        "M__Frenni_CASI_LISTA_Variant_CROSENEU_Frenni__XD__NippleStickers",
+        "M__Frenni_CASI_LISTA_Variant_CROSENEU_Frenni__XD__Panties_004",
+        "M__Frenni_CASI_LISTA_Variant_CROSENEU_Frenni__XD__Shirt_001"
+      ],
+      "Nue": [
+        "M__Frenni_CASI_LISTA_Variant_Body_DESNUDA"
+      ],
+      "Bikini": [
+        "M__Frenni_CASI_LISTA_Variant_Body_DESNUDA",
+        "M__Frenni_CASI_LISTA_Variant_Bikini"
+      ],
+      "Cupidon": [
+        "M__Frenni_CASI_LISTA_Variant_XD_FrenniCupid_Belt",
+        "M__Frenni_CASI_LISTA_Variant_XD_FrenniCupid_Body",
+        "M__Frenni_CASI_LISTA_Variant_XD_FrenniCupid_Bra",
+        "M__Frenni_CASI_LISTA_Variant_XD_FrenniCupid_Glasses",
+        "M__Frenni_CASI_LISTA_Variant_XD_FrenniCupid_Gloves",
+        "M__Frenni_CASI_LISTA_Variant_XD_FrenniCupid_HairTie",
+        "M__Frenni_CASI_LISTA_Variant_XD_FrenniCupid_Hat",
+        "M__Frenni_CASI_LISTA_Variant_XD_FrenniCupid_Jacket",
+        "M__Frenni_CASI_LISTA_Variant_XD_FrenniCupid_Leggings",
+        "M__Frenni_CASI_LISTA_Variant_XD_FrenniCupid_Panties",
+        "M__Frenni_CASI_LISTA_Variant_XD_FrenniCupid_Quiver"
+      ],
+      "Fredina": [
+        "M__Frenni_CASI_LISTA_Variant_Body__fredina"
+      ],
+      "Diablesse": [
+        "M__Frenni_CASI_LISTA_Variant_Body_DESNUDA",
+        "M__Frenni_CASI_LISTA_Variant_ITEMS_DEVIL_Tail",
+        "M__Frenni_CASI_LISTA_Variant_ITEMS_DEVIL_Rings",
+        "M__Frenni_CASI_LISTA_Variant_ITEMS_DEVIL_Piercing",
+        "M__Frenni_CASI_LISTA_Variant_ITEMS_DEVIL_Chain",
+        "M__Frenni_CASI_LISTA_Variant_ITEMS_DEVIL_CUERNOS",
+        "M__Frenni_CASI_LISTA_Variant_ITEMS_DEVIL_CUERNOS"
+      ]
+    },
+    "default_outfit": "Habillée",
+    "hidden": [
+      "M__Frenni_CASI_LISTA_Variant_ITEMS_DEVIL_Tail",
+      "M__Frenni_CASI_LISTA_Variant_ITEMS_DEVIL_Rings",
+      "M__Frenni_CASI_LISTA_Variant_ITEMS_DEVIL_Piercing",
+      "M__Frenni_CASI_LISTA_Variant_ITEMS_DEVIL_Chain",
+      "M__Frenni_CASI_LISTA_Variant_ITEMS_DEVIL_CUERNOS",
+      "M__Frenni_CASI_LISTA_Variant_ITEMS_DEVIL_CUERNOS",
+      "M__Frenni_CASI_LISTA_Variant_Body_SOMBRA"
+    ]
+  },
+  {
+    "id": "marie",
+    "name": "Marie",
+    "kind": "character",
+    "glb": "res://assets/characters/marie/marie.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "zomb IDLE",
+      "Baile puta1",
+      "APLAUSOedit",
+      "PARADAedit",
+      "SALUDO chiku edit",
+      "MARIE POSE1",
+      "MARIE POSE2",
+      "CHIKU POSE3",
+      "CHIKU POSE4",
+      "MARIE DANCE3",
+      "CHIKU GATEA",
+      "SAD_Idle",
+      "CHIKU_SAD_WALK",
+      "BAILE2",
+      "SALUDA marie"
+    ],
+    "idle": "zomb IDLE",
+    "tags": [
+      "perso"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {
+      "Habillée": [
+        "M__Marie_Normal_Body",
+        "M__Marie_Normal_Body_Body"
+      ],
+      "Vache": [
+        "M__SK_Moorionette_Body_019",
+        "M__SK_Moorionette_Bra",
+        "M__SK_Moorionette_Collar_003",
+        "M__SK_Moorionette_CowBell_001",
+        "M__SK_Moorionette_Headband_002",
+        "M__SK_Moorionette_Normal_Body_001",
+        "M__SK_Moorionette_Panties_002",
+        "M__SK_Moorionette_Sleeves_001",
+        "M__SK_Moorionette_Tail_001"
+      ],
+      "Croseneu": [
+        "M__MarieCROSENEU_Circle_032",
+        "M__MarieCROSENEU_MarieBody_004",
+        "M__MarieCROSENEU_MarieBody_006",
+        "M__MarieCROSENEU_MarieBody_007",
+        "M__MarieCROSENEU_MarieHead_002",
+        "M__MarieCROSENEU_Normal_Body_001"
+      ],
+      "Cupidon": [
+        "M__SK_CupidMarieOptimised_Normal_Body"
+      ],
+      "Noël": [
+        "M__MarieBuhonera_Body_021",
+        "M__MarieBuhonera_MarieChristmasMaskedJacketClosed",
+        "M__MarieBuhonera_MarieChristmasMaskUp_001",
+        "M__MarieBuhonera_MarieChristmasOutfit_001",
+        "M__MarieBuhonera_MarieChristmasOutfitJacketClosed",
+        "M__MarieBuhonera_Normal_Body_003"
+      ],
+      "Nue": [
+        "M__Marie_NSFW_Body_DESNUDA",
+        "M__Marie_NSFW_Body_DESNUDA_CARA_DESNUDA"
+      ],
+      "Bikini": [
+        "M__Marie_NSFW_Body_DESNUDA",
+        "M__Marie_NSFW_Body_DESNUDA_CARA_DESNUDA",
+        "M__Marie_NSFW_Bikini"
+      ],
+      "Grenouillère": [
+        "M__Marie_NSFW_ONESIE",
+        "M__Marie_NSFW_ONESIE_CARA_ONESIE"
+      ]
+    },
+    "default_outfit": "Habillée",
+    "hidden": [
+      "M__mixamorig_Hips_mixamorig_Spine_mixamorig_Spine1_mixamorig_Spine2_mixamorig_RightShoulder_mixamorig_RightArm_mixamorig_RightForeArm_mixamorig_RightHand_Right_wrist_BB_BB",
+      "M__mixamorig_Hips_mixamorig_Spine_mixamorig_Spine1_mixamorig_Spine2_mixamorig_RightShoulder_mixamorig_RightArm_mixamorig_RightForeArm_mixamorig_RightHand_Right_wrist_BB_Strings",
+      "M__mixamorig_Hips_mixamorig_Spine_mixamorig_Spine1_mixamorig_Spine2_mixamorig_RightShoulder_mixamorig_RightArm_mixamorig_RightForeArm_mixamorig_RightHand_Right_wrist_BB_BB",
+      "M__mixamorig_Hips_mixamorig_Spine_mixamorig_Spine1_mixamorig_Spine2_mixamorig_RightShoulder_mixamorig_RightArm_mixamorig_RightForeArm_mixamorig_RightHand_Right_wrist_BB_Strings"
+    ]
+  },
+  {
+    "id": "goldie",
+    "name": "Goldie",
+    "kind": "character",
+    "glb": "res://assets/characters/goldie/goldie.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "zomb IDLE",
+      "Baile puta1",
+      "APLAUSOedit",
+      "GOLDIE POSE1",
+      "SALUDO chiku edit",
+      "GOLDIE POSE3",
+      "GOLDIE POSE4",
+      "FRENNI POSE 1",
+      "GOLDIE DANCE",
+      "CHIKU GATEA",
+      "SAD_Idle",
+      "CHIKU_SAD_WALK",
+      "BAILE2",
+      "SALUDA GOLDIE"
+    ],
+    "idle": "zomb IDLE",
+    "tags": [
+      "perso"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {
+      "Habillée": [
+        "M__CONTEN_GOLDENS_skins_CUERPO_ROPA",
+        "M__CONTEN_GOLDENS_skins_CABEZA",
+        "M__CONTEN_GOLDENS_skins_Shirt",
+        "M__CONTEN_GOLDENS_skins_Vest"
+      ],
+      "Nue": [
+        "M__CONTEN_GOLDENS_skins_Cabeza_DESNUDA",
+        "M__CONTEN_GOLDENS_skins_CUERPO_DESNUDA"
+      ],
+      "Bikini": [
+        "M__CONTEN_GOLDENS_skins_CABEZA",
+        "M__CONTEN_GOLDENS_skins_CUERPO_DESNUDA",
+        "M__CONTEN_GOLDENS_skins_Bikini"
+      ],
+      "Nonne": [
+        "M__CONTEN_GOLDENS_skins_MONJA_Body_1",
+        "M__CONTEN_GOLDENS_skins_MONJA_Body_004",
+        "M__CONTEN_GOLDENS_skins_MONJA_Nun",
+        "M__CONTEN_GOLDENS_skins_MONJA_NunVeil"
+      ]
+    },
+    "default_outfit": "Habillée",
+    "hidden": [
+      "M__mixamorig_Hips_mixamorig_Spine_mixamorig_Spine1_mixamorig_Spine2_mixamorig_LeftShoulder_mixamorig_LeftArm_mixamorig_LeftForeArm_mixamorig_LeftHand_Left_wrist_Detatched_Head_Type_0",
+      "M__mixamorig_Hips_mixamorig_Spine_mixamorig_Spine1_mixamorig_Spine2_mixamorig_LeftShoulder_mixamorig_LeftArm_mixamorig_LeftForeArm_mixamorig_LeftHand_Left_wristX_Detatched_Head_Type_0"
+    ]
+  },
+  {
+    "id": "avatar",
+    "name": "Avatar (joueur)",
+    "kind": "character",
+    "glb": "res://assets/characters/avatar/avatar.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "IDIOT IDLE1",
+      "PROTA WALK fachero2",
+      "IDIOT walk IZQ",
+      "IDIOT walk DER",
+      "IDIOT corre frente R",
+      "IDIOT corre frente L",
+      "IDIOT corre reverza L",
+      "IDIOT corre reverza R",
+      "IDIOT_AGACHADO_IDLE",
+      "IDIOT_AGACHADO_walkFrente",
+      "IDIOT_AGACHA_horizontal",
+      "IDIOT AGACHADO diagon2",
+      "IDIOT AGACHADO diagon3",
+      "IDIOT_IDLE2",
+      "IDIOT corre frente",
+      "IDIOT retrocede",
+      "IDIOT IDLE_90G",
+      "IDIOT IDLE_0G",
+      "IDIOT IDLE_-90G"
+    ],
+    "idle": "IDIOT IDLE1",
+    "tags": [
+      "joueur"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {
+      "TRAJE TRAPITO": [],
+      "CONTENropas": [
+        "M__Player__ESPECIAL__CONTENropas_belt",
+        "M__Player__ESPECIAL__CONTENropas_body",
+        "M__Player__ESPECIAL__CONTENropas_bodyunderclothes",
+        "M__Player__ESPECIAL__CONTENropas_buckle",
+        "M__Player__ESPECIAL__CONTENropas_eyes",
+        "M__Player__ESPECIAL__CONTENropas_glasses",
+        "M__Player__ESPECIAL__CONTENropas_hair",
+        "M__Player__ESPECIAL__CONTENropas_hat",
+        "M__Player__ESPECIAL__CONTENropas_hatbadge",
+        "M__Player__ESPECIAL__CONTENropas_head",
+        "M__Player__ESPECIAL__CONTENropas_nametag",
+        "M__Player__ESPECIAL__CONTENropas_neck",
+        "M__Player__ESPECIAL__CONTENropas_pants",
+        "M__Player__ESPECIAL__CONTENropas_pin",
+        "M__Player__ESPECIAL__CONTENropas_pouch",
+        "M__Player__ESPECIAL__CONTENropas_shirt",
+        "M__Player__ESPECIAL__CONTENropas_shoes",
+        "M__Player__ESPECIAL__CONTENropas_SpikedBracelet_L",
+        "M__Player__ESPECIAL__CONTENropas_SpikedBracelet_R",
+        "M__Player__ESPECIAL__CONTENropas_tie",
+        "M__Player__ESPECIAL__CONTENropas_tieNeck"
+      ],
+      "TRAJE TEMPLARIO": [
+        "M__Player__ESPECIAL__TRAJE_TEMPLARIO_body",
+        "M__Player__ESPECIAL__TRAJE_TEMPLARIO_pants",
+        "M__Player__ESPECIAL__TRAJE_TEMPLARIO_shirt",
+        "M__Player__ESPECIAL__TRAJE_TEMPLARIO_shoes",
+        "M__Player__ESPECIAL__TRAJE_TEMPLARIO_TemplarShotgun"
+      ],
+      "TRAJE MASTERMAX": [
+        "M__Player__ESPECIAL__TRAJE_MASTERMAX_body",
+        "M__Player__ESPECIAL__TRAJE_MASTERMAX_neck",
+        "M__Player__ESPECIAL__TRAJE_MASTERMAX_pants",
+        "M__Player__ESPECIAL__TRAJE_MASTERMAX_shirt",
+        "M__Player__ESPECIAL__TRAJE_MASTERMAX_shoes"
+      ],
+      "TRAJE CASUAL": [
+        "M__Player__ESPECIAL__TRAJE_CASUAL_body",
+        "M__Player__ESPECIAL__TRAJE_CASUAL_neck",
+        "M__Player__ESPECIAL__TRAJE_CASUAL_pants",
+        "M__Player__ESPECIAL__TRAJE_CASUAL_shirt",
+        "M__Player__ESPECIAL__TRAJE_CASUAL_shoes"
+      ],
+      "TRAJE RESERVAR": [
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_belt",
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_body",
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_bodyunderclothes",
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_buckle",
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_eyes",
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_glasses",
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_hair",
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_hat",
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_hatbadge",
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_head",
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_nametag",
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_neck",
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_pants",
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_pin",
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_pouch",
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_SpikedBracelet_L",
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_SpikedBracelet_R",
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_tie",
+        "M__Player__ESPECIAL__TRAJE_RESERVAR_tieNeck"
+      ],
+      "TRAJE LEVANTA MINAS": [
+        "M__Player__ESPECIAL__TRAJE_LEVANTA_MINAS_neck",
+        "M__Player__ESPECIAL__TRAJE_LEVANTA_MINAS_pants",
+        "M__Player__ESPECIAL__TRAJE_LEVANTA_MINAS_shirt",
+        "M__Player__ESPECIAL__TRAJE_LEVANTA_MINAS_shoes"
+      ],
+      "TRAJE CAMISETA": [
+        "M__Player__ESPECIAL__TRAJE_CAMISETA_body",
+        "M__Player__ESPECIAL__TRAJE_CAMISETA_neck",
+        "M__Player__ESPECIAL__TRAJE_CAMISETA_shirt",
+        "M__Player__ESPECIAL__TRAJE_CAMISETA_SpikedBracelet_L__1_",
+        "M__Player__ESPECIAL__TRAJE_CAMISETA_SpikedBracelet_R__1_",
+        "M__Player__ESPECIAL__TRAJE_CAMISETA_shoes",
+        "M__Player__ESPECIAL__TRAJE_CAMISETA_pants__1_"
+      ],
+      "TRAJE NAVID": [
+        "M__Player__ESPECIAL__TRAJE_NAVID_body",
+        "M__Player__ESPECIAL__TRAJE_NAVID_neck",
+        "M__Player__ESPECIAL__TRAJE_NAVID_pants",
+        "M__Player__ESPECIAL__TRAJE_NAVID_shirt",
+        "M__Player__ESPECIAL__TRAJE_NAVID_shoes",
+        "M__Player__ESPECIAL__TRAJE_NAVID_SpikedBracelet_L",
+        "M__Player__ESPECIAL__TRAJE_NAVID_SpikedBracelet_R"
+      ],
+      "TRAJE JP": [
+        "M__Player__ESPECIAL__TRAJE_JP_neck",
+        "M__Player__ESPECIAL__TRAJE_JP_pants",
+        "M__Player__ESPECIAL__TRAJE_JP_shirt",
+        "M__Player__ESPECIAL__TRAJE_JP_shoes",
+        "M__Player__ESPECIAL__TRAJE_JP_cinturon"
+      ],
+      "TRAJE NCE": [
+        "M__Player__ESPECIAL__TRAJE_NCE_body",
+        "M__Player__ESPECIAL__TRAJE_NCE_neck",
+        "M__Player__ESPECIAL__TRAJE_NCE_pants",
+        "M__Player__ESPECIAL__TRAJE_NCE_shirt",
+        "M__Player__ESPECIAL__TRAJE_NCE_shoes",
+        "M__Player__ESPECIAL__TRAJE_NCE_cinturon"
+      ],
+      "TRAJE PUNK": [
+        "M__Player__ESPECIAL__TRAJE_PUNK_neck",
+        "M__Player__ESPECIAL__TRAJE_PUNK_shirt",
+        "M__Player__ESPECIAL__TRAJE_PUNK_SpikedBracelet_L__1_",
+        "M__Player__ESPECIAL__TRAJE_PUNK_SpikedBracelet_R__1_",
+        "M__Player__ESPECIAL__TRAJE_PUNK_shoes",
+        "M__Player__ESPECIAL__TRAJE_PUNK_pants__1_",
+        "M__Player__ESPECIAL__TRAJE_PUNK_bodyunderclothes__1_"
+      ],
+      "TRAJE PAYASO": [
+        "M__Player__ESPECIAL__TRAJE_PAYASO_neck",
+        "M__Player__ESPECIAL__TRAJE_PAYASO_body"
+      ],
+      "TRAJE ARLEQUIN": [
+        "M__Player__ESPECIAL__TRAJE_ARLEQUIN_GUANTES",
+        "M__Player__ESPECIAL__TRAJE_ARLEQUIN_bodyunderclothes",
+        "M__Player__ESPECIAL__TRAJE_ARLEQUIN_neck",
+        "M__Player__ESPECIAL__TRAJE_ARLEQUIN_ROPAS",
+        "M__Player__ESPECIAL__TRAJE_ARLEQUIN_shoes"
+      ],
+      "TRAJE ONESIE": [
+        "M__Player__ESPECIAL__TRAJE_ONESIE_body__1_",
+        "M__Player__ESPECIAL__TRAJE_ONESIE_neck",
+        "M__Player__ESPECIAL__TRAJE_ONESIE_shirt",
+        "M__Player__ESPECIAL__TRAJE_ONESIE_shoes"
+      ],
+      "TRAJE RAPERO": [
+        "M__Player__ESPECIAL__TRAJE_RAPERO_body",
+        "M__Player__ESPECIAL__TRAJE_RAPERO_neck",
+        "M__Player__ESPECIAL__TRAJE_RAPERO_pants",
+        "M__Player__ESPECIAL__TRAJE_RAPERO_shirt"
+      ],
+      "TRAJE PANTY RIDER": [
+        "M__Player__ESPECIAL__TRAJE_PANTY_RIDER_neck__1_",
+        "M__Player__ESPECIAL__TRAJE_PANTY_RIDER_shirt__1_"
+      ],
+      "TRAJE POSTAL": [
+        "M__Player__ESPECIAL__TRAJE_POSTAL_neck",
+        "M__Player__ESPECIAL__TRAJE_POSTAL_body",
+        "M__Player__ESPECIAL__TRAJE_POSTAL_body__1_",
+        "M__Player__ESPECIAL__TRAJE_POSTAL_body__1_"
+      ],
+      "TRAJE GAPA": [
+        "M__Player__ESPECIAL__TRAJE_GAPA_neck",
+        "M__Player__ESPECIAL__TRAJE_GAPA_ROPAS"
+      ],
+      "TRAJE SNAKE": [
+        "M__Player__ESPECIAL__TRAJE_SNAKE_neck",
+        "M__Player__ESPECIAL__TRAJE_SNAKE_ROPAS"
+      ],
+      "TRAJE VAMPIRO": [
+        "M__Player__ESPECIAL__TRAJE_VAMPIRO_neck",
+        "M__Player__ESPECIAL__TRAJE_VAMPIRO_ROPAS",
+        "M__Player__ESPECIAL__TRAJE_VAMPIRO_ROPAS__1_"
+      ]
+    },
+    "default_outfit": "TRAJE CASUAL",
+    "hidden": []
+  },
+  {
+    "id": "dr_livesey",
+    "name": "Dr Livesey",
+    "kind": "character",
+    "glb": "res://assets/characters/dr_livesey/dr_livesey.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "LIVstandX",
+      "LIVwalkX",
+      "LIVdistraccionX"
+    ],
+    "idle": "LIVstandX",
+    "tags": [
+      "secondaire"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "padoru",
+    "name": "Padoru",
+    "kind": "character",
+    "glb": "res://assets/characters/padoru/padoru.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "PadoruSTAND1",
+      "PadoruWALK1",
+      "PadoruEXPLOTA1",
+      "PadoruDANCE1x"
+    ],
+    "idle": "PadoruSTAND1",
+    "tags": [
+      "secondaire"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "endo",
+    "name": "Endosquelette",
+    "kind": "character",
+    "glb": "res://assets/characters/endo/endo.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "ROBOT_QUIETO_edit",
+      "ROBOT WALKING edit",
+      "Dr Livesey Stand edit",
+      "ROBOT_DISTRAE1",
+      "CARRETILLAedit"
+    ],
+    "idle": "ROBOT_QUIETO_edit",
+    "tags": [
+      "secondaire"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "fatalfire_plush",
+    "name": "Peluche Fatal Fire",
+    "kind": "character",
+    "glb": "res://assets/characters/fatalfire_plush/fatalfire_plush.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "DRAW",
+      "SACA ARMA"
+    ],
+    "idle": "DRAW",
+    "tags": [
+      "secondaire"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
   }
 ]

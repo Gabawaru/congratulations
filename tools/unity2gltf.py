@@ -22,7 +22,7 @@ from pygltflib import (GLTF2, Accessor, Animation, AnimationChannel, AnimationCh
 from UnityPy.helpers.MeshHelper import MeshHandler
 
 sys.path.insert(0, ".")
-from unity_char import component, find_gameobject, load_env, path_hash, walk
+from unity_char import component, find_gameobject, load_env, mesh_node_name, path_hash, walk
 
 FLOAT, USHORT, UINT = 5126, 5123, 5125
 S = np.diag([-1.0, 1.0, 1.0, 1.0])  # mirror X
@@ -69,8 +69,26 @@ def mirror_quat(q):
     return [x, -y, -z, w]
 
 
+def bone_nodes(refs, lookup):
+    """glTF node per skin bone. A null reference (bone deleted in the game, still listed by the
+    renderer) follows the first real bone, the skeleton root, instead of failing."""
+    nodes = [lookup(r) if r.path_id else None for r in refs]
+    root = next((n for n in nodes if n is not None), 0)
+    return [root if n is None else n for n in nodes]
+
+
 def skin_attributes(indices, weights, vertex_count):
+    if not indices and not weights:
+        # Rigid piece without a skin channel: every vertex follows the first bone.
+        joints = np.zeros((vertex_count, 4), dtype=np.uint16)
+        values = np.zeros((vertex_count, 4), dtype=np.float32)
+        values[:, 0] = 1
+        return joints, values
     joints = np.asarray(indices).reshape(vertex_count, -1)
+    if weights is None:
+        # Indices without weights: each listed influence carries the full weight (Unity's
+        # single-bone skin); normalisation below spreads it if several are listed.
+        weights = np.ones(joints.shape, dtype=np.float32)
     values = np.asarray(weights, dtype=np.float32).reshape(vertex_count, -1)
     if joints.shape != values.shape or not np.isfinite(values).all() or (values < 0).any() \
             or (joints < 0).any() or (joints > 65535).any():
@@ -145,7 +163,7 @@ def read_clip(path):
     clip = yaml.safe_load(text)["AnimationClip"]
 
     def keys(curve, comps):
-        return [{"time": k["time"], "v": [k["value"][c] for c in comps],
+        return [{"time": float(k["time"]), "v": [float(k["value"][c]) for c in comps],
                  "in": [float(k["inSlope"][c]) for c in comps], "out": [float(k["outSlope"][c]) for c in comps]}
                 for k in curve["curve"]["m_Curve"]]
 
@@ -200,17 +218,22 @@ def main():
             uv = np.array(mh.m_UV0, dtype=np.float32).reshape(-1, 2)
             uv[:, 1] = 1 - uv[:, 1]  # Unity UV origin bottom-left, glTF top-left
             attrs.TEXCOORD_0 = blob.add(uv, FLOAT, "VEC2", 34962)
-        joints, weights = skin_attributes(mh.m_BoneIndices, mh.m_BoneWeights, len(mh.m_Vertices))
-        attrs.JOINTS_0 = blob.add(joints, USHORT, "VEC4", 34962)
-        attrs.WEIGHTS_0 = blob.add(weights, FLOAT, "VEC4", 34962)
-
-        # Some renderers retain extra bones that this mesh's skin never references.
-        bones = [index[(b.deref().assets_file.name, b.path_id)] for b in smr.m_Bones[:len(mesh.m_BindPose)]]
-        if len(bones) != len(mesh.m_BindPose) or joints.max() >= len(bones):
-            raise ValueError("Skin references a bone without a bind pose: " + rel)
-        ibm = np.array([(S @ unity_matrix(m) @ S).T for m in mesh.m_BindPose], dtype=np.float32)  # column-major
-        g.skins.append(Skin(joints=bones, inverseBindMatrices=blob.add(ibm.reshape(-1, 16), FLOAT, "MAT4"),
-                            skeleton=bones[0]))
+        # A renderer whose mesh has no bind poses is a rigid piece: Unity draws it at its own
+        # transform, so it is exported without a skin on its node.
+        skinned = len(mesh.m_BindPose) > 0
+        bones = []
+        if skinned:
+            joints, weights = skin_attributes(mh.m_BoneIndices, mh.m_BoneWeights, len(mh.m_Vertices))
+            attrs.JOINTS_0 = blob.add(joints, USHORT, "VEC4", 34962)
+            attrs.WEIGHTS_0 = blob.add(weights, FLOAT, "VEC4", 34962)
+            # Some renderers retain extra bones that this mesh's skin never references.
+            bones = bone_nodes(smr.m_Bones[:len(mesh.m_BindPose)],
+                               lambda b: index[(b.deref().assets_file.name, b.path_id)])
+            if len(bones) != len(mesh.m_BindPose) or joints.max() >= len(bones):
+                raise ValueError("Skin references a bone without a bind pose: " + rel)
+            ibm = np.array([(S @ unity_matrix(m) @ S).T for m in mesh.m_BindPose], dtype=np.float32)  # column-major
+            g.skins.append(Skin(joints=bones, inverseBindMatrices=blob.add(ibm.reshape(-1, 16), FLOAT, "MAT4"),
+                                skeleton=bones[0]))
 
         prims = []
         tris = mh.get_triangles()
@@ -227,8 +250,10 @@ def main():
                                    material=len(g.materials) - 1))
         g.meshes.append(Mesh(name=mesh.m_Name, primitives=prims))
         g.nodes[by_path[rel]].mesh = len(g.meshes) - 1
-        g.nodes[by_path[rel]].skin = len(g.skins) - 1
-        print(f"mesh {rel}: {len(mh.m_Vertices)} verts, {len(tris)} submeshes, {len(bones)} bones")
+        g.nodes[by_path[rel]].name = mesh_node_name(rel)  # outfit membership survives Godot reparenting
+        if skinned:
+            g.nodes[by_path[rel]].skin = len(g.skins) - 1
+        print(f"mesh {rel}: {len(mh.m_Vertices)} verts, {len(tris)} submeshes, {len(bones) if skinned else 'rigide'} bones")
 
     for clip_path in a.anim:
         name, rate, t0, t1, tracks = read_clip(clip_path)
@@ -253,6 +278,9 @@ def main():
             anim.samplers.append(AnimationSampler(input=t_acc, output=out, interpolation="LINEAR"))
             anim.channels.append(AnimationChannel(sampler=len(anim.samplers) - 1,
                                                   target=AnimationChannelTarget(node=node, path=prop)))
+        if not anim.channels:  # a same-named clip of another object (a camera): nothing to animate here
+            print(f"anim {name}: aucune piste sur ce modèle, ignorée")
+            continue
         g.animations.append(anim)
         print(f"anim {name}: {len(anim.channels)} channels, {len(times)} frames @ {rate} fps")
 

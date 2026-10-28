@@ -12,6 +12,7 @@ const REACH := 50.0
 const HOLD_STIFFNESS := 12.0
 const ROTATE_SPEED := 0.01
 const Sound := preload("res://scripts/sound.gd")
+const Outfits := preload("res://scripts/outfits.gd")
 
 var mode: Mode = Mode.GRAB
 var _held: Node3D = null
@@ -79,6 +80,19 @@ func next_pose(target: Node3D) -> String:
 	return _status("pose : %s" % next)
 
 
+# Next outfit of the aimed character (T key).
+func next_outfit(target: Node3D) -> String:
+	var obj := _root_of(target)
+	if obj == null:
+		return _status("aucune tenue")
+	var entry: Dictionary = (Engine.get_main_loop() as SceneTree).root.get_node("Catalog").get_entry(obj.get_meta("catalog_id", ""))
+	var label := Outfits.cycle(obj, entry)
+	if label == "":
+		return _status("aucune tenue")
+	Sound.play("tool_mode")
+	return _status("tenue : %s" % label)
+
+
 func cycle_mode(step: int) -> void:
 	mode = wrapi(mode + step, 0, Mode.size()) as Mode
 	Sound.play("tool_mode")
@@ -128,6 +142,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		var target := _aimed()
 		if target:
 			next_pose(target)
+	elif event is InputEventKey and event.pressed and not event.echo and event.physical_keycode == KEY_T:
+		var aimed := _aimed()
+		if aimed:
+			next_outfit(aimed)
 	elif event is InputEventKey and event.physical_keycode == KEY_R:
 		_rotating = event.pressed
 	elif event is InputEventMouseMotion and _rotating and held() != null:
