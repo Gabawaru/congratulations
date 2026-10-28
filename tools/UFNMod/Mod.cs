@@ -75,6 +75,9 @@ namespace UFNMod
 
         // True while walk mode is on; the game's input reads go through InputGate.
         public static bool Walking { get; internal set; }
+        public static bool PatronActive { get; internal set; }
+        public static bool MenuOpen { get; internal set; }
+        public static bool BlockInput => Walking || MenuOpen;
 
         internal static string Setting(string section, string key, string fallback) =>
             _config != null && _config.TryGetValue(section, out var s) && s.TryGetValue(key, out var v) && v.Length > 0 ? v : fallback;
@@ -88,6 +91,7 @@ namespace UFNMod
         {
             try
             {
+                Patron.Ensure();
                 if (!string.Equals(Setting("FreeWalk", "enabled", "true"), "false", StringComparison.OrdinalIgnoreCase)) Walker.Ensure();
             }
             catch (Exception ex) { Log("FreeWalk unavailable: " + ex.GetType().Name + " " + ex.Message); }

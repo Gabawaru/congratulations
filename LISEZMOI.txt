@@ -53,3 +53,38 @@ et on en fait un maillage de collision que le mode marche charge :
   tools\venv\Scripts\python.exe -I tools\extract_world.py "original\Ultimate Freaky Night_Data" tools\world world_geometry wall_block
   cd tools && venv\Scripts\python.exe -I build_collision.py world ..\modded\UFN-collision.bin world_geometry wall_block
 (tools\analyze_floor.py <dossier world> <x> <z> sonde les sols à une position.)
+
+Mode Patron - premiere version
+------------------------------
+Lancer jouer-patron.bat pour entrer directement dans le restaurant.
+F7 = menu Patron, Echap = fermer ce menu, F8 = marche (menu ferme).
+Ouvrir/fermer le restaurant applique les affectations ou met l'equipe en pause.
+Choisir Accueil/Salle/Cuisine/Pause pour chaque personnage disponible.
+Pour deplacer un poste : marcher a l'endroit voulu, F7, puis "[poste] ici".
+Les affectations et les postes sont enregistres automatiquement dans
+modded\UFN-patron.save, avec la version precedente dans .save.bak.
+Un fichier invalide est preserve et l'ecriture est bloquee ; le renommer
+permet de repartir avec une sauvegarde neuve sans perdre le fichier.
+Decocher Activer le mode Patron restaure les positions et visibilites d'origine
+et laisse reprendre les controleurs de survie et leurs sequences en attente.
+La marche libre existante reste disponible dans les deux modes.
+
+Limites : placement instantane, pas de trajets animes ni de simulation de
+clients/commandes/recettes. Marie n'a pas de reference puppetObject dans la
+scene actuelle et est indiquee absente. Les interactions normales se retrouvent
+en desactivant le mode Patron ; elles n'ont pas toutes ete testees une par une.
+
+Verification developpeur :
+  dotnet run --project tools\PatronTests -c Release
+  "modded\Ultimate Freaky Night.exe" -batchmode -patron-smoke -logFile patron-test.log
+Attendre PATRON SMOKE PASS dans le journal ; le processus se ferme tout seul.
+Ce test ne modifie pas la sauvegarde Patron du joueur.
+
+
+Projet Godot repris - mode Patron
+--------------------------------
+Lancer jouer-restaurant.bat, puis Tab > Equipe : Bonfie, Chiku, Fexa, Frenni.
+Affectations Accueil/Cuisine/Salle/Pause ; ouverture/fermeture et sauvegarde.
+L'equipe prepare et sert automatiquement selon ces affectations.
+Notice : docs\patron-godot-notice.txt ; verification : docs\patron-godot-verification.md.
+L'ancien jouer-patron.bat reste le mod Unity, avec la sortie du bureau corrigee.

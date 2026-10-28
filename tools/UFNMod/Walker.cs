@@ -56,6 +56,8 @@ namespace UFNMod
 
         void Update()
         {
+            if (_active && _body == null) Deactivate();
+            if (Mod.MenuOpen) return;
             if (Input.GetKeyDown(_toggleKey))
             {
                 try { if (_active) Deactivate(); else Activate(); }
@@ -106,7 +108,8 @@ namespace UFNMod
             _controller.height = 1.75f;
             _controller.radius = 0.3f;
             _controller.center = new Vector3(0f, 0.875f, 0f);
-            _controller.stepOffset = 0.35f;
+            // The office lintel leaves less than 35 cm above the capsule during a step sweep.
+            _controller.stepOffset = 0.15f;
 
             var camGo = new GameObject("UFNMod.WalkerCamera");
             camGo.transform.SetParent(_body.transform, false);

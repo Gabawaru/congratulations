@@ -11,7 +11,7 @@ var gameRoot = args[1];
 var helperPath = args[2];
 var dstManaged = Directory.GetDirectories(gameRoot, "*_Data").Single() + "/Managed";
 
-string[] roots = ["HUDController", "PowerModeManager", "PowerOutManager", "AnimatronicManager", "AnimatronicBase", "MusicBox"];
+string[] roots = ["SettingsManager", "SceneLoader", "HUDController", "PowerModeManager", "PowerOutManager", "AnimatronicManager", "AnimatronicBase", "MusicBox"];
 string[] lifecycle = ["Awake", "OnEnable", "Start"];
 // Runtime state and the cheat-menu flags are not exposed in the .ini.
 string[] excluded = ["CheatFrozen", "FreezeTime", "FreezePower", "FreezeDepletion", "IsDead", "autoFindByName", "usePlayerPrefs"];
@@ -120,6 +120,34 @@ foreach (var type in module.GetTypes())
         il.InsertBefore(first, il.Create(OpCodes.Brfalse, first));
         il.InsertBefore(first, il.Create(OpCodes.Ret));
         Console.WriteLine($"no-death    {type.Name}.{m.Name}({string.Join(", ", m.Parameters.Select(p => p.ParameterType.Name))})");
+    }
+
+// Survival controllers keep their original state while the restaurant sandbox owns the scene.
+var patronActive = module.ImportReference(helper.GetType("UFNMod.Mod").Methods.Single(m => m.Name == "get_PatronActive"));
+foreach (var type in module.Types.Where(t => new[] { "AnimatronicBase", "HUDController", "MusicBox", "PowerModeManager" }.Contains(t.Name)))
+{
+    var update = type.Methods.Single(m => m.Name == "Update" && m.HasBody);
+    var il = update.Body.GetILProcessor();
+    var first = update.Body.Instructions[0];
+    il.InsertBefore(first, il.Create(OpCodes.Call, patronActive));
+    il.InsertBefore(first, il.Create(OpCodes.Brfalse, first));
+    il.InsertBefore(first, il.Create(OpCodes.Ret));
+    Console.WriteLine("patron pause " + type.Name + ".Update");
+}
+
+// Keep active iterator state intact, including an attack already waiting when Patron was enabled.
+foreach (var owner in module.Types.Where(t => IsTarget(t) && t.Name != "SettingsManager" && t.Name != "SceneLoader"))
+    foreach (var iterator in owner.NestedTypes.Where(t => t.Interfaces.Any(i => i.InterfaceType.FullName == "System.Collections.IEnumerator")))
+    {
+        var next = iterator.Methods.SingleOrDefault(m => m.Name == "MoveNext" && m.HasBody && m.ReturnType.FullName == "System.Boolean");
+        if (next == null) continue;
+        var il = next.Body.GetILProcessor();
+        var first = next.Body.Instructions[0];
+        il.InsertBefore(first, il.Create(OpCodes.Call, patronActive));
+        il.InsertBefore(first, il.Create(OpCodes.Brfalse, first));
+        il.InsertBefore(first, il.Create(OpCodes.Ldc_I4_1));
+        il.InsertBefore(first, il.Create(OpCodes.Ret));
+        Console.WriteLine("patron hold " + iterator.FullName);
     }
 
 module.Write(Path.Combine(dstManaged, "Assembly-CSharp.dll"));

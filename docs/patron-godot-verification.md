@@ -15,3 +15,6 @@
 - Fnop : archive inspectee sans executer son contenu ; projet Unreal 5.3, 8 cartes, 10 914 entrees, 1 221 050 865 octets decompressees. Exporteur de contenu Unreal requis avant un import de decors dans Godot.
 
 Choix de cette version : nouvelle journee au relancement, progression economique et affectations conservees ; pas de restauration des clients/plats en cours. Les trajets utilisent les couloirs fixes de la carte, sans navigation generale ni animation de marche dediee.
+
+Code Godot conserve dans le commit local a908b24. Verification terminee le 2026-10-28 04:45 (Europe/Paris).
+Les fichiers glb restent locaux dans game/assets/characters, comme les autres ressources du projet.

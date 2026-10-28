@@ -24,3 +24,8 @@ game/assets/audio/
 game/assets/fnop/
 tools/FnopExport/bin/
 tools/FnopExport/obj/
+tools/PatronTests/bin/
+tools/PatronTests/obj/
+tools/backups/
+tools/spike_godot/
+tools/test/
