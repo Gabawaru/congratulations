@@ -17,6 +17,7 @@ var status_label: Label
 
 
 func _ready() -> void:
+	spawner.adult_area = true  # the sandbox is an adult area: scenes are allowed here
 	_build_environment()
 	_build_ground()
 	_build_hud()

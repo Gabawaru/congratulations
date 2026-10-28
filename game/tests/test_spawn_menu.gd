@@ -72,3 +72,19 @@ func test_press_emits_spawn_requested() -> String:
 	_buttons(m[0])["crate"].pressed.emit()
 	_free(m)
 	return "" if got == ["crate"] else "pressing Caisse should emit spawn_requested('crate'), got %s" % [got]
+
+
+func test_scenes_have_their_own_tab() -> String:
+	var menu: Control = MenuScene.instantiate()
+	var catalog: Node = CatalogScript.new()
+	var f := FileAccess.open(TEST_PATH, FileAccess.WRITE)
+	f.store_string(JSON.stringify([{"id": "duo", "name": "Duo", "kind": "scene", "glb": null, "child": false, "adult": true}]))
+	f.close()
+	catalog.load_from(TEST_PATH)
+	menu.catalog = catalog
+	(Engine.get_main_loop() as SceneTree).root.add_child(menu)
+	menu.build()
+	var b: Button = _buttons(menu).get("duo")
+	var tab := String(b.get_parent().get_parent().name) if b else ""
+	menu.free(); catalog.free()
+	return "" if tab == "Scènes" else "scene button should be in the 'Scènes' tab, got '%s'" % tab

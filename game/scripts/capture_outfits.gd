@@ -28,6 +28,7 @@ func _ready() -> void:
 	sun.rotation_degrees = Vector3(-30, 25, 0)
 	add_child(sun)
 	var spawner: Node3D = SpawnerScript.new()
+	spawner.adult_area = true  # harness view of any entry, scenes included
 	add_child(spawner)
 	var who: Node3D = spawner.spawn(_id, Transform3D())
 	if who == null:

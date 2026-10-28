@@ -24,15 +24,25 @@ MANIFEST = TOOLS / "characters.json"
 SKIPPED_MESH_MARKS = ("PITO",)
 
 
-def select_meshes(paths):
-    """Base character meshes: no scene-only attachments (any path segment named "PP" or
+def select_meshes(paths, scene=False):
+    """A scene keeps every model of the prefab (both partners) except a leftover Beta rig.
+    Base character meshes: no scene-only attachments (any path segment named "PP" or
     "... PP", or under a "PITO" container), and no leftover Mixamo "Beta_" rig unless it is
     the only model (the endoskeleton is that rig)."""
     def attachment(p):
         return any(seg == "PP" or seg.endswith(" PP") or seg.startswith("PP (") for seg in p.split("/"))
+    if scene:
+        kept = [p for p in paths if not p.startswith("Beta_")]
+        return kept if kept else list(paths)
     kept = [p for p in paths if not attachment(p) and not any(m.upper() in p.upper() for m in SKIPPED_MESH_MARKS)]
     real = [p for p in kept if not p.startswith("Beta_")]
     return real if real else kept
+
+
+def is_active(path, inactive):
+    """A GameObject shows only if it and every ancestor are active (inactive = paths switched off)."""
+    parts = path.split("/")
+    return not any("/".join(parts[:i]) in inactive for i in range(1, len(parts) + 1))
 
 
 def outfit_meshes(outfits, meshes):
@@ -57,7 +67,8 @@ def allowed_clips(clips, blocklist_path, inventory_paths):
 
 def build_entry(spec, clips, source, meshes):
     return {
-        "id": spec["id"], "name": spec["name"], "kind": "character",
+        "id": spec["id"], "name": spec["name"], "kind": spec.get("kind", "character"),
+        "adult": spec.get("kind") == "scene",  # scenes: sandbox only, never the restaurant floor
         "glb": f"res://assets/characters/{spec['id']}/{spec['id']}.glb",
         "shape": None, "size": [0.7, 1.75, 0.7],
         "animations": clips, "idle": spec["idle"] if spec.get("idle") in clips else (clips[0] if clips else None),
@@ -93,8 +104,14 @@ def glb_animation_names(glb):
 
 def import_one(spec, env, data_dir, source):
     go = find_gameobject(env, spec["file"], spec["path_id"])
-    meshes = select_meshes([p for p, g, _ in walk(go)
-                            if component(g, "SkinnedMeshRenderer") and component(g, "SkinnedMeshRenderer").m_Mesh.path_id])
+    scene = spec.get("kind") == "scene"
+    nodes = list(walk(go))
+    inactive = {p for p, g, _ in nodes if not g.m_IsActive}
+    # A scene shows what its prefab shows (Unity keeps unused variants switched off in it);
+    # characters keep every variant, the outfits choose.
+    meshes = select_meshes([p for p, g, _ in nodes
+                            if component(g, "SkinnedMeshRenderer") and component(g, "SkinnedMeshRenderer").m_Mesh.path_id
+                            and (not scene or is_active(p, inactive))], scene=scene)
     inventories = sorted((TOOLS.parent / "docs").glob("inventory-*-animations.md"))
     clips = allowed_clips(controller_clip_names(go), str(single.BLOCKLIST), inventories)
     out_dir = TOOLS.parent / "game" / "assets" / "characters" / spec["id"]

@@ -74,3 +74,32 @@ func test_character_uses_toon_material() -> String:
 	if surfaces == 0:
 		return "bonfie has no surfaces"
 	return problem
+
+
+func _scene_id() -> String:
+	for e in Engine.get_main_loop().root.get_node("Catalog").entries():
+		if e["kind"] == "scene":
+			return e["id"]
+	return ""
+
+
+func test_scene_only_spawns_in_an_adult_area() -> String:
+	var id := _scene_id()
+	if id == "":
+		return "no scene in the catalog"
+	var s := _spawner()
+	var refused: Node3D = s.spawn(id, Transform3D())
+	s.adult_area = true
+	var spawned: Node3D = s.spawn(id, Transform3D())
+	var was_refused := refused != null
+	var did_spawn := spawned != null
+	var playing := ""
+	if spawned:
+		var aps := spawned.find_children("*", "AnimationPlayer", true, false)
+		playing = aps[0].current_animation if not aps.is_empty() else ""
+	s.free()
+	if was_refused:
+		return "a scene must not spawn outside an adult area (restaurant floor)"
+	if not did_spawn:
+		return "scene did not spawn in the adult area"
+	return "" if playing != "" else "scene animation should play"

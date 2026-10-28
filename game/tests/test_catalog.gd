@@ -87,3 +87,16 @@ func test_default_catalog_has_three_props() -> String:
 		if not want in ids:
 			return "default catalog misses %s (has %s)" % [want, ids]
 	return ""
+
+
+func test_scene_entries_load_but_never_with_a_child() -> String:
+	var c := _catalog_with(JSON.stringify([
+		{"id": "duo", "name": "Duo", "kind": "scene", "glb": null, "child": false, "adult": true},
+		{"id": "bad", "name": "Bad", "kind": "scene", "glb": null, "child": true, "adult": true},
+	]))
+	var duo: Dictionary = c.get_entry("duo")
+	var bad: Dictionary = c.get_entry("bad")
+	c.free()
+	if duo.is_empty():
+		return "a scene entry should load"
+	return "" if bad.is_empty() else "a scene involving a child must be rejected (firm limit)"

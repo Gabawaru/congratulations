@@ -980,5 +980,795 @@
     "hidden": [
       "M__Armature_Hips_Spine_Chest_Left_shoulder_Left_arm_Left_elbow_Left_wrist_Detatched_Head_Type_0"
     ]
+  },
+  {
+    "id": "scene_marie_seins",
+    "name": "Marie - seins",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_marie_seins/scene_marie_seins.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "MariePAJA0",
+      "marieRE end",
+      "MariePAJA1",
+      "MariePAJA2"
+    ],
+    "idle": "MariePAJA0",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_fexa_missionnaire",
+    "name": "Fexa - missionnaire",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_fexa_missionnaire/scene_fexa_missionnaire.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "01fexcama",
+      "02fexcama",
+      "03fexcama",
+      "04fexcama",
+      "05fexcama",
+      "06fexcama"
+    ],
+    "idle": "01fexcama",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_chiku_1",
+    "name": "Chiku - scène 1",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_chiku_1/scene_chiku_1.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "1chikuPT1",
+      "2chikuPT2",
+      "4chikuPT4",
+      "5chikuPT5",
+      "6chikuPT6",
+      "3chikuPT3"
+    ],
+    "idle": "1chikuPT1",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_fexa_frotte",
+    "name": "Fexa - frottement",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_fexa_frotte/scene_fexa_frotte.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "fexrub1x",
+      "fexrub2x",
+      "fexrub3x",
+      "fexrub4x",
+      "fexrub5x",
+      "fexrub6x"
+    ],
+    "idle": "fexrub1x",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_frenni_69",
+    "name": "Frenni - 69",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_frenni_69/scene_frenni_69.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "01FRENPTx1",
+      "02FRENPTx2",
+      "03FRENPTx3",
+      "04FRENPTx4",
+      "05FRENPTx5"
+    ],
+    "idle": "01FRENPTx1",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_goldie_1",
+    "name": "Goldie - scène 1",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_goldie_1/scene_goldie_1.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "1GOLDptX",
+      "2GOLDptX",
+      "3GOLDptX",
+      "4GOLDptX",
+      "5GOLDptX",
+      "5GOLDptX2"
+    ],
+    "idle": "1GOLDptX",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_bonfie_1",
+    "name": "Bonfie - scène 1",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_bonfie_1/scene_bonfie_1.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "1xBONFpt1",
+      "3xBONFpt3",
+      "4xBONFpt4",
+      "5xBONFpt5",
+      "2xBONFpt2"
+    ],
+    "idle": "1xBONFpt1",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_marie_cuisses",
+    "name": "Marie - cuisses",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_marie_cuisses/scene_marie_cuisses.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "MARIEpiernas1x",
+      "MARIEpiernas2x",
+      "MARIEpiernas3x",
+      "MARIEpiernas4x",
+      "MARIEpiernas5x",
+      "MARIEpiernas3x5"
+    ],
+    "idle": "MARIEpiernas1x",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_bonfie_frotte",
+    "name": "Bonfie - frottement",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_bonfie_frotte/scene_bonfie_frotte.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "BONFrub1x",
+      "BONFrub2x",
+      "BONFrub3x",
+      "BONFrub4x",
+      "BONFrub5x",
+      "BONFrub1xdd"
+    ],
+    "idle": "BONFrub1x",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_bonfie_seins",
+    "name": "Bonfie - seins",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_bonfie_seins/scene_bonfie_seins.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "Bonf tetas1x",
+      "bonf tetas2x",
+      "bonf tetas3x",
+      "bonf tetas3part2",
+      "bonf tetas4x",
+      "Bonf tetas5x"
+    ],
+    "idle": "Bonf tetas1x",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_chiku_chaise",
+    "name": "Chiku - chaise",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_chiku_chaise/scene_chiku_chaise.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "CHIKchair3x",
+      "CHIKchair4xx",
+      "CHIKchair1xx",
+      "CHIKchair2x",
+      "CHIKchair5xx",
+      "CHIKchair6xx"
+    ],
+    "idle": "CHIKchair3x",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_chiku_frotte",
+    "name": "Chiku - frottement",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_chiku_frotte/scene_chiku_frotte.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "CHIKUs1",
+      "CHIKUs2",
+      "CHIKUs3",
+      "CHIKUs4",
+      "CHIKUs5"
+    ],
+    "idle": "CHIKUs1",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_bonfie_baiser",
+    "name": "Bonfie - baiser (gui)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_bonfie_baiser/scene_bonfie_baiser.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "BONptCINEMAintro"
+    ],
+    "idle": "BONptCINEMAintro",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_frenni_baiser",
+    "name": "Frenni - baiser (gui)",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_frenni_baiser/scene_frenni_baiser.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "FRENNI BESO MUERDAGO"
+    ],
+    "idle": "FRENNI BESO MUERDAGO",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_fexa_pieds",
+    "name": "Fexa - pieds",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_fexa_pieds/scene_fexa_pieds.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "fexaPAT1yy",
+      "fexaPAT2yy",
+      "fexaPAT3x",
+      "fexaPAT4x"
+    ],
+    "idle": "fexaPAT1yy",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_fexa_cupidon",
+    "name": "Fexa - Cupidon",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_fexa_cupidon/scene_fexa_cupidon.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "PTcupidoYES1",
+      "PTcupidoYES3",
+      "PTcupidoYES5",
+      "PTcupidoYES6_5",
+      "PTcupidoYES4",
+      "PTcupidoYES2"
+    ],
+    "idle": "PTcupidoYES1",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_fredina_main",
+    "name": "Fredina - main",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_fredina_main/scene_fredina_main.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "fredina paja re 1",
+      "fredina paja re 2",
+      "fredina paja re 3",
+      "fredina paja re 4",
+      "fredina paja re 5"
+    ],
+    "idle": "fredina paja re 1",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_frenni_cupidon",
+    "name": "Frenni - Cupidon",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_frenni_cupidon/scene_frenni_cupidon.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "CUPID Frenni1",
+      "CUPID Frenni2",
+      "CUPID Frenni3",
+      "CUPID Frenni4CUM",
+      "CUPID Frenni5end"
+    ],
+    "idle": "CUPID Frenni1",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_frenni_main",
+    "name": "Frenni - main",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_frenni_main/scene_frenni_main.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "frenPAJA0iddle",
+      "frenPAJA1",
+      "frenPAJA3",
+      "frenPAJA4FAST",
+      "frenPAJA5",
+      "frenPAJA6",
+      "frenPAJA2beso"
+    ],
+    "idle": "frenPAJA0iddle",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_frenni_chaise2",
+    "name": "Frenni - chaise 2",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_frenni_chaise2/scene_frenni_chaise2.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "FRENsilla1x",
+      "FRENsilla3x",
+      "FRENsilla4x",
+      "FRENsilla5x",
+      "FRENsilla2x"
+    ],
+    "idle": "FRENsilla1x",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_goldie_seins",
+    "name": "Goldie - seins",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_goldie_seins/scene_goldie_seins.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "GoldieTJ 1",
+      "GoldieTJ 2",
+      "GoldieTJ 3",
+      "GoldieTJ 4",
+      "GoldieTJ 5",
+      "GoldieTJ",
+      "GoldieTJ 4_5",
+      "GoldieTJ 6",
+      "GoldieTJ 7"
+    ],
+    "idle": "GoldieTJ 1",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_marie_levrette",
+    "name": "Marie - levrette",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_marie_levrette/scene_marie_levrette.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "marieX cow1",
+      "marieX cow2",
+      "marieX cow3",
+      "marieX cow4",
+      "marie cow end"
+    ],
+    "idle": "marieX cow1",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_marie_seins2",
+    "name": "Marie - seins 2",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_marie_seins2/scene_marie_seins2.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "TJmarie1x",
+      "TJmarie2x",
+      "TJmarie3x",
+      "TJmarie4x",
+      "TJmarie6x",
+      "TJmarie5x"
+    ],
+    "idle": "TJmarie1x",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_chiku_pieds",
+    "name": "Chiku - pieds",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_chiku_pieds/scene_chiku_pieds.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "chikuFOOTx 1",
+      "chikuFOOTx 2",
+      "chikuFOOTx 3",
+      "chikuFOOTx 4",
+      "chikuFOOTx 5",
+      "chikuFOOTx 6"
+    ],
+    "idle": "chikuFOOTx 1",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_trio_1",
+    "name": "Trio Frenni & Bonfie 1",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_trio_1/scene_trio_1.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "TRIO ETAPA1",
+      "TRIO ETAPA2",
+      "TRIO ETAPA3",
+      "TRIO ETAPA4",
+      "TRIO ETAPA5",
+      "TRIO ETAPA6"
+    ],
+    "idle": "TRIO ETAPA1",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_trio_2",
+    "name": "Trio Frenni & Bonfie 2",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_trio_2/scene_trio_2.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "TRIO ETAPA4",
+      "TRIO ETAPA2",
+      "TRIO ETAPA3",
+      "TRIO ETAPA5",
+      "TRIO ETAPA6"
+    ],
+    "idle": "TRIO ETAPA4",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
+  },
+  {
+    "id": "scene_type0_solo",
+    "name": "Type 0 - solo",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_type0_solo/scene_type0_solo.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "FappingHandX_edit",
+      "FappingDildo_End",
+      "FappingDildoX_edit",
+      "FappingDildo_CLIMAX"
+    ],
+    "idle": "FappingHandX_edit",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": []
   }
 ]

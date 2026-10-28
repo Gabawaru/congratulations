@@ -110,6 +110,15 @@ def unity_matrix(m):
                      [m.e20, m.e21, m.e22, m.e23], [m.e30, m.e31, m.e32, m.e33]], dtype=np.float64)
 
 
+TINY_SCALE = 1e-4
+
+
+def safe_scale(scale):
+    """Zero components (Unity's way to hide a node) become tiny: Godot cannot build a bone from a
+    zero basis, while an animation that restores the scale still works."""
+    return [x if abs(x) >= TINY_SCALE else TINY_SCALE for x in scale]
+
+
 def is_outline_texture(img):
     """A tiny, plain black texture: the inflated-shell outline of a Unity model."""
     return img.width <= 64 and img.height <= 64 and max(img.convert("RGB").getextrema(), key=lambda e: e[1])[1] == 0
@@ -206,7 +215,7 @@ def main():
     for i, (path, go, tr) in enumerate(nodes):
         p, r, s = tr.m_LocalPosition, tr.m_LocalRotation, tr.m_LocalScale
         g.nodes.append(Node(name=go.m_Name, translation=[-p.x, p.y, p.z], rotation=mirror_quat([r.x, r.y, r.z, r.w]),
-                            scale=[s.x, s.y, s.z]))
+                            scale=safe_scale([s.x, s.y, s.z])))
         index[(tr.object_reader.assets_file.name, tr.object_reader.path_id)] = i
     # The character sits at the origin facing +Z: drop where the source scene placed it, keep its scale.
     g.nodes[0].translation, g.nodes[0].rotation = [0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0]

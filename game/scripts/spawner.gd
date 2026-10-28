@@ -10,6 +10,10 @@ const TOON_OUTLINE := preload("res://shaders/toon_outline.gdshader")
 const CHARACTER_RADIUS := 0.35
 const CHARACTER_HEIGHT := 1.75
 
+# Scenes (adult content) spawn only where this is true: the sandbox and basements, never the
+# restaurant floor, whose spawner keeps the default.
+var adult_area := false
+
 
 func _catalog() -> Node:
 	return get_node("/root/Catalog")
@@ -20,16 +24,18 @@ func spawn(id: String, xform: Transform3D) -> Node3D:
 	if not catalog.is_available(id):
 		return null
 	var entry: Dictionary = catalog.get_entry(id)
-	var node: Node3D = _make_character(entry) if entry["kind"] == "character" else _make_prop(entry)
+	if entry["kind"] == "scene" and not adult_area:
+		return null
+	var node: Node3D = _make_prop(entry) if entry["kind"] == "prop" else _make_character(entry)
 	if node == null:
 		return null
 	node.name = id
 	node.set_meta("catalog_id", id)
 	add_child(node, true)
 	node.global_transform = xform
-	if entry["kind"] == "character":
+	if entry["kind"] != "prop":
 		Outfits.apply(node, entry, entry.get("default_outfit") if entry.get("default_outfit") else "")
-	if entry["kind"] == "character" and entry.get("idle"):
+	if entry["kind"] != "prop" and entry.get("idle"):
 		var players := node.find_children("*", "AnimationPlayer", true, false)
 		if not players.is_empty() and players[0].has_animation(entry["idle"]):
 			players[0].play(entry["idle"])

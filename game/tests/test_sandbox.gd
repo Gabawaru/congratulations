@@ -34,3 +34,16 @@ func test_menu_spawns_three_meters_in_front_of_player() -> String:
 	if dist < 0:
 		return "expected exactly one ball spawned"
 	return "" if absf(dist - 3.0) < 0.6 else "ball should appear ~3 m from the player, got %.2f m" % dist
+
+
+# Firm limit: adult scenes in the sandbox (and basements), never on the restaurant floor.
+func test_only_the_sandbox_is_an_adult_area() -> String:
+	var flags := {}
+	for path in ["res://scenes/sandbox.tscn", "res://scenes/restaurant.tscn"]:
+		var world: Node = (load(path) as PackedScene).instantiate()
+		(Engine.get_main_loop() as SceneTree).root.add_child(world)
+		flags[path] = world.get_node("Spawner").adult_area
+		world.free()
+	if not flags["res://scenes/sandbox.tscn"]:
+		return "the sandbox spawner should allow scenes"
+	return "" if not flags["res://scenes/restaurant.tscn"] else "the restaurant floor must never allow scenes"

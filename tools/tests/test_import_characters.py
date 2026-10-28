@@ -68,3 +68,23 @@ def test_clip_already_extracted_is_reused_without_assetripper(tmp_path, monkeypa
     (tmp_path / "SACA_ARMA.anim.yaml").write_text("cached")
     monkeypatch.setattr(ic.single, "fetch_clip_yaml", lambda c, d: (_ for _ in ()).throw(AssertionError("fetched")))
     assert ic.clip_yaml("SACA ARMA", tmp_path) == tmp_path / "SACA_ARMA.anim.yaml"
+
+
+def test_scene_keeps_partner_meshes_and_is_marked_adult():
+    paths = ["Body", "PP", "body/PP", "Beta_Surface"]
+    assert ic.select_meshes(paths, scene=True) == ["Body", "PP", "body/PP"]
+    e = ic.build_entry({"id": "s", "name": "S", "kind": "scene"}, ["Loop"], "fapnaf", ["Body", "PP"])
+    assert e["kind"] == "scene" and e["adult"] is True and e["child"] is False and e["idle"] == "Loop"
+
+
+def test_character_entry_is_not_adult():
+    e = ic.build_entry({"id": "c", "name": "C"}, [], "fapnaf", ["Body"])
+    assert e["kind"] == "character" and e["adult"] is False
+
+
+def test_inactive_objects_and_their_children_are_inactive():
+    inactive = {"Onesie", "Marie/Bikini"}
+    assert ic.is_active("Marie/Body", inactive)
+    assert not ic.is_active("Onesie", inactive)
+    assert not ic.is_active("Marie/Bikini/Strap", inactive)
+    assert ic.is_active("OnesieX", inactive)

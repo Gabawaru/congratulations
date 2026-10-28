@@ -1,10 +1,10 @@
 extends Node
 # Catalog of everything the sandbox can spawn, read from res://catalog/catalog.json.
-# Entries: {id, name, kind: "prop"|"character", glb: "res://..."|null, shape, size,
+# Entries: {id, name, kind: "prop"|"character"|"scene", glb: "res://..."|null, shape, size,
 #           animations, idle, tags, child, source}. See docs/superpowers/plans/2026-10-28-sandbox-v1.md.
 
 const DEFAULT_PATH := "res://catalog/catalog.json"
-const KINDS := ["prop", "character"]
+const KINDS := ["prop", "character", "scene"]
 
 var _entries: Array[Dictionary] = []
 var _by_id := {}
@@ -32,6 +32,9 @@ func load_from(path: String) -> void:
 			push_warning("Catalog: skipping invalid entry %s" % [raw])
 			continue
 		var entry: Dictionary = raw
+		if entry["kind"] == "scene" and entry.get("child", false):  # firm limit: never a child in a scene
+			push_warning("Catalog: rejecting scene %s marked child" % entry["id"])
+			continue
 		_entries.append(entry)
 		_by_id[entry["id"]] = entry
 
