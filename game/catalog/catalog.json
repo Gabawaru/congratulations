@@ -961,6 +961,7 @@
     "id": "type0",
     "name": "Type 0",
     "kind": "character",
+    "adult": false,
     "glb": "res://assets/characters/type0/type0.glb",
     "shape": null,
     "size": [
@@ -968,8 +969,11 @@
       1.75,
       0.7
     ],
-    "animations": [],
-    "idle": null,
+    "animations": [
+      "Sex Selection Breath",
+      "Sex Selection Waiting"
+    ],
+    "idle": "Sex Selection Breath",
     "tags": [
       "perso"
     ],

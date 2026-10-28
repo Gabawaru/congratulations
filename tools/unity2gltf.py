@@ -22,6 +22,7 @@ from pygltflib import (GLTF2, Accessor, Animation, AnimationChannel, AnimationCh
 from UnityPy.helpers.MeshHelper import MeshHandler
 
 sys.path.insert(0, ".")
+import humanoid  # noqa: E402
 from unity_char import component, find_gameobject, load_env, mesh_node_name, path_hash, walk
 
 FLOAT, USHORT, UINT = 5126, 5123, 5125
@@ -194,8 +195,68 @@ def read_clip(path):
             # AssetRipper gives a bone path when it could resolve it, else Unity's CRC32 of it.
             p = str(c["path"])
             tracks.append((kind, int(p) if p.isdigit() else path_hash(p), keys(c, comps)))
+    for c in clip.get("m_FloatCurves") or []:
+        if c.get("classID") == 95:  # Animator: a Humanoid muscle or body curve (humanoid.py)
+            tracks.append(("muscle", c["attribute"], [{"time": float(k["time"]), "v": [float(k["value"])],
+                                                      "in": [float(k["inSlope"])], "out": [float(k["outSlope"])]}
+                                                     for k in c["curve"]["m_Curve"]]))
     info = clip["m_AnimationClipSettings"]
     return clip["m_Name"], clip.get("m_SampleRate", 30), info["m_StartTime"], info["m_StopTime"], tracks
+
+
+def human_rig(nodes):
+    """(avatar, path of its Animator) for the first Animator with a Humanoid avatar, else None."""
+    for path, go, _ in nodes:
+        animator = component(go, "Animator")
+        if animator and animator.m_Avatar.path_id:
+            avatar = animator.m_Avatar.deref().parse_as_dict()
+            if avatar["m_Avatar"]["m_Human"]["data"]["m_Skeleton"]["data"]["m_Node"]:
+                return humanoid.load_avatar(avatar), path
+    return None
+
+
+def relative_path(path, base):
+    """path below base ("" for base itself), None when it is not under base."""
+    if path == base:
+        return ""
+    if base == "":
+        return path
+    return path[len(base) + 1:] if path.startswith(base + "/") else None
+
+
+def space_of(nodes, by_path, base, path):
+    """Unity global (t, q, s) of the transform at path, in the space of the GameObject at base."""
+    t, q, s = np.zeros(3), np.array([0.0, 0.0, 0.0, 1.0]), np.ones(3)
+    parts = relative_path(path, base).split("/") if path != base else []
+    for i in range(len(parts)):
+        tr = nodes[by_path["/".join(([base] if base else []) + parts[:i + 1])]][2]
+        p, r, sc = tr.m_LocalPosition, tr.m_LocalRotation, tr.m_LocalScale
+        t = t + humanoid.qrotate(q, s * [p.x, p.y, p.z])
+        q, s = humanoid.qmul(q, [r.x, r.y, r.z, r.w]), s * [sc.x, sc.y, sc.z]
+    return t, q, s
+
+
+def humanoid_channels(rig, nodes, by_path, muscles, frames):
+    """Muscle curves -> (node index, "rotation"/"translation", Unity local values per frame)."""
+    avatar, base = rig
+    by_id = {}
+    for i, (path, _, _) in enumerate(nodes):
+        rel = relative_path(path, base)
+        if rel is not None:
+            by_id[path_hash(rel)] = i
+    out = []
+    for node_id, chans in humanoid.pose_tracks(avatar, muscles, frames).items():
+        node = by_id.get(node_id)
+        if node is None:
+            continue
+        q = chans["rotation"]
+        if "translation" in chans:  # the hips, given in Animator space: made local to their parent
+            parent = nodes[node][0].rsplit("/", 1)[0] if "/" in nodes[node][0] else ""
+            pt, pq, ps = space_of(nodes, by_path, base, parent)
+            out.append((node, "translation", humanoid.qrotate(humanoid.qconj(pq), chans["translation"] - pt) / ps))
+            q = humanoid.qmul(humanoid.qconj(pq), q)
+        out.append((node, "rotation", q))
+    return out
 
 
 def main():
@@ -281,13 +342,14 @@ def main():
             g.nodes[by_path[rel]].skin = len(g.skins) - 1
         print(f"mesh {rel}: {len(mh.m_Vertices)} verts, {len(tris)} submeshes, {len(bones) if skinned else 'rigide'} bones")
 
+    rig = None  # Humanoid avatar, looked up on the first muscle clip
     for clip_path in a.anim:
         name, rate, t0, t1, tracks = read_clip(clip_path)
         times = np.arange(t0, t1 + 1e-6, 1.0 / rate, dtype=np.float64)
         t_acc = blob.add((times - t0).astype(np.float32), FLOAT, "SCALAR", minmax=True)
         anim = Animation(name=name)
         for kind, h, keys in tracks:
-            node = by_hash.get(h)
+            node = by_hash.get(h) if kind != "muscle" else None
             if node is None:
                 continue
             vals = sample_curve(keys, times)
@@ -304,6 +366,19 @@ def main():
             anim.samplers.append(AnimationSampler(input=t_acc, output=out, interpolation="LINEAR"))
             anim.channels.append(AnimationChannel(sampler=len(anim.samplers) - 1,
                                                   target=AnimationChannelTarget(node=node, path=prop)))
+        muscles = {name: sample_curve(keys, times)[:, 0] for kind, name, keys in tracks if kind == "muscle"}
+        if muscles:
+            rig = rig if rig is not None else human_rig(nodes) or False
+            for node, prop, vals in humanoid_channels(rig, nodes, by_path, muscles, len(times)) if rig else []:
+                vals = np.array(vals, dtype=np.float64)
+                if prop == "rotation":
+                    vals[:, 1:3] *= -1
+                else:
+                    vals[:, 0] *= -1
+                out = blob.add(vals.astype(np.float32), FLOAT, "VEC4" if prop == "rotation" else "VEC3")
+                anim.samplers.append(AnimationSampler(input=t_acc, output=out, interpolation="LINEAR"))
+                anim.channels.append(AnimationChannel(sampler=len(anim.samplers) - 1,
+                                                      target=AnimationChannelTarget(node=node, path=prop)))
         if not anim.channels:  # a same-named clip of another object (a camera): nothing to animate here
             print(f"anim {name}: aucune piste sur ce modèle, ignorée")
             continue
