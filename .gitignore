@@ -20,3 +20,4 @@ tools/test/proj/obj/
 .superpowers/
 game/assets/characters/**/*.anim.yaml
 docs/captures/
+game/assets/audio/
