@@ -38,9 +38,26 @@ def upsert_entry(catalog_path: str, entry: dict) -> None:
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
-def check_blocklist(clips: list, blocklist_path: str) -> None:
+def controller_clips(inventory_paths) -> dict:
+    """Controller name -> clip names, from the inventory_animations.py markdown reports."""
+    out, current = {}, None
+    for p in inventory_paths:
+        for line in Path(p).read_text(encoding="utf-8").splitlines():
+            if line.startswith("## "):
+                current = line[3:].split("  -  used by:")[0].strip()
+            elif line.startswith("- clips: ") and current:
+                out.setdefault(current, set()).update(
+                    re.sub(r" \([\d.]+s\)$", "", c).strip() for c in line[len("- clips: "):].split(", "))
+    return out
+
+
+def check_blocklist(clips: list, blocklist_path: str, inventory_paths=()) -> None:
+    """A blocklist line names a clip or a controller; a controller blocks all of its clips."""
     lines = Path(blocklist_path).read_text(encoding="utf-8").splitlines()
     blocked = {l.strip() for l in lines if l.strip() and not l.lstrip().startswith("#")}
+    for controller, controller_clip_names in controller_clips(inventory_paths).items():
+        if controller in blocked:
+            blocked |= controller_clip_names
     refused = [c for c in clips if c in blocked]
     if refused:
         raise SystemExit(f"refusé : limite ferme ({', '.join(refused)})")
@@ -64,6 +81,17 @@ def fetch_clip_yaml(name: str, out_dir: Path) -> Path:
     return out
 
 
+def convert_command(data_dir, assets_file, path_id, glb, meshes, anims) -> list:
+    """unity2gltf.py command line. It runs with cwd=tools/, so every path is made absolute."""
+    cmd = [sys.executable, "-I", str(TOOLS / "unity2gltf.py"), str(Path(data_dir).resolve()), assets_file,
+           str(path_id), str(Path(glb).resolve())]
+    for m in meshes:
+        cmd += ["--mesh", m]
+    for y in anims:
+        cmd += ["--anim", str(Path(y).resolve())]
+    return cmd
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("data_dir"); ap.add_argument("assets_file"); ap.add_argument("path_id", type=int)
@@ -73,18 +101,13 @@ def main() -> None:
     ap.add_argument("--idle"); ap.add_argument("--tags", default=""); ap.add_argument("--source", default="")
     a = ap.parse_args()
 
-    check_blocklist(a.clip, str(BLOCKLIST))
+    check_blocklist(a.clip, str(BLOCKLIST), sorted((ROOT / "docs").glob("inventory-*-animations.md")))
     out_dir = ROOT / "game" / "assets" / "characters" / a.id
     out_dir.mkdir(parents=True, exist_ok=True)
     anims = [fetch_clip_yaml(c, out_dir) for c in a.clip]
 
     glb = out_dir / f"{a.id}.glb"
-    cmd = [sys.executable, "-I", str(TOOLS / "unity2gltf.py"), a.data_dir, a.assets_file, str(a.path_id), str(glb)]
-    for m in a.mesh:
-        cmd += ["--mesh", m]
-    for y in anims:
-        cmd += ["--anim", str(y)]
-    subprocess.run(cmd, check=True, cwd=TOOLS)
+    subprocess.run(convert_command(a.data_dir, a.assets_file, a.path_id, glb, a.mesh, anims), check=True, cwd=TOOLS)
 
     upsert_entry(str(CATALOG), {
         "id": a.id, "name": a.name, "kind": "character",

@@ -31,3 +31,24 @@ def test_blocklisted_clip_is_refused(tmp_path):
     with pytest.raises(SystemExit, match="refusé : limite ferme"):
         ic.check_blocklist(["SALUDO Bonfie edit", "CONTEN FEXA NO QUIERE!"], str(blocklist))
     ic.check_blocklist(["SALUDO Bonfie edit"], str(blocklist))  # allowed clips pass
+
+
+def test_clip_of_blocklisted_controller_is_refused(tmp_path):
+    # A blocklist line can name a controller: its clips (from an inventory) are refused too.
+    blocklist = tmp_path / "blocklist.txt"
+    blocklist.write_text("CONTEN FEXA NO QUIERE!\n", encoding="utf-8")
+    inventory = tmp_path / "inventory.md"
+    inventory.write_text("## CONTEN FEXA NO QUIERE!  -  used by: X\n- clips: FEXA_NO_BAILA! (4.65s), NADA (1.0s)\n"
+                         "## Bonfie  -  used by: Y\n- clips: SALUDO Bonfie edit (3.8s)\n", encoding="utf-8")
+    with pytest.raises(SystemExit, match="refusé : limite ferme"):
+        ic.check_blocklist(["FEXA_NO_BAILA!"], str(blocklist), [str(inventory)])
+    ic.check_blocklist(["SALUDO Bonfie edit"], str(blocklist), [str(inventory)])
+
+
+def test_convert_command_uses_absolute_paths(tmp_path, monkeypatch):
+    # The converter runs with cwd=tools/, so a path relative to the caller's cwd must be resolved first.
+    monkeypatch.chdir(tmp_path)
+    cmd = ic.convert_command("game_Data", "level9", 2840, Path("out.glb"), ["Body"], [Path("a.anim.yaml")])
+    assert Path(cmd[cmd.index("level9") - 1]) == (tmp_path / "game_Data").resolve()
+    assert Path(cmd[cmd.index("level9") + 2]).is_absolute()
+    assert Path(cmd[cmd.index("--anim") + 1]).is_absolute()
