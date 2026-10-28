@@ -35,10 +35,17 @@ Une sauvegarde principale illisible est preservee et signalee dans la tablette.
 RESSOURCES
 Bonfie, Chiku, Fexa et Frenni figurent aussi dans le catalogue du sandbox.
 Le sandbox original reste accessible via UFN-mod\jouer-sandbox.bat.
-L'archive Fnop alpha 1 a ete inventoriee : Unreal 5.3, 8 cartes, 1,22 Go
-une fois decompressee. Ses decors ne sont pas encore convertis en Godot.
+La piece Cuarto_1 de Fnop est maintenant importee : 22 maillages,
+91 placements et collisions, avec les textures et couleurs principales.
+Au fond du restaurant, pres du centre de la scene, approcher le panneau
+PIECE FNOP et appuyer sur E. Pour revenir, se retourner vers la porte
+et approcher le panneau RESTAURANT, puis appuyer sur E.
+Le restaurant continue de fonctionner pendant la visite. Tu peux le fermer
+depuis la tablette avant de partir si tu veux mettre l'equipe en pause.
+Le premier acces charge les ressources et peut prendre quelques secondes.
 
 LIMITES
 Premiere version : carte simple, clients provisoires, trajets fixes et animations
 ordinaires reprises des modeles. Pas encore de navigation complete, de dialogues
-de dating ni d'integration des decors Fnop.
+de dating. Une seule piece Fnop est importee, sans personnages ni scripts
+de la source. Les shaders Unreal sont adaptes, pas reproduits a l'identique.

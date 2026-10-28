@@ -21,3 +21,6 @@ tools/test/proj/obj/
 game/assets/characters/**/*.anim.yaml
 docs/captures/
 game/assets/audio/
+game/assets/fnop/
+tools/FnopExport/bin/
+tools/FnopExport/obj/

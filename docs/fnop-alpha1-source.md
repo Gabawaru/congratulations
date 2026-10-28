@@ -37,5 +37,6 @@ Projet embarque :
 
 ## Integration Godot
 Les fichiers Unreal cuits ne sont pas directement importables dans Godot. Il faut un exporteur compatible avec cette version Unreal vers glTF/FBX, puis verifier materiaux et collisions. REA ne remplace pas cet exporteur.
-Cette premiere etape garde Fnop comme source de decors. Les executables, scripts embarques et instructions de fichiers ne sont pas executes.
-Les cartes de maison/couloirs sont candidates apres verification visuelle ; aucune scene de jeu adulte n est reprise pour le restaurant.
+Cuarto_1 est maintenant importe : 22 maillages statiques, 91 placements, textures/couleurs principales et collisions triangulees. Outil reproductible : tools/FnopExport. Les executables, scripts embarques et instructions de fichiers ne sont pas executes.
+Seuls les composants statiques des bibliotheques d'architecture/mobilier sont conserves. Les personnages et accessoires adultes ne sont pas repris. Passage au fond du restaurant, touche E ; meme touche pres de la porte de la piece pour revenir. Etat du restaurant conserve en memoire pendant la visite.
+Les shaders et lumieres Unreal ne sont pas transportables tels quels : materiaux StandardMaterial3D et eclairage interieur Godot adaptes. Ce sont les geometries/placements de Fnop, pas un decor de remplacement.
