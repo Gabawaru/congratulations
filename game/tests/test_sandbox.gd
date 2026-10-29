@@ -47,3 +47,44 @@ func test_only_the_sandbox_is_an_adult_area() -> String:
 	if not flags["res://scenes/sandbox.tscn"]:
 		return "the sandbox spawner should allow scenes"
 	return "" if not flags["res://scenes/restaurant.tscn"] else "the restaurant floor must never allow scenes"
+
+
+const MapLoader := preload("res://scripts/map_loader.gd")
+
+
+func _sandbox() -> Node:
+	var world: Node = load("res://scenes/sandbox.tscn").instantiate()
+	(Engine.get_main_loop() as SceneTree).root.add_child(world)
+	return world
+
+
+func test_every_map_loads_with_the_player_on_its_floor() -> String:
+	var catalog: Node = (Engine.get_main_loop() as SceneTree).root.get_node("Catalog")
+	var maps: Array = catalog.sandbox_entries().filter(func(e): return e["kind"] == "map" and e.get("glb"))
+	if maps.size() < 6:
+		return "expected at least 6 maps, got %d" % maps.size()
+	var world := _sandbox()
+	var player: CharacterBody3D = world.get_node("Player")
+	for entry in maps:
+		if not catalog.is_available(entry["id"]):
+			world.free()
+			return "%s: missing %s (run tools/import_levels.sh)" % [entry["id"], entry["glb"]]
+		world.load_map(entry["id"])
+		var below: Variant = MapLoader.floor_under(world.current_map, player.global_position)
+		if below == null or player.global_position.y - (below as Vector3).y > 0.05:
+			var at := player.global_position
+			world.free()
+			return "%s: no floor under the player at %s" % [entry["id"], at]
+	world.free()
+	return ""
+
+
+func test_terrain_entry_brings_the_player_back() -> String:
+	var world := _sandbox()
+	var player: CharacterBody3D = world.get_node("Player")
+	world.spawn_in_front("map_ufn_pizzeria")  # through the menu path
+	var away: bool = player.global_position.x > 500
+	world.load_map("map_terrain")
+	var back: bool = player.global_position.distance_to(Vector3(0, 1, 0)) < 0.01 and player.respawn_y == -50.0
+	world.free()
+	return "" if away and back else "map then terrain should go to the map and back (away %s, back %s)" % [away, back]

@@ -1,5 +1,6 @@
 extends Node3D
-# Sandbox map: 200 x 200 m ground, sun, default sky, and 4 crates to play with.
+# Sandbox map: 200 x 200 m ground, sun, default sky, and 4 crates to play with. The "Maps" tab
+# loads one decor of the original games far from the ground and moves the player into it.
 
 const GROUND_SIZE := 200.0
 const SPAWN_DISTANCE := 3.0
@@ -8,12 +9,16 @@ const MenuScene := preload("res://scenes/spawn_menu.tscn")
 # collides with the movement keys, which are physical positions too.
 const MENU_KEY := KEY_Q
 const Sound := preload("res://scripts/sound.gd")
+const MapLoader := preload("res://scripts/map_loader.gd")
+const MAP_ORIGIN := Vector3(1000, 0, 0)  # away from the ground and what was spawned on it
+const MAP_FALL_MARGIN := 30.0
 
 @onready var spawner: Node3D = $Spawner
 @onready var player: CharacterBody3D = $Player
 
 var menu: Control
 var status_label: Label
+var current_map: Node3D
 
 
 func _ready() -> void:
@@ -27,9 +32,36 @@ func _ready() -> void:
 
 
 func spawn_in_front(id: String) -> void:
+	if get_node("/root/Catalog").get_entry(id).get("kind") == "map":
+		load_map(id)
+		return
 	var forward := -player.global_basis.z
 	var pos := player.global_position + forward * SPAWN_DISTANCE + Vector3.UP * 0.5
 	spawner.spawn(id, Transform3D(player.global_basis, pos))
+
+
+# Replaces the visited map; the "Terrain" entry (no glb) brings the player back to the ground.
+func load_map(id: String) -> void:
+	var entry: Dictionary = get_node("/root/Catalog").get_entry(id)
+	if current_map != null:
+		remove_child(current_map)  # out of the physics space now, not at the end of the frame
+		current_map.queue_free()
+		current_map = null
+	var start := Vector3(0, 1, 0)
+	var fall := -50.0
+	if entry.get("glb"):
+		current_map = MapLoader.build(entry["glb"])
+		if current_map == null:
+			return
+		current_map.name = "Map"
+		current_map.position = MAP_ORIGIN
+		add_child(current_map)
+		start = MapLoader.spawn_point(current_map)
+		fall = MapLoader.bounds(current_map).position.y - MAP_FALL_MARGIN
+	player.global_position = start
+	player.velocity = Vector3.ZERO
+	player.spawn_point = start
+	player.respawn_y = fall
 
 
 func _unhandled_input(event: InputEvent) -> void:

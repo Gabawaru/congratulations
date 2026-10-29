@@ -2837,5 +2837,88 @@
     "outfits": {},
     "default_outfit": null,
     "hidden": []
+  },
+  {
+    "id": "map_terrain",
+    "name": "Terrain du sandbox",
+    "kind": "map",
+    "glb": null,
+    "tags": [
+      "map"
+    ],
+    "child": false,
+    "source": "builtin"
+  },
+  {
+    "id": "map_ufn_pizzeria",
+    "name": "Pizzeria (UFN)",
+    "kind": "map",
+    "glb": "res://assets/levels/ufn_pizzeria.glb",
+    "tags": [
+      "map",
+      "ufn"
+    ],
+    "child": false,
+    "source": "ufn"
+  },
+  {
+    "id": "map_fapnaf_backroom",
+    "name": "Backroom (FAPNAF)",
+    "kind": "map",
+    "glb": "res://assets/levels/fapnaf_backroom.glb",
+    "tags": [
+      "map",
+      "fapnaf"
+    ],
+    "child": false,
+    "source": "fapnaf"
+  },
+  {
+    "id": "map_fapnaf_bureau",
+    "name": "Bureau (FAPNAF)",
+    "kind": "map",
+    "glb": "res://assets/levels/fapnaf_bureau.glb",
+    "tags": [
+      "map",
+      "fapnaf"
+    ],
+    "child": false,
+    "source": "fapnaf"
+  },
+  {
+    "id": "map_fapnaf_boutique",
+    "name": "Boutique (FAPNAF)",
+    "kind": "map",
+    "glb": "res://assets/levels/fapnaf_boutique.glb",
+    "tags": [
+      "map",
+      "fapnaf"
+    ],
+    "child": false,
+    "source": "fapnaf"
+  },
+  {
+    "id": "map_fapnaf_vestiaire",
+    "name": "Vestiaire (FAPNAF)",
+    "kind": "map",
+    "glb": "res://assets/levels/fapnaf_vestiaire.glb",
+    "tags": [
+      "map",
+      "fapnaf"
+    ],
+    "child": false,
+    "source": "fapnaf"
+  },
+  {
+    "id": "map_fapnaf_skins",
+    "name": "Salle des skins (FAPNAF)",
+    "kind": "map",
+    "glb": "res://assets/levels/fapnaf_skins.glb",
+    "tags": [
+      "map",
+      "fapnaf"
+    ],
+    "child": false,
+    "source": "fapnaf"
   }
 ]

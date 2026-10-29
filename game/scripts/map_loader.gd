@@ -1,0 +1,61 @@
+extends RefCounted
+# Builds a walkable map from a decor .glb made by tools/unity_level2glb.py: every mesh gets a
+# triangle collision, and the player starts at the "Spawn" node (the original game's camera)
+# when there is floor under it, otherwise on the floor at the centre of the map.
+
+const GlbLoader := preload("res://scripts/glb_loader.gd")
+const FLOOR_SEARCH := 4.0  # metres looked down for floor under a start point
+
+
+static func build(glb: String) -> Node3D:
+	var model := GlbLoader.load_glb(glb)
+	if model == null:
+		return null
+	for mi in model.find_children("*", "MeshInstance3D", true, false):
+		mi.create_trimesh_collision()
+	return model
+
+
+# Start point in world space, once the map is in the tree. The floor is found in the mesh
+# triangles, not through physics: new collisions are only queryable a physics step later.
+static func spawn_point(map: Node3D) -> Vector3:
+	var marker := map.find_child("Spawn", true, false) as Node3D
+	if marker != null:
+		var hit: Variant = floor_under(map, marker.global_position)
+		if hit != null:
+			return hit
+	var box := bounds(map)
+	var centre := box.get_center()
+	var hit: Variant = floor_under(map, Vector3(centre.x, box.position.y + 1.7, centre.z))
+	return hit if hit != null else Vector3(centre.x, box.end.y, centre.z)
+
+
+static func bounds(map: Node3D) -> AABB:
+	var box := AABB()
+	var first := true
+	for mi in map.find_children("*", "MeshInstance3D", true, false):
+		var b: AABB = mi.global_transform * mi.get_aabb()
+		box = b if first else box.merge(b)
+		first = false
+	return box
+
+
+# Highest surface within FLOOR_SEARCH below from (+10 cm), or null.
+static func floor_under(map: Node3D, from: Vector3) -> Variant:
+	var top := from + Vector3.UP * 0.5
+	var bottom := from + Vector3.DOWN * FLOOR_SEARCH
+	var best: Variant = null
+	for mi: MeshInstance3D in map.find_children("*", "MeshInstance3D", true, false):
+		var to_local := mi.global_transform.affine_inverse()
+		var a := to_local * top
+		var b := to_local * bottom
+		if not mi.get_aabb().grow(0.01).intersects_segment(a, b):
+			continue
+		# Tested in world space: some maps keep 1/100-scale meshes on a x100 node, whose local
+		# triangles are small enough for Godot's intersection test to reject them as degenerate.
+		var faces := mi.global_transform * mi.mesh.get_faces()
+		for i in range(0, faces.size(), 3):
+			var hit: Variant = Geometry3D.segment_intersects_triangle(top, bottom, faces[i], faces[i + 1], faces[i + 2])
+			if hit != null and (best == null or (hit as Vector3).y > (best as Vector3).y):
+				best = hit
+	return best + Vector3.UP * 0.1 if best != null else null

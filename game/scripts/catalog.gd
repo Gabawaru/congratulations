@@ -1,10 +1,10 @@
 extends Node
 # Catalog of everything the sandbox can spawn, read from res://catalog/catalog.json.
-# Entries: {id, name, kind: "prop"|"character"|"scene", glb: "res://..."|null, shape, size,
+# Entries: {id, name, kind: "prop"|"character"|"scene"|"map", glb: "res://..."|null, shape, size,
 #           animations, idle, tags, child, source}. See docs/superpowers/plans/2026-10-28-sandbox-v1.md.
 
 const DEFAULT_PATH := "res://catalog/catalog.json"
-const KINDS := ["prop", "character", "scene"]
+const KINDS := ["prop", "character", "scene", "map"]
 
 var _entries: Array[Dictionary] = []
 var _by_id := {}

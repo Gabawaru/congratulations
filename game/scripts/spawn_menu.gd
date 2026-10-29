@@ -1,10 +1,10 @@
 extends Control
-# Spawn menu (Q): one button per sandbox catalog entry, in "Objets" / "Personnages" / "Scènes" tabs.
+# Spawn menu (Q): one button per sandbox catalog entry, in "Objets" / "Personnages" / "Scènes" / "Maps" tabs.
 # Entries whose glb is missing stay visible but disabled. Emits spawn_requested(id).
 
 signal spawn_requested(id: String)
 
-const TABS := {"prop": "Objets", "character": "Personnages", "scene": "Scènes"}
+const TABS := {"prop": "Objets", "character": "Personnages", "scene": "Scènes", "map": "Maps"}
 
 var catalog: Node  # defaults to the Catalog autoload; tests inject their own
 
