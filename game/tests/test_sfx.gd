@@ -110,3 +110,13 @@ func test_ogg_music_loads_and_loops() -> String:
 	if not stream is AudioStreamOggVorbis:
 		return "music_gw should be an OGG stream, got %s" % [stream]
 	return "" if stream.loop else "OGG music should loop"
+
+
+func test_mp3_music_loads_and_loops() -> String:
+	var s := _sfx()
+	s.play_music("music_shc")
+	var stream: AudioStream = s.music_player().stream
+	s.stop_music()
+	if not stream is AudioStreamMP3:
+		return "music_shc should be an MP3 stream, got %s" % [stream]
+	return "" if stream.loop else "MP3 music should loop"

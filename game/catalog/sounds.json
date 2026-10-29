@@ -44,5 +44,11 @@
     "res://assets/audio/gw/ambient/dancing_fire.ogg", "res://assets/audio/gw/ambient/dancing_skeletons.ogg",
     "res://assets/audio/gw/ambient/elven_forest.ogg", "res://assets/audio/gw/ambient/emerald_cage.ogg",
     "res://assets/audio/gw/ambient/goodbye_my_friend.ogg", "res://assets/audio/gw/ambient/the_music_box.ogg",
-    "res://assets/audio/gw/ambient/the_world.ogg"]
+    "res://assets/audio/gw/ambient/the_world.ogg"],
+  "music_shc": ["res://assets/audio/shc/music/calm.mp3",
+    "res://assets/audio/shc/music/battle.mp3", "res://assets/audio/shc/music/calm_jazz.mp3",
+    "res://assets/audio/shc/music/club.mp3", "res://assets/audio/shc/music/emotional.mp3",
+    "res://assets/audio/shc/music/funky.mp3", "res://assets/audio/shc/music/happy.mp3",
+    "res://assets/audio/shc/music/tense.mp3", "res://assets/audio/shc/music/tense_jazz.mp3"],
+  "ambient_shc": ["res://assets/audio/shc/ambient/ambient_street.mp3", "res://assets/audio/shc/ambient/shower.mp3"]
 }

@@ -1,6 +1,6 @@
 extends Node
 # Sounds by role (res://catalog/sounds.json): play("pay") picks one of the role's files at random.
-# WAVs and OGGs live in the .gdignore'd assets folder and are loaded at runtime, like the glb models.
+# WAVs, OGGs and MP3s live in the .gdignore'd assets folder and are loaded at runtime, like the glb models.
 # A missing role or file is silent; history records what was played (tests).
 
 const CATALOG := "res://catalog/sounds.json"
@@ -38,6 +38,8 @@ func load_stream(path: String) -> AudioStream:
 			_cache[path] = null
 		elif path.get_extension() == "ogg":
 			_cache[path] = AudioStreamOggVorbis.load_from_file(path)
+		elif path.get_extension() == "mp3":
+			_cache[path] = AudioStreamMP3.load_from_file(path)
 		else:
 			_cache[path] = AudioStreamWAV.load_from_file(path)
 	return _cache[path]
@@ -68,7 +70,7 @@ func play_music(role: String) -> void:
 	if stream is AudioStreamWAV:
 		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
 		stream.loop_end = int(stream.get_length() * stream.mix_rate)
-	elif stream is AudioStreamOggVorbis:
+	elif stream is AudioStreamOggVorbis or stream is AudioStreamMP3:
 		stream.loop = true
 	if stream and _music.stream != stream:
 		_music.stream = stream
