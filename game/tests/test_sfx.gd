@@ -100,3 +100,13 @@ func test_tool_mode_change_blips() -> String:
 	tool.cycle_mode(1)
 	tool.free()
 	return "" if "tool_mode" in s.history else "changing tool mode should blip"
+
+
+func test_ogg_music_loads_and_loops() -> String:
+	var s := _sfx()
+	s.play_music("music_gw")
+	var stream: AudioStream = s.music_player().stream
+	s.stop_music()
+	if not stream is AudioStreamOggVorbis:
+		return "music_gw should be an OGG stream, got %s" % [stream]
+	return "" if stream.loop else "OGG music should loop"
