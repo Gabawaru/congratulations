@@ -61,8 +61,8 @@ func _sandbox() -> Node:
 func test_every_map_loads_with_the_player_on_its_floor() -> String:
 	var catalog: Node = (Engine.get_main_loop() as SceneTree).root.get_node("Catalog")
 	var maps: Array = catalog.sandbox_entries().filter(func(e): return e["kind"] == "map" and e.get("glb"))
-	if maps.size() < 6:
-		return "expected at least 6 maps, got %d" % maps.size()
+	if maps.size() < 8:
+		return "expected at least 8 maps, got %d" % maps.size()
 	var world := _sandbox()
 	var player: CharacterBody3D = world.get_node("Player")
 	for entry in maps:

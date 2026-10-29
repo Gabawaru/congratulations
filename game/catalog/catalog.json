@@ -2920,5 +2920,29 @@
     ],
     "child": false,
     "source": "fapnaf"
+  },
+  {
+    "id": "map_fnop_cuarto",
+    "name": "Chambre (Fnop)",
+    "kind": "map",
+    "glb": "res://assets/fnop/cuarto1/",
+    "tags": [
+      "map",
+      "fnop"
+    ],
+    "child": false,
+    "source": "fnop"
+  },
+  {
+    "id": "map_fnop_salon",
+    "name": "Salon (Fnop)",
+    "kind": "map",
+    "glb": "res://assets/fnop/salon/",
+    "tags": [
+      "map",
+      "fnop"
+    ],
+    "child": false,
+    "source": "fnop"
   }
 ]

@@ -57,4 +57,5 @@ func is_available(id: String) -> bool:
 	if entry.is_empty():
 		return false
 	var glb: Variant = entry.get("glb")
-	return glb == null or FileAccess.file_exists(glb)
+	# A folder (Fnop map export) is there when its placements are.
+	return glb == null or FileAccess.file_exists(glb + "static.json" if (glb as String).ends_with("/") else glb)

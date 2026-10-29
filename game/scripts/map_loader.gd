@@ -4,10 +4,16 @@ extends RefCounted
 # when there is floor under it, otherwise on the floor at the centre of the map.
 
 const GlbLoader := preload("res://scripts/glb_loader.gd")
+const FnopRoom := preload("res://scenes/fnop_room.tscn")
 const FLOOR_SEARCH := 4.0  # metres looked down for floor under a start point
 
 
+# A folder (ending in "/") is a Fnop export: fnop_room.gd places its meshes and collisions once in the tree.
 static func build(glb: String) -> Node3D:
+	if glb.ends_with("/"):
+		var room: Node3D = FnopRoom.instantiate()
+		room.root = glb
+		return room
 	var model := GlbLoader.load_glb(glb)
 	if model == null:
 		return null

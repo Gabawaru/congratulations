@@ -7,38 +7,45 @@ using CUE4Parse_Conversion;
 using CUE4Parse_Conversion.Options;
 using Newtonsoft.Json.Linq;
 using CUE4Parse.UE4.Assets.Exports.Component.StaticMesh;
-if(args.Length != 4) throw new ArgumentException("Usage: FnopExport <sourceRoot> <exports.json> <mappings.usmap> <outputDir>");
+if(args.Length != 4) throw new ArgumentException("Usage: FnopExport <sourceRoot> <map name, e.g. Cuarto_1> <mappings.usmap> <outputDir>");
 var root = Path.GetFullPath(args[0]);
 var output = Path.GetFullPath(args[3]);
 if (output.StartsWith(root + Path.DirectorySeparatorChar, StringComparison.OrdinalIgnoreCase) || output == root)
  throw new ArgumentException("Export outside the original sources");
-Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(args[1]))!);
 using var provider = new MountedProvider(root);
 provider.Initialize();
 provider.SkipReferencedTextures = false;
 provider.MappingsContainer = new FileUsmapTypeMappingsProvider(args[2]);
-Console.WriteLine("Files " + provider.Files.Count);
-foreach (var key in provider.Files.Keys.Where(k => k.EndsWith(".umap"))) Console.WriteLine(key);
-var map = provider.Files.Keys.First(k => k.EndsWith("Cuarto_1.umap", StringComparison.OrdinalIgnoreCase));
+var map = provider.Files.Keys.First(k => k.EndsWith("/" + args[1] + ".umap", StringComparison.OrdinalIgnoreCase));
 var exports = provider.LoadPackage(map).GetExports().ToArray();
-File.WriteAllText(args[1], JsonConvert.SerializeObject(exports, Formatting.Indented));
-var data = JArray.Parse(File.ReadAllText(args[1]));
+var data = JArray.Parse(JsonConvert.SerializeObject(exports));
+// Components attached to a Blueprint actor (disco lights, mirror ball, VIP pass) would need their parent chain: left out.
+var attached = new HashSet<int>();
 for (var i=0; i<exports.Length; i++)
  if (exports[i] is UStaticMeshComponent c)
  {
-  if(c.AttachParent is { IsNull: false }) throw new InvalidOperationException("Attached component needs world transform");
+  if(c.AttachParent is { IsNull: false }) { attached.Add(i); continue; }
   var t=c.GetRelativeTransform(); var q=t.Rotation;
   data[i]!["GltfRotation"]=JArray.FromObject(new[]{q.X,q.Z,q.Y,-q.W});
  }
-var components = data.Where(e => (string?)e["Type"] == "StaticMeshComponent")
- .Where(e => ((string?)e["Properties"]?["StaticMesh"]?["ObjectPath"]) is string p &&
-  (p.Contains("/GentlemensNightClub/") || p.Contains("/LPGenericPropsSet02/") || p.Contains("/StylizedKitchen/")))
- .ToArray();
+// Furniture and architecture libraries, plus the engine cubes the Salon uses as neon strips. The adult props
+// (1_SALON/Modelo_DEco) and characters are not decor and stay out.
+static bool Decor(string p) => p.Contains("/GentlemensNightClub/") || p.Contains("/LPGenericPropsSet02/") || p.Contains("/StylizedKitchen/") || p.Contains("/BasicShapes/Cube.");
+static bool Shown(JToken p) => (bool?)p["bHiddenInGame"] != true && (bool?)p["bVisible"] != false;
+var components = data.Select((e, i) => (e, i))
+ .Where(x => (string?)x.e["Type"] == "StaticMeshComponent" && !attached.Contains(x.i) && Shown(x.e["Properties"]!))
+ .Where(x => ((string?)x.e["Properties"]?["StaticMesh"]?["ObjectPath"]) is string p && Decor(p))
+ .Select(x => x.e).ToArray();
+Console.WriteLine($"{args[1]}: {components.Length} placements, {attached.Count} attached components left out");
 Directory.CreateDirectory(output);
 File.WriteAllText(Path.Combine(output, "static.json"), JsonConvert.SerializeObject(components, Formatting.Indented));
-var paths = components.Select(e => (string)e["Properties"]!["StaticMesh"]!["ObjectPath"]!).Distinct();
-// shortcut: this exporter only validates Cuarto_1's native static components; extend for another map.
-if(components.Length != 91 || paths.Count() != 22) throw new InvalidDataException("Unexpected Cuarto_1 structure; check mappings before importing");
+var lights = data.Where(e => (string?)e["Type"] is "PointLightComponent" or "SpotLightComponent")
+ .Where(e => e["Properties"]?["AttachParent"] == null && Shown(e["Properties"]!)).Select(e => e["Properties"]).ToArray();
+File.WriteAllText(Path.Combine(output, "lights.json"), JsonConvert.SerializeObject(lights, Formatting.Indented));
+var start = data.FirstOrDefault(e => (string?)e["Type"] == "CapsuleComponent" && ((string?)e["Outer"]?["ObjectName"])?.Contains("PlayerStart") == true);
+if (start != null) File.WriteAllText(Path.Combine(output, "spawn.json"), start["Properties"]!["RelativeLocation"]!.ToString());
+var paths = components.Select(e => (string)e["Properties"]!["StaticMesh"]!["ObjectPath"]!).Distinct().ToArray();
+if (paths.Length == 0) throw new InvalidDataException("No decor found; check mappings before importing");
 var session = new ExportSession();
 var meshMaterials = new Dictionary<string,object>();
 foreach (var objectPath in paths)
@@ -50,8 +57,7 @@ foreach (var objectPath in paths)
  meshMaterials[objectPath] = staticMesh.StaticMaterials.Select(s => s.MaterialInterface == null ? null : JObject.FromObject(s.MaterialInterface)["ObjectPath"]?.ToString()).ToArray();
  Console.WriteLine("QUEUE " + path);
 }
-Directory.CreateDirectory(args[3]);
-File.WriteAllText(Path.Combine(args[3], "mesh-materials.json"), JsonConvert.SerializeObject(meshMaterials,Formatting.Indented));
+File.WriteAllText(Path.Combine(output, "mesh-materials.json"), JsonConvert.SerializeObject(meshMaterials,Formatting.Indented));
 var materials = components.SelectMany(e => e["Properties"]?["OverrideMaterials"] as JArray ?? new JArray())
  .Where(e => e?.Type != JTokenType.Null).Select(e => (string)e["ObjectPath"]!).Distinct();
 foreach(var objectPath in materials)
@@ -61,7 +67,7 @@ foreach(var objectPath in materials)
  var mat = package.GetExports().First(e => e.ExportType.StartsWith("Material"));
  session.Add(mat);
 }
-await session.RunAsync(args[3], new ExportOptions(meshFormat: EMeshFormat.Gltf2));
+await session.RunAsync(output, new ExportOptions(meshFormat: EMeshFormat.Gltf2));
 foreach (var objectPath in paths)
  if (!File.Exists(Path.Combine(output, objectPath[..objectPath.LastIndexOf('.')] + ".glb")))
   throw new IOException("Mesh export missing: " + objectPath);
