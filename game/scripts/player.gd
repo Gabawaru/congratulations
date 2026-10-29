@@ -18,6 +18,8 @@ const THIRD_PERSON_DISTANCE := 3.0
 @export var respawn_y := -50.0
 ## Sandbox tool (true) or restaurant interactor (false).
 @export var use_tool := true
+## false: neither (Nuit Blanche handles E itself).
+@export var equipped := true
 ## Footstep sound role (see catalog/sounds.json).
 @export var step_role := "step_concrete"
 
@@ -61,7 +63,9 @@ func _ready() -> void:
 	flashlight.shadow_enabled = true
 	flashlight.visible = false
 	camera.add_child(flashlight)
-	if use_tool:
+	if not equipped:
+		pass
+	elif use_tool:
 		tool_gun = ToolGunScript.new()
 		camera.add_child(tool_gun)
 	else:

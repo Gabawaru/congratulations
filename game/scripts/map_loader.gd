@@ -17,9 +17,28 @@ static func build(glb: String) -> Node3D:
 	var model := GlbLoader.load_glb(glb)
 	if model == null:
 		return null
-	for mi in model.find_children("*", "MeshInstance3D", true, false):
-		mi.create_trimesh_collision()
+	# One static body at the map root with every triangle already in map space: a mesh at 1/100
+	# under a x100 node (UFN pizzeria) has triangles too small for a per-mesh collision shape,
+	# whose builder drops them as degenerate, so the player fell through that floor.
+	var body := StaticBody3D.new()
+	body.name = "Collision"
+	for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		var shape := ConcavePolygonShape3D.new()
+		shape.backface_collision = false
+		shape.set_faces(_to_root(mi, model) * mi.mesh.get_faces())
+		var col := CollisionShape3D.new()
+		col.shape = shape
+		body.add_child(col)
+	model.add_child(body)
 	return model
+
+
+static func _to_root(node: Node3D, root: Node3D) -> Transform3D:
+	var xform := Transform3D()
+	while node != root:
+		xform = node.transform * xform
+		node = node.get_parent()
+	return xform
 
 
 # Start point in world space, once the map is in the tree. The floor is found in the mesh

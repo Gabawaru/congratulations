@@ -2,6 +2,7 @@
 # Harness for the Godot sandbox.
 #   tools/harness.sh tests [--only=<filter>]       run all headless tests (exit code = result)
 #   tools/harness.sh capture <scene> <frames> <dir> record frames with Movie Maker
+#   tools/harness.sh nettest                        Nuit Blanche: a host and a client (two processes) play a night
 #   tools/harness.sh smoke                          run the real map 300 frames + the capture scene;
 #                                                   fails on any ERROR, writes docs/captures/
 set -u
@@ -22,6 +23,17 @@ case "${1:-}" in
     "$GODOT" --path "$GAME" "$scene" --write-movie "$out/frame.png" --fixed-fps 30 --quit-after "$frames" 2>&1 \
       | grep -v -E "^Godot Engine|^$"
     exit "${PIPESTATUS[0]}"
+    ;;
+  nettest)
+    log="${TMPDIR:-/tmp}/nuit-nettest"
+    "$GODOT" --headless --path "$GAME" res://scenes/nuit.tscn -- --nuit-host --nuit-name=Hote --nuit-autotest > "$log-host.log" 2>&1 &
+    host=$!
+    sleep 5
+    "$GODOT" --headless --path "$GAME" res://scenes/nuit.tscn -- --nuit-join=127.0.0.1 --nuit-name=Pote --nuit-autotest > "$log-client.log" 2>&1
+    client=$?
+    wait "$host"; hostcode=$?
+    grep -h "AUTOTEST\|ERROR" "$log-host.log" "$log-client.log"
+    [ "$client" -eq 0 ] && [ "$hostcode" -eq 0 ] && echo "nettest: OK" || { echo "nettest: FAIL"; exit 1; }
     ;;
   smoke)
     out="$ROOT/docs/captures"; mkdir -p "$out"
@@ -44,7 +56,7 @@ case "${1:-}" in
     echo "smoke: OK ($(ls "$out"/*.png | wc -l) captures in docs/captures)"
     ;;
   *)
-    sed -n '2,6p' "$0"
+    sed -n '2,8p' "$0"
     exit 2
     ;;
 esac
