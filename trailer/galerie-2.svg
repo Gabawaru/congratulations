@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+  <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+  <filter id="blur12"><feGaussianBlur stdDeviation="12"/></filter>
+  <filter id="glowr" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="glowy" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="shadow"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity=".9"/></filter>
+  <radialGradient id="vig" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".7"/></radialGradient>
+  
+  <radialGradient id="halo0"><stop offset="0" stop-color="#ffb347" stop-opacity=".45"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+  <filter id="rim0" x="-50%" y="-20%" width="200%" height="140%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="fat"/>
+    <feFlood flood-color="#ffb347"/><feComposite in2="fat" operator="in" result="edge"/>
+    <feGaussianBlur in="edge" stdDeviation="7" result="glow"/>
+    <feMerge><feMergeNode in="glow"/><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <radialGradient id="halo1"><stop offset="0" stop-color="#ff4f9a" stop-opacity=".45"/><stop offset="1" stop-color="#ff4f9a" stop-opacity="0"/></radialGradient>
+  <filter id="rim1" x="-50%" y="-20%" width="200%" height="140%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="fat"/>
+    <feFlood flood-color="#ff4f9a"/><feComposite in2="fat" operator="in" result="edge"/>
+    <feGaussianBlur in="edge" stdDeviation="7" result="glow"/>
+    <feMerge><feMergeNode in="glow"/><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <radialGradient id="halo2"><stop offset="0" stop-color="#b46bff" stop-opacity=".45"/><stop offset="1" stop-color="#b46bff" stop-opacity="0"/></radialGradient>
+  <filter id="rim2" x="-50%" y="-20%" width="200%" height="140%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="fat"/>
+    <feFlood flood-color="#b46bff"/><feComposite in2="fat" operator="in" result="edge"/>
+    <feGaussianBlur in="edge" stdDeviation="7" result="glow"/>
+    <feMerge><feMergeNode in="glow"/><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <radialGradient id="halo3"><stop offset="0" stop-color="#ffd9f0" stop-opacity=".45"/><stop offset="1" stop-color="#ffd9f0" stop-opacity="0"/></radialGradient>
+  <filter id="rim3" x="-50%" y="-20%" width="200%" height="140%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="fat"/>
+    <feFlood flood-color="#ffd9f0"/><feComposite in2="fat" operator="in" result="edge"/>
+    <feGaussianBlur in="edge" stdDeviation="7" result="glow"/>
+    <feMerge><feMergeNode in="glow"/><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <radialGradient id="halo4"><stop offset="0" stop-color="#ff3b3b" stop-opacity=".45"/><stop offset="1" stop-color="#ff3b3b" stop-opacity="0"/></radialGradient>
+  <filter id="rim4" x="-50%" y="-20%" width="200%" height="140%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="fat"/>
+    <feFlood flood-color="#ff3b3b"/><feComposite in2="fat" operator="in" result="edge"/>
+    <feGaussianBlur in="edge" stdDeviation="7" result="glow"/>
+    <feMerge><feMergeNode in="glow"/><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <radialGradient id="halo5"><stop offset="0" stop-color="#ffe066" stop-opacity=".45"/><stop offset="1" stop-color="#ffe066" stop-opacity="0"/></radialGradient>
+  <filter id="rim5" x="-50%" y="-20%" width="200%" height="140%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="fat"/>
+    <feFlood flood-color="#ffe066"/><feComposite in2="fat" operator="in" result="edge"/>
+    <feGaussianBlur in="edge" stdDeviation="7" result="glow"/>
+    <feMerge><feMergeNode in="glow"/><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  <radialGradient id="halo6"><stop offset="0" stop-color="#5ee7ff" stop-opacity=".45"/><stop offset="1" stop-color="#5ee7ff" stop-opacity="0"/></radialGradient>
+  <filter id="rim6" x="-50%" y="-20%" width="200%" height="140%">
+    <feMorphology in="SourceAlpha" operator="dilate" radius="2.5" result="fat"/>
+    <feFlood flood-color="#5ee7ff"/><feComposite in2="fat" operator="in" result="edge"/>
+    <feGaussianBlur in="edge" stdDeviation="7" result="glow"/>
+    <feMerge><feMergeNode in="glow"/><feMergeNode in="edge"/><feMergeNode in="SourceGraphic"/></feMerge>
+  </filter>
+  
+</defs>
+
+<rect width="1920" height="1080" fill="#000"/>
+<polygon points="0,0 1920,0 1110,410 870,410" fill="#0a0a0b"/><polygon points="0,1080 1920,1080 1110,590 870,590" fill="#2a1e14"/><polygon points="0,0 870,410 870,590 0,1080" fill="#16231f"/><polygon points="1920,0 1110,410 1110,590 1920,1080" fill="#121d1b"/><rect x="870" y="410" width="240" height="180" fill="#020202"/><rect x="458" y="216" width="1036" height="606" fill="none" stroke="#96aaaa" stroke-opacity="0.33" stroke-width="3"/><rect x="621" y="293" width="720" height="437" fill="none" stroke="#96aaaa" stroke-opacity="0.25" stroke-width="3"/><rect x="705" y="332" width="558" height="350" fill="none" stroke="#96aaaa" stroke-opacity="0.21" stroke-width="3"/><rect x="757" y="357" width="459" height="297" fill="none" stroke="#96aaaa" stroke-opacity="0.18" stroke-width="3"/><rect x="791" y="373" width="393" height="262" fill="none" stroke="#96aaaa" stroke-opacity="0.16" stroke-width="3"/><rect x="816" y="384" width="345" height="236" fill="none" stroke="#96aaaa" stroke-opacity="0.15" stroke-width="3"/><rect x="834" y="393" width="309" height="217" fill="none" stroke="#96aaaa" stroke-opacity="0.14" stroke-width="3"/><rect x="849" y="400" width="281" height="202" fill="none" stroke="#96aaaa" stroke-opacity="0.13" stroke-width="3"/><rect x="860" y="405" width="258" height="190" fill="none" stroke="#96aaaa" stroke-opacity="0.12" stroke-width="3"/><rect x="870" y="410" width="240" height="180" fill="none" stroke="#96aaaa" stroke-opacity="0.12" stroke-width="3"/>
+<circle cx="760" cy="860" r="16" fill="#ffcc66" filter="url(#glowy)"/><circle cx="760" cy="860" r="7.2" fill="#fff8d0"/><circle cx="1180" cy="690" r="9" fill="#ffcc66" filter="url(#glowy)"/><circle cx="1180" cy="690" r="4.05" fill="#fff8d0"/><circle cx="940" cy="600" r="6" fill="#ffcc66" filter="url(#glowy)"/><circle cx="940" cy="600" r="2.7" fill="#fff8d0"/>
+<rect x="1360" y="790" width="34" height="54" rx="6" fill="#6dff9a" filter="url(#glowy)"/><rect x="1370" y="780" width="14" height="10" fill="#6dff9a"/>
+<radialGradient id="torch" gradientUnits="userSpaceOnUse" cx="1000" cy="640" r="560"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity=".5"/><stop offset="1" stop-color="#000" stop-opacity=".97"/></radialGradient>
+<rect width="1920" height="1080" fill="url(#torch)"/>
+<circle cx="1000" cy="640" r="420" fill="#ffe6b4" opacity=".07"/>
+<circle cx="1023.1" cy="486" r="9.1" fill="#ff2a1a" opacity="1" filter="url(#glowr)"/><circle cx="1023.1" cy="486" r="3.25" fill="#ffe0d0" opacity="1"/><circle cx="1056.9" cy="486" r="9.1" fill="#ff2a1a" opacity="1" filter="url(#glowr)"/><circle cx="1056.9" cy="486" r="3.25" fill="#ffe0d0" opacity="1"/><circle cx="309.2" cy="420" r="11.200000000000001" fill="#ff2a1a" opacity="0.8" filter="url(#glowr)"/><circle cx="309.2" cy="420" r="4.0" fill="#ffe0d0" opacity="0.8"/><circle cx="350.8" cy="420" r="11.200000000000001" fill="#ff2a1a" opacity="0.8" filter="url(#glowr)"/><circle cx="350.8" cy="420" r="4.0" fill="#ffe0d0" opacity="0.8"/>
+<radialGradient id="danger" cx=".5" cy=".5" r=".7"><stop offset=".7" stop-color="#ff0000" stop-opacity="0"/><stop offset="1" stop-color="#ff0000" stop-opacity=".35"/></radialGradient>
+<rect width="1920" height="1080" fill="url(#danger)"/>
+<text x="50" y="80" font-family="Impact, Arial Black, sans-serif" font-size="44" fill="#fff" text-anchor="start" letter-spacing="6" filter="url(#shadow)">-2  BACKROOM</text>
+<text x="50" y="122" font-family="Georgia, serif" font-size="28" fill="#ffd1e3" text-anchor="start" font-style="italic" filter="url(#shadow)">Retrouve Fexa — elle t'attend quelque part dans le noir</text>
+<text x="1870" y="80" font-family="Impact, Arial Black, sans-serif" font-size="40" fill="#ffcc66" text-anchor="end" letter-spacing="3" filter="url(#shadow)">JETONS  4 / 10</text>
+<text x="1870" y="120" font-family="Impact, Arial Black, sans-serif" font-size="26" fill="#ff3b3b" text-anchor="end" letter-spacing="3" filter="url(#shadow)">3 TRAQUEURS</text>
+<text x="50" y="942" font-family="Impact, Arial Black, sans-serif" font-size="20" fill="#ddd" text-anchor="start" letter-spacing="3">LAMPE  62 %</text><rect x="50" y="950" width="360" height="26" rx="13.0" fill="#000" fill-opacity=".5" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><rect x="53" y="953" width="219" height="20" rx="10.0" fill="#fff3c4"/>
+<text x="50" y="1012" font-family="Impact, Arial Black, sans-serif" font-size="20" fill="#ddd" text-anchor="start" letter-spacing="3">ENDURANCE</text><rect x="50" y="1020" width="360" height="26" rx="13.0" fill="#000" fill-opacity=".5" stroke="#fff" stroke-opacity=".7" stroke-width="2"/><rect x="53" y="1023" width="106" height="20" rx="10.0" fill="#7fd0ff"/>
+<text x="960.0" y="1000" font-family="Impact, Arial Black, sans-serif" font-size="34" fill="#ff3b3b" text-anchor="middle" letter-spacing="3" filter="url(#shadow)">IL T'A VU.  F — braque ta lampe sur lui !</text>
+<rect width="1920" height="1080" fill="url(#vig)"/>
+</svg>
