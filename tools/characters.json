@@ -338,6 +338,20 @@
     ]
    },
    {
+    "id": "scene_krampus",
+    "name": "Fexa Krampus - scène",
+    "kind": "scene",
+    "file": "level23",
+    "path_id": 463,
+    "parent_scale": true,
+    "hidden": [
+     "Armature/mixamorig:Hips/PP (PLAYER FISICA)"
+    ],
+    "tags": [
+     "scene"
+    ]
+   },
+   {
     "id": "scene_frenni_69",
     "name": "Frenni - 69",
     "kind": "scene",

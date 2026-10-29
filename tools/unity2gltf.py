@@ -259,10 +259,21 @@ def humanoid_channels(rig, nodes, by_path, muscles, frames):
     return out
 
 
+def parent_scale(tr):
+    """Product of the (uniform) local scales of a Transform's ancestors."""
+    factor = 1.0
+    while tr.m_Father.path_id:
+        tr = tr.m_Father.read()
+        factor *= tr.m_LocalScale.x
+    return factor
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("data_dir"); ap.add_argument("assets_file"); ap.add_argument("path_id", type=int); ap.add_argument("out")
     ap.add_argument("--mesh", action="append", default=[]); ap.add_argument("--anim", action="append", default=[])
+    ap.add_argument("--parent-scale", action="store_true",
+                    help="also apply the scale of the object's parents in its level (a scene shrunk by its prefab)")
     a = ap.parse_args()
 
     env = load_env(a.data_dir)
@@ -280,6 +291,9 @@ def main():
         index[(tr.object_reader.assets_file.name, tr.object_reader.path_id)] = i
     # The character sits at the origin facing +Z: drop where the source scene placed it, keep its scale.
     g.nodes[0].translation, g.nodes[0].rotation = [0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 1.0]
+    if a.parent_scale:
+        factor = parent_scale(nodes[0][2])
+        g.nodes[0].scale = [s * factor for s in g.nodes[0].scale]
     for i, (path, go, tr) in enumerate(nodes):
         kids = [index[(c.deref().assets_file.name, c.path_id)] for c in tr.m_Children]
         if kids:

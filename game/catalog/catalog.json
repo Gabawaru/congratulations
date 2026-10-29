@@ -2944,5 +2944,37 @@
     ],
     "child": false,
     "source": "fnop"
+  },
+  {
+    "id": "scene_krampus",
+    "name": "Fexa Krampus - scène",
+    "kind": "scene",
+    "adult": true,
+    "glb": "res://assets/characters/scene_krampus/scene_krampus.glb",
+    "shape": null,
+    "size": [
+      0.7,
+      1.75,
+      0.7
+    ],
+    "animations": [
+      "KRAMPUS_PETE0",
+      "KRAMPUS_PETE2",
+      "KRAMPUS_PETE1",
+      "KRAMPUS_PETE5",
+      "KRAMPUS_PETE3",
+      "KRAMPUS_PETE4cum"
+    ],
+    "idle": "KRAMPUS_PETE0",
+    "tags": [
+      "scene"
+    ],
+    "child": false,
+    "source": "fapnaf",
+    "outfits": {},
+    "default_outfit": null,
+    "hidden": [
+      "M__Armature_mixamorig_Hips_PP__PLAYER_FISICA__PP"
+    ]
   }
 ]

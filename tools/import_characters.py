@@ -124,7 +124,9 @@ def import_one(spec, env, data_dir, source):
     out_dir.mkdir(parents=True, exist_ok=True)
     anims = [clip_yaml(c, out_dir) for c in clips]
     glb = out_dir / f"{spec['id']}.glb"
-    subprocess.run(single.convert_command(data_dir, spec["file"], spec["path_id"], glb, meshes, anims),
+    # "parent_scale": the level shrinks the prefab and a parent scales it back (Krampus: x90).
+    subprocess.run(single.convert_command(data_dir, spec["file"], spec["path_id"], glb, meshes, anims,
+                                          spec.get("parent_scale", False)),
                    check=True, cwd=TOOLS)
     written = set(glb_animation_names(glb))
     clips = [c for c in clips if c in written]

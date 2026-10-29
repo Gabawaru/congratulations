@@ -81,10 +81,12 @@ def fetch_clip_yaml(name: str, out_dir: Path) -> Path:
     return out
 
 
-def convert_command(data_dir, assets_file, path_id, glb, meshes, anims) -> list:
+def convert_command(data_dir, assets_file, path_id, glb, meshes, anims, parent_scale=False) -> list:
     """unity2gltf.py command line. It runs with cwd=tools/, so every path is made absolute."""
     cmd = [sys.executable, "-I", str(TOOLS / "unity2gltf.py"), str(Path(data_dir).resolve()), assets_file,
            str(path_id), str(Path(glb).resolve())]
+    if parent_scale:
+        cmd.append("--parent-scale")
     for m in meshes:
         cmd += ["--mesh", m]
     for y in anims:

@@ -52,3 +52,9 @@ def test_convert_command_uses_absolute_paths(tmp_path, monkeypatch):
     assert Path(cmd[cmd.index("level9") - 1]) == (tmp_path / "game_Data").resolve()
     assert Path(cmd[cmd.index("level9") + 2]).is_absolute()
     assert Path(cmd[cmd.index("--anim") + 1]).is_absolute()
+
+
+def test_convert_command_parent_scale_only_when_asked():
+    plain = ic.convert_command("game_Data", "level23", 463, Path("out.glb"), [], [])
+    scaled = ic.convert_command("game_Data", "level23", 463, Path("out.glb"), [], [], parent_scale=True)
+    assert "--parent-scale" not in plain and "--parent-scale" in scaled
