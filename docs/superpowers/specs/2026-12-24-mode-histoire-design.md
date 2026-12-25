@@ -252,7 +252,7 @@ Toutes les voix sont adultes et sonnent adultes. Aucune n'imite une personne ré
 
 ## Les bruitages
 
-51 vrais sons faits avec ElevenLabs remplacent ceux de synthèse, sous les mêmes noms et au même volume perçu
+53 vrais sons faits avec ElevenLabs remplacent ceux de synthèse, sous les mêmes noms et au même volume perçu
 (`tools/make_real_sounds.py`). Restent de synthèse : les petites musiques, les bips de l'interface, le cœur, le clic de
 la lampe, le filet du panier. `make_night_sounds.py`, `make_night_airs.py` et `make_town_sounds.py` les refont tous.
 
