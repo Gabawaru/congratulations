@@ -19,10 +19,14 @@ Page **Releases**, dernière version :
 1. Récupérer le code : `git clone`, ou le bouton **Code > Download ZIP**.
 2. Dans la même Release, prendre `ressources-personnages.zip` et `ressources-decors-sons.zip`, et les extraire à la
    racine du projet : ils remplissent `game/assets/`. Ces fichiers ne sont pas dans Git.
+   `ressources-animations.zip` ne sert qu'à refaire des animations ou à ajouter un personnage.
 3. Mettre Godot 4.7.2 (version standard, Windows 64 bits) dans `tools/godot/`, et ouvrir une fois `game/project.godot`.
 4. `jouer-nuit-blanche.bat` lance le jeu, `tools/harness.sh tests` passe les tests.
 
 Pour refaire le jeu : `construire-nuit-blanche.bat pc` ou `android` (le début du fichier dit ce qu'il faut installer).
+Android n'accepte une mise à jour que si elle a la même signature : copier
+`tools/godot/export/editor_data/keystores/debug.keystore` du premier PC. Sans lui, il faut désinstaller l'ancienne
+version, et la partie enregistrée est perdue.
 
 ## Où est quoi
 
