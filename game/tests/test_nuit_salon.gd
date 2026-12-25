@@ -144,9 +144,11 @@ func test_they_stop_for_a_player() -> String:
 		life.step(STEP, [far], {key: at + Vector3(2.5, 0, 0)})
 	if g.pos.distance_to(at) > 0.01:
 		problems.append("she should not leave while the player's panel is open")
+	var went := false  # by the end she may well be back where she was
 	for i in 30 * 90:
 		life.step(STEP, [far])
-	if g.pos.distance_to(at) < 0.5:
+		went = went or g.pos.distance_to(at) > 0.5
+	if not went:
 		problems.append("she should go on with her life once the player is gone")
 	life.dance(key)
 	life.step(STEP, [far])
