@@ -3,22 +3,23 @@
 Le mode « Nuit Blanche » du projet : un mode arcade (descendre dans les sous-sols, sauver les filles) puis un mode
 histoire dans une ville ouverte, seul ou en ligne, au clavier, à la manette ou sur téléphone.
 
-**Ce dépôt doit rester privé** : les personnages, les maps et une partie des sons viennent de jeux du commerce. Les
-garder pour soi, c'est une sauvegarde ; les mettre en public, ce serait les distribuer.
+**À garder privé** : les personnages, les maps et une partie des sons viennent de jeux du commerce. Les garder pour
+soi, c'est une sauvegarde ; les mettre en public, ce serait les distribuer.
 
 ## Jouer
 
-Page **Releases**, dernière version :
+Sur le Drive, dossier **Save Them > Save them FNAF Edition 8** :
 
 - `SaveThem.apk` : Android. L'ouvrir sur le téléphone, il s'installe par-dessus l'ancienne version.
-- `SaveThem-PC.zip` : Windows. Tout extraire, puis lancer `SaveThem.exe`.
+- `SaveThem-PC.zip` : Windows. Tout extraire, puis lancer `SaveThem.exe`. Rien à installer.
 - `LISEZ-MOI.txt` : les commandes, la manette, le jeu en ligne.
 
 ## Reprendre le projet sur un autre PC
 
-1. Récupérer le code : `git clone`, ou le bouton **Code > Download ZIP**.
-2. Dans la même Release, prendre `ressources-personnages.zip` et `ressources-decors-sons.zip`, et les extraire à la
-   racine du projet : ils remplissent `game/assets/`. Ces fichiers ne sont pas dans Git.
+1. Le code : sur le Drive, dans « Projet complet », prendre tous les zips et les extraire au même endroit. Ils forment
+   un seul dossier, « Save them - projet ». (`projet-git.zip` est la même chose, avec tout l'historique Git.)
+2. Les ressources : extraire `ressources-personnages.zip` et `ressources-decors-sons.zip` dans ce dossier. Ils
+   remplissent `game/assets/`. Ces fichiers ne sont pas dans Git.
    `ressources-animations.zip` ne sert qu'à refaire des animations ou à ajouter un personnage.
 3. Mettre Godot 4.7.2 (version standard, Windows 64 bits) dans `tools/godot/`, et ouvrir une fois `game/project.godot`.
 4. `jouer-nuit-blanche.bat` lance le jeu, `tools/harness.sh tests` passe les tests.
