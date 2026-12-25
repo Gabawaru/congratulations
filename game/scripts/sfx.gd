@@ -62,7 +62,40 @@ func play(role: String, volume_db := 0.0) -> AudioStreamPlayer:
 	return p
 
 
+# The same, heard from where it happens: fainter with the distance, silent past `reach` metres.
+func play_at(role: String, at: Vector3, volume_db := 0.0, reach := 22.0) -> AudioStreamPlayer3D:
+	var choices := files(role)
+	if choices.is_empty() or get_viewport().get_camera_3d() == null:
+		return null
+	var stream := load_stream(choices.pick_random())
+	if stream == null:
+		return null
+	var p := AudioStreamPlayer3D.new()
+	p.stream = stream
+	p.volume_db = volume_db
+	p.unit_size = 5.0
+	p.max_distance = reach
+	add_child(p)
+	p.global_position = at
+	p.finished.connect(p.queue_free)
+	p.play()
+	history.append(role)
+	return p
+
+
+# A sound that goes on: its stream, which loops. null when there is none.
+func looped(role: String) -> AudioStream:
+	var choices := files(role)
+	var stream := load_stream(choices[0]) if not choices.is_empty() else null
+	if stream is AudioStreamWAV:
+		stream.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		stream.loop_end = int(stream.get_length() * stream.mix_rate)
+	return stream
+
+
 func play_music(role: String) -> void:
+	if has_node("DJ"):  # the one of Nuit Blanche (nuit/music.gd)
+		get_node("DJ").queue_free()
 	var choices := files(role)
 	if choices.is_empty():
 		return

@@ -29,3 +29,7 @@ tools/PatronTests/obj/
 tools/backups/
 tools/spike_godot/
 tools/test/
+
+# Exported games (construire-nuit-blanche.bat)
+build/
+game/assets/baked/

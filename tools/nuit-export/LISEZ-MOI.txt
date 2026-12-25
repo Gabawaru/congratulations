@@ -1,0 +1,171 @@
+SAVE THEM - FNAF EDITION
+========================
+
+Lancer le jeu
+-------------
+PC (Windows 64 bits) : double-cliquer sur SaveThem.exe. Garder SaveThem.pck dans le meme
+dossier (il contient le jeu et ses modeles, 1,5 Go). SaveThem.console.exe fait la meme chose
+en affichant les messages du jeu, utile si quelque chose ne marche pas.
+
+Au tout premier lancement, le jeu prepare son image derriere l'affiche (une dizaine de
+secondes, un peu plus sur un telephone ancien). Les fois suivantes, l'ecran titre arrive en
+deux ou trois secondes.
+
+Android (telephone ou tablette 64 bits, Android 7 ou plus recent, 2 Go libres pendant
+l'installation) : copier SaveThem.apk sur le telephone (cable USB, dossier Telechargements)
+et l'ouvrir depuis l'appli Fichiers. Android demande d'autoriser l'installation
+d'applications "de sources inconnues" pour cette appli : accepter, installer, puis lancer
+Save them. Si Play Protect previent que l'appli est inconnue : "Installer quand meme".
+Une fois installe, le fichier SaveThem.apk copie sur le telephone peut etre supprime.
+
+iPhone / iPad : le dossier save-them-ios est un projet Xcode. Il faut un Mac avec Xcode et
+un identifiant Apple (le compte gratuit suffit : l'appli reste installee 7 jours, puis il
+faut la reinstaller depuis le Mac).
+1. Copier tout le dossier save-them-ios sur le Mac et ouvrir SaveThem.xcodeproj.
+2. Cliquer sur le projet SaveThem > "Signing & Capabilities" : cocher "Automatically manage
+   signing", choisir son equipe (son identifiant Apple) et, si Xcode le demande, changer le
+   "Bundle Identifier" (par exemple org.tonpseudo.savethem).
+3. Brancher l'iPhone, le choisir en haut de Xcode, cliquer sur Lancer (triangle).
+4. Sur l'iPhone : Reglages > General > VPN et gestion de l'appareil > faire confiance au
+   developpeur, et activer le "Mode developpeur" si l'iPhone le demande.
+
+iPhone / iPad / tablette / tele sans Mac, avec Steam Link : le jeu tourne sur le PC, qui
+reste allume, et l'iPhone affiche l'image et renvoie les commandes. Les deux doivent etre
+sur le meme reseau (Wi-Fi 5 GHz conseille, PC branche a la box par cable si possible).
+1. Sur le PC, dans Steam : Bibliotheque > "Ajouter un jeu" (en bas a gauche) > "Ajouter un
+   jeu non-Steam", Parcourir, choisir SaveThem.exe. Laisser Steam ouvert.
+2. Sur l'iPhone : installer l'appli gratuite Steam Link (App Store) et choisir le PC.
+   Elle affiche un code : le taper sur le PC, dans la fenetre que Steam ouvre (une seule
+   fois).
+3. Appairer une manette Bluetooth avec l'iPhone (Reglages > Bluetooth), ou prendre la
+   manette tactile que Steam Link affiche a l'ecran.
+4. Dans Steam Link, demarrer le jeu depuis la bibliotheque : la manette marche tout de
+   suite.
+
+Les deux modes
+--------------
+L'ecran titre propose le mode arcade et le mode histoire. Le mode histoire s'ouvre quand
+l'arcade est finie, c'est-a-dire quand les sept filles sont rentrees au Salon. En ligne, c'est
+la sauvegarde de l'hote qui compte : un invite peut le suivre meme s'il n'a pas fini.
+Pour y jeter un oeil tout de suite sur PC : un raccourci vers SaveThem.exe avec, a la fin de
+la cible,   -- --histoire
+
+Mode arcade
+-----------
+Descendre par l'ascenseur du Salon, retrouver la fille perdue a cet etage et la ramener a
+l'ascenseur sans se faire attraper. Neuf etages : la pizzeria, le Backroom, les Backrooms
+niveau 0, la salle de jeux, les piscines, l'ecole, le parking, puis la pizzeria et le Backroom
+en version cauchemar. Le suivant s'ouvre quand on a reussi celui d'avant.
+- Lampe : l'allumer eblouit tout de suite les traqueurs devant soi. Elle use la pile (barre
+  jaune), et un peu plus quand elle eblouit ; les piles vertes trouvees en bas la rechargent.
+- Courir use l'endurance (barre verte), qui remonte en marchant.
+- Portes : elles s'ouvrent et se ferment. Un traqueur ne sait pas ouvrir une porte fermee : il
+  cogne, puis s'en va. Enferme trop longtemps, il ressort par les conduits, loin de vous.
+  Les rideaux de fer ont un bouton lumineux de chaque cote : rouge, ferme ; vert, ouvert.
+- Roulette (au mur du Salon) : 8 jetons le tour, pour gagner des tenues et des couleurs.
+- Quatre difficultes, a choisir a l'ascenseur du Salon : Facile, Normal, Difficile et Hardcore
+  (la, il faut tenir la lampe braquee sur le traqueur). Plus c'est dur, plus on gagne de jetons.
+- Attrape ? Seul, on se retrouve au Salon en une seconde (une touche passe l'ecran) ; a
+  plusieurs, un ami peut relever celui qui est a terre.
+- Carnet : des pages trainent dans les etages, et chaque fille retrouvee raconte la sienne.
+  Tout se relit au Salon (menu en jeu > Carnet et souvenirs).
+
+Mode histoire
+-------------
+Une petite ville ouverte, seul ou a deux en ligne (concu et teste pour deux). Tu loges avec
+les animatroniques sauvees et tu commences au restaurant Frenni Fazx Burgers and Pizza. La
+suite se raconte en vingt missions avec leurs scenes, plus quatre quetes a part.
+- L'heure : une seconde du jeu vaut une minute. Le club sous le restaurant (l'Underground,
+  l'escalier de la ruelle) ouvre de 22 h a 2 h. De 2 h a 8 h, les animatroniques sont libres
+  et la Brigade dort.
+- Telephone (Tab, Select ou bouton Tel.) : missions, contrats, carte, contacts, defis du jour,
+  affaires, bourse, voitures, sac, trophees, journal, appareil photo.
+- Argent : trente-huit sortes de contrats, legaux (salle, bar, livraison, taxi, ambulance,
+  bureau a l'etranger...) ou pas (cambriolage, contrebande, course...). Les contrats ne
+  finissent jamais et deviennent plus durs quand la reputation monte.
+- Un contrat promis et pas tenu se paie : amende, voiture saisie, Brigade, ou bien pire.
+- Cambriolages : le tableau de la planque. Accroupi on te voit moins, en courant on t'entend.
+- Brigade : les etoiles en haut de l'ecran. Pour les perdre : sortir de sa vue, repeindre la
+  voiture au garage d'Ines, ou se cacher.
+- Garage d'Ines (reparer, peindre, ameliorer), concessionnaire Auto Neon, casino, salle
+  d'arcade, magasins, plage et grande roue.
+- L'ascenseur au fond du restaurant redescend a l'arcade quand on veut. Les jetons, les tenues
+  et les couleurs sont les memes dans les deux modes.
+- La fin de l'histoire ouvre le mode libre : la Brigade rentre chez elle (on peut la remettre
+  en service a la caserne) et tout reste a faire.
+- Sauvegarde automatique, chez l'hote.
+
+Options (ecran titre ou menu en jeu)
+------------------------------------
+Qualite de l'image (Auto s'adapte toute seule : baisse si ca ralentit, remonte si c'est
+fluide), vitesse du regard, volume general, volume de la musique et des voix, langue des voix.
+Les personnages parlent anglais, et tout ce qui s'ecrit a l'ecran est en francais. Pour les
+entendre en francais : Options > Langue des voix > Francais. Les habitants de la ville, eux,
+parlent encore en syllabes : leurs voix ne sont pas enregistrees.
+
+Commandes
+---------
+Clavier : ZQSD / fleches pour marcher, souris pour regarder, E agir (parler, ouvrir ou fermer
+une porte, relever un ami, ascenseur), F lampe, Maj courir, Espace sauter, V vue, G signaler
+un endroit aux autres, Entree chat (en ligne), K se debloquer si on est coince, Tab galerie
+(au Salon), Echap menu.
+En ville, en plus : Tab ou P telephone, M carte, C s'accroupir, X gestes, 1 a 4 armes et
+appareil photo (molette pour changer, clic droit viser, clic gauche tirer), E monter ou
+descendre de voiture. Au volant : ZQSD, Espace frein a main, Maj nitro, H klaxon, R radio.
+Pendant une scene : E ou Espace la suite, 1 a 4 repondre, Echap passer.
+Ecran tactile : pouce gauche pour marcher (le joystick apparait sous le doigt), glisser a
+droite pour regarder, boutons ronds E / Saut / Courir / Lampe, et en haut Menu, Vue,
+Ping, Coince, Chat, Galerie. Le telephone se tient dans les deux sens (paysage) et rien ne
+passe sous l'encoche. Un appel ou une autre appli met le jeu en pause. Le bouton "retour"
+d'Android ouvre le menu. Pour fermer le chat, toucher l'ecran a cote.
+En ville, en plus : Tel., Gestes, Bas (s'accroupir), Arme, Viser, Tir ; au volant : Gaz,
+Frein, Derape, Nitro, Klaxon, Radio (le pouce peut glisser d'une pedale a l'autre).
+Manette (Xbox, PlayStation, Switch, par USB ou Bluetooth, sur PC et sur telephone) : la
+brancher, le jeu la reconnait et affiche le nom de ses boutons. Sur PC, elle vibre aux
+moments forts : le coeur quand un traqueur approche, les chocs en voiture, les tirs. Pour
+l'arreter : Options > Vibrations de la manette (la ligne n'apparait que manette branchee).
+   Stick gauche     marcher (plus ou moins vite)
+   Stick droit      regarder
+   X (Carre)        agir : parler, porte, relever un ami, ascenseur
+   A (Croix)        sauter, valider dans un menu
+   B (Rond)         fermer un menu
+   Y (Triangle)     lampe
+   LT (L2)          courir (ou clic du stick gauche)
+   RB (R1)          signaler un endroit aux autres
+   R3               vue 1re / 3e personne (clic du stick droit)
+   Fleche bas       se debloquer si on est coince
+   Select (Share)   galerie (au Salon)
+   Start (Options)  menu
+   Dans les menus : croix ou stick pour choisir, en maintenant pour aller plus vite ;
+   gauche / droite pour regler un volume.
+   Pendant une scene : fleches gauche / droite pour changer d'animation, X pour revenir.
+   Sur une manette Switch, les boutons sont aux memes endroits : Y agir, B sauter, X lampe,
+   A fermer. Le chat demande un clavier.
+   En ville : Select telephone, B s'accroupir, fleche haut gestes, fleches droite / gauche
+   armes, LT viser, RT tirer. Au volant : RT accelerer, LT freiner, A frein a main, LB nitro,
+   RB klaxon, fleche droite radio, X descendre. Pendant une scene : A la suite, Start passer.
+
+Jouer en ligne (PC et telephones ensemble, 4 joueurs)
+-----------------------------------------------------
+Tout le monde doit avoir la meme version du jeu (elle est ecrite en bas de l'ecran titre).
+1. L'hote clique sur "Heberger une partie". Le jeu demande a sa box d'ouvrir le port
+   UDP 7777 (UPnP) et affiche l'adresse a donner. Echap > "Copier l'adresse".
+   Au premier lancement, Windows demande d'autoriser Save them dans le pare-feu :
+   accepter (reseaux prives ET publics si on joue par Internet).
+2. Les autres ecrivent cette adresse (ex. 88.12.34.56 ou 88.12.34.56:7777) dans
+   "Adresse de l'hote" puis cliquent sur "Rejoindre".
+Raccourci PC : un raccourci vers SaveThem.exe avec, a la fin de la cible,
+   -- --nuit-join=88.12.34.56   rejoint directement cette partie (sans passer par le menu) ;
+   -- --nuit-host               heberge directement ;
+   ajouter  --histoire  a l'un ou l'autre pour le mode histoire au lieu de l'arcade.
+Si la connexion echoue :
+- meme maison / meme Wi-Fi : utiliser l'adresse locale de l'hote (192.168.x.x), affichee
+  dans son menu Echap ;
+- la box refuse l'UPnP : ouvrir a la main le port UDP 7777 vers le PC de l'hote dans
+  l'interface de la box, ou jouer a travers un VPN de jeu (Radmin VPN, ZeroTier ou
+  Tailscale, aussi disponibles sur telephone) et utiliser l'adresse que donne le VPN ;
+- certaines connexions 4G/5G ou box (CGNAT) ne permettent pas d'heberger : dans ce cas
+  c'est un autre joueur qui heberge, ou passer par un VPN de jeu.
+
+Ce jeu contient des modeles repris d'autres jeux : il est pour un usage prive, a ne pas
+publier (ni sur itch.io ni ailleurs) ni mettre en vente.

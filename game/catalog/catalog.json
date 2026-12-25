@@ -233,7 +233,8 @@
       "M__mixamorig_Hips_Hips_Tail_COLA_DIABLILLA_Piercing",
       "M__mixamorig_Hips_Hips_Tail_COLA_DIABLILLA_Rings",
       "M__mixamorig_Hips_Hips_Tail_COLA_DIABLILLA_Tail",
-      "M__Bonfie_Body__SOMBRA_"
+      "M__Bonfie_Body__SOMBRA_",
+      "M__SKINS_DE_BONFIE_BonfieMcRonalds_VALE_Body"
     ]
   },
   {
@@ -319,7 +320,11 @@
     },
     "default_outfit": "Habillée",
     "hidden": [
-      "M__CONTENEDOR_DE_CHIKUS_Body__SOMBRA_"
+      "M__CONTENEDOR_DE_CHIKUS_Body__SOMBRA_",
+      "M__mixamorig_Hips_mixamorig_Spine_mixamorig_Spine1_mixamorig_Spine2_mixamorig_LeftShoulder_mixamorig_LeftArm_mixamorig_LeftForeArm_mixamorig_LeftHand_Left_wrist_Pizza_Box_Pizza_Box",
+      "M__mixamorig_Hips_mixamorig_Spine_mixamorig_Spine1_mixamorig_Spine2_mixamorig_LeftShoulder_mixamorig_LeftArm_mixamorig_LeftForeArm_mixamorig_LeftHand_Left_wristX_Pizza_Box_Pizza_Box",
+      "M__mixamorig_Hips_mixamorig_Spine_mixamorig_Spine1_mixamorig_Spine2_mixamorig_RightShoulder_mixamorig_RightArm_mixamorig_RightForeArm_mixamorig_RightHand_Right_wrist_Pizza_Slice_Pizza_Slice",
+      "M__mixamorig_Hips_mixamorig_Spine_mixamorig_Spine1_mixamorig_Spine2_mixamorig_RightShoulder_mixamorig_RightArm_mixamorig_RightForeArm_mixamorig_RightHand_Right_wristX_Pizza_Slice_Pizza_Slice"
     ]
   },
   {

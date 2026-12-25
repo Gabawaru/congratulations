@@ -4,8 +4,14 @@ config_version=5
 [application]
 
 config/name="Sandbox Resto"
+config/name.nuit="Save them FNAF Edition"
+config/icon.nuit="res://icon/save_them.png"
+boot_splash/bg_color.nuit=Color(0.0314, 0.0157, 0.0471, 1)
+boot_splash/image.nuit="res://icon/affiche.png"
 run/main_scene="res://scenes/sandbox.tscn"
+run/main_scene.nuit="res://scenes/nuit_menu.tscn"
 config/features=PackedStringArray("4.7")
+config/quit_on_go_back=false
 
 [autoload]
 
@@ -16,8 +22,57 @@ Sfx="*res://scripts/sfx.gd"
 
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+textures/vram_compression/import_etc2_astc=true
 
 [display]
 
 window/size/viewport_width=1600
 window/size/viewport_height=900
+window/handheld/orientation=4
+
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/nuit_export/plugin.cfg")
+
+[physics]
+
+3d/physics_engine="Jolt Physics"
+
+[shader_globals]
+
+level_light={
+"type": "float",
+"value": 1.0
+}
+level_flicker={
+"type": "vec3",
+"value": Vector3(1, 0.9, 0.75)
+}
+level_relief={
+"type": "float",
+"value": 0.0
+}
+torch_at={
+"type": "mat4",
+"value": Projection(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+torch_to={
+"type": "mat4",
+"value": Projection(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+}
+town_sun={
+"type": "vec3",
+"value": Vector3(1, 0.95, 0.85)
+}
+town_sky={
+"type": "vec3",
+"value": Vector3(0.5, 0.55, 0.65)
+}
+town_haze={
+"type": "vec4",
+"value": Vector4(0.75, 0.84, 0.92, 0.002)
+}
+town_night={
+"type": "vec4",
+"value": Vector4(0, 0, 0, 0)
+}

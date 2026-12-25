@@ -44,7 +44,8 @@
     },
     "hidden": [
      "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/Head/CUERNOS CONTEN",
-     "mixamorig:Hips/Hips/Tail/COLA_DIABLILLA"
+     "mixamorig:Hips/Hips/Tail/COLA_DIABLILLA",
+     "SKINS DE BONFIE/BonfieMcRonalds VALE/Body"
     ]
    },
    {
@@ -87,7 +88,13 @@
      "Soubrette": [
       "CONTENEDOR DE CHIKUS/ChikaMaidV2"
      ]
-    }
+    },
+    "hidden": [
+     "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/Left wrist/Pizza Box",
+     "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/Left wristX/Pizza Box",
+     "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/Right wrist/Pizza Slice",
+     "mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/Right wristX/Pizza Slice"
+    ]
    },
    {
     "id": "fexa",

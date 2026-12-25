@@ -25,6 +25,7 @@ func _ready() -> void:
 		var q: Array = row.GltfRotation
 		instance.basis = Basis(Quaternion(q[0], q[1], q[2], q[3])).scaled_local(_vector(props.get("RelativeScale3D", {}), 1.0))
 		instance.position = _vector(props.get("RelativeLocation", {})) * 0.01
+		instance.name = source.get_file().get_slice(".", 0)
 		add_child(instance)
 		for mesh: MeshInstance3D in instance.find_children("*", "MeshInstance3D", true, false):
 			var slots: Array = defaults[source].duplicate()

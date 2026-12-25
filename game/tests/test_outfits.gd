@@ -1,5 +1,6 @@
 extends RefCounted
-# Outfits: a character shows one outfit at a time; meshes in no outfit always stay visible.
+# Outfits: a character shows one outfit at a time; meshes in no outfit always stay visible, but the
+# tongue, which hung out of every mouth.
 
 const SpawnerScript := preload("res://scripts/spawner.gd")
 const ToolGunScript := preload("res://scripts/tool_gun.gd")
@@ -18,7 +19,10 @@ func _check(model: Node3D, entry: Dictionary, label: String) -> String:
 	for n in entry.get("hidden", []):  # hidden unless the outfit lists them
 		listed[n] = true
 	for mi in model.find_children("*", "MeshInstance3D", true, false):
-		if not listed.has(String(mi.name)):
+		if String(mi.name).ends_with("Tongue_Tongue"):
+			if mi.visible:
+				return "%s hangs out" % mi.name
+		elif not listed.has(String(mi.name)):
 			if not mi.visible:
 				return "%s is in no outfit and must stay visible" % mi.name
 		elif mi.visible != (String(mi.name) in shown):
@@ -39,6 +43,18 @@ func test_character_shows_its_default_outfit_only() -> String:
 	if problem != "":
 		return problem
 	return "" if current == e["default_outfit"] else "meta outfit should be the default, got '%s'" % current
+
+
+# Chiku held a pizza box and a slice whatever she did, dances included.
+func test_empty_hands_by_default() -> String:
+	var s: Node3D = SpawnerScript.new()
+	(Engine.get_main_loop() as SceneTree).root.add_child(s)
+	var chiku: Node3D = s.spawn("chiku", Transform3D())
+	var held := chiku.find_children("*Pizza*", "MeshInstance3D", true, false)
+	var seen := held.filter(func(mi: MeshInstance3D): return mi.visible)
+	var problem := "" if held.size() == 4 and seen.is_empty() else "%d pieces of pizza, %d seen" % [held.size(), seen.size()]
+	s.free()
+	return problem
 
 
 func test_tool_cycles_outfits() -> String:

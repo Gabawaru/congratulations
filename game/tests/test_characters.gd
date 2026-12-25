@@ -61,3 +61,22 @@ func test_character_without_animations_rests() -> String:
 	var problem := _check(model, entry)
 	model.free()
 	return problem
+
+
+# Phones: textures over the limit are brought down (shared ones once), smaller ones kept as is.
+func test_mobile_texture_limit() -> String:
+	var big := ImageTexture.create_from_image(Image.create(2048, 1024, false, Image.FORMAT_RGBA8))
+	var small := ImageTexture.create_from_image(Image.create(512, 512, false, Image.FORMAT_RGBA8))
+	var skin := StandardMaterial3D.new()
+	skin.albedo_texture = big
+	skin.normal_texture = big
+	skin.roughness_texture = small
+	GlbLoader.shrink_textures([skin, null], 1024)
+	var albedo := skin.albedo_texture
+	if albedo.get_width() != 1024 or albedo.get_height() != 512:
+		return "a 2048x1024 texture should become 1024x512, is %dx%d" % [albedo.get_width(), albedo.get_height()]
+	if skin.normal_texture != albedo:
+		return "a texture used twice should be reduced once"
+	if skin.roughness_texture != small:
+		return "a texture under the limit should be kept"
+	return ""

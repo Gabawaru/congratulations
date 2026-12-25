@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/histoire/story.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="2"]
+
+[node name="Histoire" type="Node3D"]
+script = ExtResource("1")
+
+[node name="Player" parent="." instance=ExtResource("2")]
+equipped = false
+body_radius = 0.3
+body_height = 1.55
+eye_height = 1.45
+shoulder = 0.5
+step_height = 0.45
+can_fly = false

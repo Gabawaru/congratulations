@@ -21,9 +21,10 @@ static func apply(root: Node3D, entry: Dictionary, label: String) -> void:
 	var shown := {}
 	for n in outfits.get(label, []):
 		shown[n] = true
+	var tongue_in: bool = entry.get("kind") == "character"  # a separate mesh: always out otherwise
 	for mi in root.find_children("*", "MeshInstance3D", true, false):
 		var n := String(mi.name)
-		if listed.has(n):
+		if listed.has(n) or (tongue_in and n.ends_with("Tongue_Tongue")):
 			mi.visible = shown.has(n)
 	root.set_meta("outfit", label)
 

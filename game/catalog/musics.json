@@ -1,0 +1,555 @@
+{
+ "tracks": {
+  "bonfie_theme_lofi_2": {
+   "file": "res://assets/baked/music/bonfie_theme_lofi_2.ogg",
+   "gain": -0.2,
+   "from": 0.0
+  },
+  "kyoko_theme": {
+   "file": "res://assets/audio/gw/music/kyoko_theme.ogg",
+   "gain": -3.0,
+   "from": 0.0
+  },
+  "marie_shop_lofi": {
+   "file": "res://assets/baked/music/marie_shop_lofi.ogg",
+   "gain": 0.4,
+   "from": 0.0
+  },
+  "champagne_at_sunset": {
+   "file": "res://assets/audio/gw/music/champagne_at_sunset.ogg",
+   "gain": -5.5,
+   "from": 0.5
+  },
+  "steady_enjoyment": {
+   "file": "res://assets/audio/gw/music/steady_enjoyment.ogg",
+   "gain": -5.4,
+   "from": 0.5
+  },
+  "smilin_and_vibin": {
+   "file": "res://assets/audio/gw/music/smilin_and_vibin.ogg",
+   "gain": -6.3,
+   "from": 1.2
+  },
+  "inspired_thinking": {
+   "file": "res://assets/audio/gw/music/inspired_thinking.ogg",
+   "gain": -4.4,
+   "from": 1.0
+  },
+  "litae": {
+   "file": "res://assets/audio/gw/music/litae.ogg",
+   "gain": -1.2,
+   "from": 0.0
+  },
+  "clap_and_sing": {
+   "file": "res://assets/audio/gw/music/clap_and_sing.ogg",
+   "gain": -1.9,
+   "from": 0.7
+  },
+  "gw_s_song": {
+   "file": "res://assets/audio/gw/music/gw_s_song.ogg",
+   "gain": 3.3,
+   "from": 0.0
+  },
+  "flashback": {
+   "file": "res://assets/audio/gw/music/flashback.ogg",
+   "gain": 0.2,
+   "from": 0.6
+  },
+  "beforedawn": {
+   "file": "res://assets/audio/gw/music/beforedawn.ogg",
+   "gain": -0.8,
+   "from": 0.2
+  },
+  "calm": {
+   "file": "res://assets/audio/shc/music/calm.mp3",
+   "gain": 0.0,
+   "from": 0.0
+  },
+  "ogre_boss": {
+   "file": "res://assets/audio/gw/music/ogre_boss.ogg",
+   "gain": -5.5,
+   "from": 5.5
+  },
+  "aggression": {
+   "file": "res://assets/audio/gw/music/aggression.ogg",
+   "gain": -4.9,
+   "from": 6.0
+  },
+  "escape_route": {
+   "file": "res://assets/audio/gw/music/escape_route.ogg",
+   "gain": -4.7,
+   "from": 8.0
+  },
+  "fight_or_flight": {
+   "file": "res://assets/audio/gw/music/fight_or_flight.ogg",
+   "gain": -4.8,
+   "from": 7.5
+  },
+  "the_world": {
+   "file": "res://assets/audio/gw/ambient/the_world.ogg",
+   "gain": -3.0,
+   "from": 0.0
+  },
+  "travel_chair": {
+   "file": "res://assets/audio/gw/music/travel_chair.ogg",
+   "gain": -3.0,
+   "from": 0.0
+  },
+  "the_music_box": {
+   "file": "res://assets/audio/gw/ambient/the_music_box.ogg",
+   "gain": -1.6,
+   "from": 0.0
+  },
+  "funny_song": {
+   "file": "res://assets/audio/gw/music/funny_song.ogg",
+   "gain": 5.3,
+   "from": 0.6
+  },
+  "emerald_cage": {
+   "file": "res://assets/audio/gw/ambient/emerald_cage.ogg",
+   "gain": -3.0,
+   "from": 0.0
+  },
+  "middleearth": {
+   "file": "res://assets/audio/gw/music/middleearth.ogg",
+   "gain": 5.8,
+   "from": 0.2
+  },
+  "ancestral_spirits": {
+   "file": "res://assets/audio/gw/music/ancestral_spirits.ogg",
+   "gain": 1.3,
+   "from": 0.1
+  },
+  "circles_in_the_sand": {
+   "file": "res://assets/audio/gw/ambient/circles_in_the_sand.ogg",
+   "gain": 5.5,
+   "from": 0.0
+  },
+  "styx": {
+   "file": "res://assets/audio/gw/music/styx.ogg",
+   "gain": -0.4,
+   "from": 0.0
+  },
+  "time_alone": {
+   "file": "res://assets/audio/gw/music/time_alone.ogg",
+   "gain": 0.9,
+   "from": 2.8
+  },
+  "dancing_skeletons": {
+   "file": "res://assets/audio/gw/ambient/dancing_skeletons.ogg",
+   "gain": -2.9,
+   "from": 0.1
+  },
+  "atlantis": {
+   "file": "res://assets/audio/gw/music/atlantis.ogg",
+   "gain": -0.6,
+   "from": 0.3
+  },
+  "water_lies": {
+   "file": "res://assets/audio/gw/music/water_lies.ogg",
+   "gain": 1.3,
+   "from": 0.0
+  },
+  "zen_garden": {
+   "file": "res://assets/audio/gw/music/zen_garden.ogg",
+   "gain": 0.6,
+   "from": 0.1
+  },
+  "grief_and_emptiness": {
+   "file": "res://assets/audio/gw/music/grief_and_emptiness.ogg",
+   "gain": -1.7,
+   "from": 0.1
+  },
+  "we_were_friends": {
+   "file": "res://assets/audio/gw/music/we_were_friends.ogg",
+   "gain": -2.9,
+   "from": 1.8
+  }
+ },
+ "moments": {
+  "titre": {
+   "volume": -5,
+   "pause": [
+    1,
+    2
+   ],
+   "tracks": [
+    "bonfie_theme_lofi_2",
+    "kyoko_theme",
+    "marie_shop_lofi"
+   ]
+  },
+  "salon": {
+   "volume": -7,
+   "pause": [
+    1,
+    4
+   ],
+   "tracks": [
+    "marie_shop_lofi",
+    "champagne_at_sunset",
+    "steady_enjoyment",
+    "smilin_and_vibin",
+    "inspired_thinking",
+    "litae",
+    "bonfie_theme_lofi_2"
+   ]
+  },
+  "gagne": {
+   "volume": -6,
+   "pause": [
+    1,
+    4
+   ],
+   "tracks": [
+    "clap_and_sing",
+    "smilin_and_vibin",
+    "champagne_at_sunset"
+   ]
+  },
+  "perdu": {
+   "volume": -9,
+   "pause": [
+    1,
+    4
+   ],
+   "tracks": [
+    "gw_s_song",
+    "flashback",
+    "beforedawn"
+   ]
+  },
+  "intime": {
+   "volume": -9,
+   "pause": [
+    1,
+    3
+   ],
+   "tracks": [
+    "litae",
+    "calm",
+    "steady_enjoyment"
+   ]
+  },
+  "poursuite": {
+   "volume": -1,
+   "pause": [
+    0,
+    0
+   ],
+   "tracks": [
+    "ogre_boss",
+    "aggression",
+    "escape_route",
+    "fight_or_flight"
+   ]
+  },
+  "escorte": {
+   "volume": -9,
+   "pause": [
+    2,
+    6
+   ],
+   "tracks": [
+    "the_world",
+    "travel_chair",
+    "beforedawn"
+   ]
+  },
+  "pizzeria": {
+   "volume": -12,
+   "pause": [
+    8,
+    20
+   ],
+   "tracks": [
+    "the_music_box",
+    "funny_song",
+    "emerald_cage"
+   ]
+  },
+  "backroom": {
+   "volume": -12,
+   "pause": [
+    8,
+    20
+   ],
+   "tracks": [
+    "emerald_cage",
+    "middleearth",
+    "ancestral_spirits"
+   ]
+  },
+  "niveau0": {
+   "volume": -13,
+   "pause": [
+    12,
+    28
+   ],
+   "tracks": [
+    "circles_in_the_sand",
+    "styx",
+    "time_alone"
+   ]
+  },
+  "jeux": {
+   "volume": -12,
+   "pause": [
+    8,
+    20
+   ],
+   "tracks": [
+    "the_music_box",
+    "dancing_skeletons",
+    "funny_song"
+   ]
+  },
+  "piscines": {
+   "volume": -12,
+   "pause": [
+    10,
+    24
+   ],
+   "tracks": [
+    "atlantis",
+    "water_lies",
+    "zen_garden"
+   ]
+  },
+  "ecole": {
+   "volume": -12,
+   "pause": [
+    8,
+    22
+   ],
+   "tracks": [
+    "grief_and_emptiness",
+    "we_were_friends",
+    "flashback"
+   ]
+  },
+  "parking": {
+   "volume": -12,
+   "pause": [
+    10,
+    24
+   ],
+   "tracks": [
+    "styx",
+    "time_alone",
+    "middleearth"
+   ]
+  },
+  "pizzeria2": {
+   "volume": -11,
+   "pause": [
+    6,
+    14
+   ],
+   "tracks": [
+    "ancestral_spirits",
+    "dancing_skeletons",
+    "styx"
+   ]
+  },
+  "backroom2": {
+   "volume": -11,
+   "pause": [
+    6,
+    14
+   ],
+   "tracks": [
+    "styx",
+    "grief_and_emptiness",
+    "ancestral_spirits"
+   ]
+  },
+  "ville_jour": {
+   "volume": -13,
+   "pause": [
+    6,
+    20
+   ],
+   "tracks": [
+    "smilin_and_vibin",
+    "steady_enjoyment",
+    "inspired_thinking",
+    "champagne_at_sunset",
+    "zen_garden"
+   ]
+  },
+  "ville_soir": {
+   "volume": -12,
+   "pause": [
+    4,
+    14
+   ],
+   "tracks": [
+    "bonfie_theme_lofi_2",
+    "marie_shop_lofi",
+    "litae",
+    "kyoko_theme"
+   ]
+  },
+  "ville_nuit": {
+   "volume": -12,
+   "pause": [
+    6,
+    18
+   ],
+   "tracks": [
+    "the_world",
+    "beforedawn",
+    "calm",
+    "travel_chair",
+    "circles_in_the_sand"
+   ]
+  },
+  "ville_fuite": {
+   "volume": -4,
+   "pause": [
+    0,
+    1
+   ],
+   "tracks": [
+    "escape_route",
+    "fight_or_flight",
+    "aggression"
+   ]
+  },
+  "ville_tension": {
+   "volume": -10,
+   "pause": [
+    1,
+    4
+   ],
+   "tracks": [
+    "styx",
+    "time_alone",
+    "middleearth"
+   ]
+  },
+  "ville_coeur": {
+   "volume": -9,
+   "pause": [
+    1,
+    3
+   ],
+   "tracks": [
+    "litae",
+    "calm",
+    "champagne_at_sunset"
+   ]
+  },
+  "concert": {
+   "volume": -3,
+   "pause": [
+    0,
+    1
+   ],
+   "tracks": [
+    "clap_and_sing",
+    "smilin_and_vibin"
+   ]
+  },
+  "bureau": {
+   "volume": -14,
+   "pause": [
+    2,
+    6
+   ],
+   "tracks": [
+    "the_music_box",
+    "funny_song",
+    "emerald_cage"
+   ]
+  },
+  "radio_neon": {
+   "volume": -7,
+   "pause": [
+    1,
+    2
+   ],
+   "tracks": [
+    "kyoko_theme",
+    "bonfie_theme_lofi_2",
+    "clap_and_sing",
+    "smilin_and_vibin",
+    "marie_shop_lofi"
+   ]
+  },
+  "radio_minuit": {
+   "volume": -8,
+   "pause": [
+    1,
+    2
+   ],
+   "tracks": [
+    "dancing_skeletons",
+    "the_music_box",
+    "funny_song",
+    "ancestral_spirits"
+   ]
+  },
+  "radio_large": {
+   "volume": -7,
+   "pause": [
+    1,
+    2
+   ],
+   "tracks": [
+    "the_world",
+    "travel_chair",
+    "champagne_at_sunset",
+    "atlantis",
+    "beforedawn"
+   ]
+  }
+ },
+ "airs": {
+  "pizzeria": {
+   "file": "res://assets/sons/air_pizzeria.ogg",
+   "volume": -8
+  },
+  "backroom": {
+   "file": "res://assets/sons/air_backroom.ogg",
+   "volume": -7
+  },
+  "niveau0": {
+   "file": "res://assets/sons/air_neons.ogg",
+   "volume": -9
+  },
+  "jeux": {
+   "file": "res://assets/sons/air_jeux.ogg",
+   "volume": -8
+  },
+  "piscines": {
+   "file": "res://assets/sons/air_eau.ogg",
+   "volume": -7
+  },
+  "ecole": {
+   "file": "res://assets/sons/air_vent.ogg",
+   "volume": -7
+  },
+  "parking": {
+   "file": "res://assets/sons/air_souffle.ogg",
+   "volume": -8
+  },
+  "pizzeria2": {
+   "file": "res://assets/sons/air_pizzeria.ogg",
+   "volume": -5
+  },
+  "backroom2": {
+   "file": "res://assets/sons/air_backroom.ogg",
+   "volume": -4
+  },
+  "ville_jour": {
+   "file": "res://assets/sons/ville_air_jour.ogg",
+   "volume": -13
+  },
+  "ville_nuit": {
+   "file": "res://assets/sons/ville_air_nuit.ogg",
+   "volume": -13
+  }
+ }
+}

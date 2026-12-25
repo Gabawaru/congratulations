@@ -6,6 +6,10 @@ extends RefCounted
 const GlbLoader := preload("res://scripts/glb_loader.gd")
 const FnopRoom := preload("res://scenes/fnop_room.tscn")
 const FLOOR_SEARCH := 4.0  # metres looked down for floor under a start point
+# Props smaller than this get no collision: a cup or a button cannot block anyone but can snag
+# the player, and Jolt refuses the flattened triangles of the tiniest ones.
+const SMALL_PROP := 0.3
+const BACKFACES := true
 
 
 # A folder (ending in "/") is a Fnop export: fnop_room.gd places its meshes and collisions once in the tree.
@@ -23,9 +27,13 @@ static func build(glb: String) -> Node3D:
 	var body := StaticBody3D.new()
 	body.name = "Collision"
 	for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+		var xform := _to_root(mi, model)
+		if (xform * mi.get_aabb()).get_longest_axis_size() < SMALL_PROP:
+			continue
 		var shape := ConcavePolygonShape3D.new()
-		shape.backface_collision = false
-		shape.set_faces(_to_root(mi, model) * mi.mesh.get_faces())
+		# Both sides: a wall or a sign made of single faces must not let a body through from behind.
+		shape.backface_collision = BACKFACES
+		shape.set_faces(xform * mi.mesh.get_faces())
 		var col := CollisionShape3D.new()
 		col.shape = shape
 		body.add_child(col)
